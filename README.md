@@ -10,7 +10,7 @@
 
 **中兽医宠物食养知识库** —— 以现代营养标准守住安全底线，以中兽医整体观与辨证论治照顾个体差异。
 
-线上地址（Vercel）：https://gewu-caoben-kexiang-shaos-projects.vercel.app/
+线上地址：https://caoben.ruivision.top/
 
 ## 包含什么
 
