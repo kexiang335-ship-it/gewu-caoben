@@ -108,6 +108,11 @@
         <p>按犬猫、年龄段和品种在线阅读；每份都可直接下载 Markdown 文件。</p></div>
         <a class="btn" href="#/recipes">查看全部 17 份 →</a>
       </section>
+      <section class="recipe-promo" aria-label="中兽医学课堂">
+        <div><span class="tag gold">教学新功能 · 7 课</span><h2>中兽医学课堂</h2>
+        <p>章节导学、课堂活动、即时练习、学习进度与教师备课提示。</p></div>
+        <a class="btn" href="course.html">进入课堂 →</a>
+      </section>
       <div class="stats">
         <div class="stat"><strong>${D.recipes.length}</strong><span>犬猫鲜食方案</span></div>
         <div class="stat"><strong>${D.nutrition.length}</strong><span>食材营养资料</span></div>
