@@ -140,7 +140,7 @@
   function recipeCard(r) {
     return `<a class="card recipe-card" href="#/recipes/${encodeURIComponent(r.id)}">
       <div class="meta">${esc(r.species)} · ${esc(r.age)} · ${esc(r.breed)}</div>
-      <h3>${esc(r.title)}</h3><p>${esc(r.excerpt)}</p><span class="more">查看配方 →</span></a>`;
+      <h3>${esc(r.title)}</h3><p>${esc(r.excerpt)}</p><span class="more">阅读当前版 →</span></a>`;
   }
 
   function theory() {
@@ -154,7 +154,8 @@
   function recipes() {
     const breeds = [...new Set(D.recipes.map(r => r.breed))];
     return `<div class="wrap section">
-      ${sectionHead('FRESH FOOD', '犬猫鲜食食谱', '按物种、年龄段与品种筛选。每份配方均需按体重核算热量，补充剂不可省略或替换。')}
+      ${sectionHead('FRESH FOOD', '犬猫鲜食食谱', '2026-12-08 当前版，按物种、年龄段与品种筛选。每份配方均需按体重核算热量，补充剂不可省略或替换。')}
+      <p><a class="btn sm ghost" href="#/recipes/guide">阅读当前版总说明 →</a></p>
       <div class="filters">
         <div class="field"><label>物种</label><select id="fSpecies"><option value="">全部</option><option value="犬">犬</option><option value="猫">猫</option></select></div>
         <div class="field"><label>年龄段</label><select id="fAge"><option value="">全部</option><option value="幼">幼年</option><option value="成">成年</option><option value="老年">老年</option></select></div>
@@ -267,10 +268,15 @@
       a.id, a.title, '辨证食养', mdToHtml(docMd(a.content)), '#/theory');
   }
   function recipeDoc(id) {
+    if (id === 'guide') {
+      return docLayout([], id, '猫犬食养食谱库 · 总说明', '食谱当前版',
+        mdToHtml(docMd(D.recipeGuide)), '#/recipes');
+    }
     const r = D.recipes.find(x => x.id === id);
     if (!r) return notFound();
+    const download = r.download ? `<p><a class="btn sm ghost" href="${esc(r.download)}" download>下载 Markdown</a></p>` : '';
     return docLayout(D.recipes.map(x => ({ id: x.id, href: '#/recipes/' + encodeURIComponent(x.id), label: `${x.species}·${x.age}·${x.breed}` })),
-      r.id, r.title, `${r.species} / ${r.age} / ${r.breed}`, mdToHtml(docMd(r.content)), '#/recipes');
+      r.id, r.title, `${r.species} / ${r.age} / ${r.breed}`, download + mdToHtml(docMd(r.content)), '#/recipes');
   }
   function nutritionDoc(id) {
     const n = D.nutrition.find(x => x.id === id);
@@ -318,6 +324,7 @@
   const index = [];
   D.articles.forEach(a => index.push({ kind: '辨证食养', title: a.title, text: a.content, href: '#/theory/' + encodeURIComponent(a.id) }));
   D.recipes.forEach(r => index.push({ kind: '鲜食食谱', title: r.title, text: `${r.species} ${r.age} ${r.breed} ${r.content}`, href: '#/recipes/' + encodeURIComponent(r.id) }));
+  if (D.recipeGuide) index.push({ kind: '食谱说明', title: '猫犬食养食谱库 · 总说明', text: D.recipeGuide, href: '#/recipes/guide' });
   D.nutrition.forEach(n => index.push({ kind: '食材营养', title: n.title, text: n.content, href: '#/nutrition/' + encodeURIComponent(n.id) }));
   D.books.forEach(b => index.push({ kind: '典籍', title: b.title, text: `${b.group} ${b.category}`, href: '#/library' }));
   D.sourceNotes.forEach(n => index.push({ kind: '资料说明', title: n.title, text: n.content, href: '#/about' }));
