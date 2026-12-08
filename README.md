@@ -1,8 +1,16 @@
 # 格物草本网
 
+## 目录
+
+- [包含什么](#包含什么)
+- [本地运行](#本地运行)
+- [数据如何生成](#数据如何生成)
+- [免责声明](#免责声明)
+
+
 **中兽医宠物食养知识库** —— 以现代营养标准守住安全底线，以中兽医整体观与辨证论治照顾个体差异。
 
-网站地址（GitHub Pages）：https://kexiang335-ship-it.github.io/gewu-caoben/
+线上地址（Vercel）：https://gewu-caoben-kexiang-shaos-projects.vercel.app/
 
 ## 包含什么
 
@@ -18,7 +26,7 @@
 
 ```bash
 python -m http.server 8000
-# 访问 http://localhost:8000
+## 访问 http://localhost:8000
 ```
 
 ## 数据如何生成
