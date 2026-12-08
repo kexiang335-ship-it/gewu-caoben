@@ -103,6 +103,11 @@
       </div>
     </section>
     <div class="wrap">
+      <section class="recipe-promo" aria-label="最新食谱">
+        <div><span class="tag gold">当前版 · 17 份</span><h2>最新 Word 食谱已转为 Markdown</h2>
+        <p>按犬猫、年龄段和品种在线阅读；每份都可直接下载 Markdown 文件。</p></div>
+        <a class="btn" href="#/recipes">查看全部 17 份 →</a>
+      </section>
       <div class="stats">
         <div class="stat"><strong>${D.recipes.length}</strong><span>犬猫鲜食方案</span></div>
         <div class="stat"><strong>${D.nutrition.length}</strong><span>食材营养资料</span></div>
@@ -138,9 +143,12 @@
       <div class="meta tag">辨证食养</div><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><span class="more">阅读全文 →</span></a>`;
   }
   function recipeCard(r) {
-    return `<a class="card recipe-card" href="#/recipes/${encodeURIComponent(r.id)}">
-      <div class="meta">${esc(r.species)} · ${esc(r.age)} · ${esc(r.breed)}</div>
-      <h3>${esc(r.title)}</h3><p>${esc(r.excerpt)}</p><span class="more">阅读当前版 →</span></a>`;
+    return `<article class="card recipe-card">
+      <div class="meta">当前版 · ${esc(r.species)} · ${esc(r.age)} · ${esc(r.breed)}</div>
+      <h3>${esc(r.title)}</h3><p>${esc(r.excerpt)}</p>
+      <div class="card-actions"><a class="more" href="#/recipes/${encodeURIComponent(r.id)}">在线阅读 →</a>
+      ${r.download ? `<a class="more" href="${esc(r.download)}" download>下载 Markdown ↓</a>` : ''}</div>
+    </article>`;
   }
 
   function theory() {
@@ -154,8 +162,8 @@
   function recipes() {
     const breeds = [...new Set(D.recipes.map(r => r.breed))];
     return `<div class="wrap section">
-      ${sectionHead('FRESH FOOD', '犬猫鲜食食谱', '2026-12-08 当前版，按物种、年龄段与品种筛选。每份配方均需按体重核算热量，补充剂不可省略或替换。')}
-      <p><a class="btn sm ghost" href="#/recipes/guide">阅读当前版总说明 →</a></p>
+      ${sectionHead('FRESH FOOD', '最新食谱 · 17 份 Word 转 Markdown', '直接来自「中药食养/食谱」目录当前版 Word 文件。按物种、年龄段与品种筛选，点击在线阅读或下载 Markdown。')}
+      <div class="recipe-promo small"><div><strong>当前版总说明</strong><p>了解版本、资料来源和使用限制。</p></div><a class="btn sm ghost" href="#/recipes/guide">阅读总说明 →</a><a class="btn sm ghost" href="content/recipes/guide.md" download>下载总说明 ↓</a></div>
       <div class="filters">
         <div class="field"><label>物种</label><select id="fSpecies"><option value="">全部</option><option value="犬">犬</option><option value="猫">猫</option></select></div>
         <div class="field"><label>年龄段</label><select id="fAge"><option value="">全部</option><option value="幼">幼年</option><option value="成">成年</option><option value="老年">老年</option></select></div>
