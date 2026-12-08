@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>格物草本网 · 中兽医宠物食养知识库</title>
+  <meta name="description" content="格物草本网——中兽医宠物食养知识库。辨证食养、犬猫鲜食食谱、食材营养成分与药膳典籍，以现代营养标准守住底线，以中兽医整体观照顾个体差异。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/home" aria-label="返回首页">
+        <span class="brand-seal">格</span>
+        <span class="brand-text">
+          <strong>格物草本网</strong>
+          <small>中兽医宠物食养知识库</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#/home" data-nav="home">首页</a>
+        <a href="#/theory" data-nav="theory">辨证食养</a>
+        <a href="#/recipes" data-nav="recipes">鲜食食谱</a>
+        <a href="#/nutrition" data-nav="nutrition">食材营养</a>
+        <a href="#/library" data-nav="library">典籍库</a>
+        <a href="#/about" data-nav="about">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchOpen" aria-label="搜索全站">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="展开菜单">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel" hidden>
+    <div class="wrap search-inner">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="搜索食谱、食材、文章、典籍……" autocomplete="off">
+        <button class="icon-btn" id="searchClose" aria-label="关闭搜索">×</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal small">格</span>
+        <div>
+          <strong>格物草本网</strong>
+          <p>格物致知 · 药食同源 · 辨证施膳</p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <p>本站为资料整理与知识分享，不构成诊疗、处方或营养处方。自制饮食前应咨询执业兽医。</p>
+        <p>资料整理日期：2026-12-08 ｜ 依据「中药食养」目录资料编制</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/content.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
