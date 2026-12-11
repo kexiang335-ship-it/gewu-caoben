@@ -98,6 +98,18 @@
     const recipes = [D.recipes.find(r => r.species === '犬'), D.recipes.find(r => r.species === '猫'), D.recipes[8]].filter(Boolean);
     return `
     <section class="hero">
+      <svg class="hero-botanical" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M110 200V40"/>
+          <path d="M110 168c-26-8-44-30-50-60 28 6 46 30 50 60Z"/>
+          <path d="M110 168c26-8 44-30 50-60-28 6-46 30-50 60Z"/>
+          <path d="M110 126c-22-7-38-26-43-52 24 5 40 26 43 52Z"/>
+          <path d="M110 126c22-7 38-26 43-52-24 5-40 26-43 52Z"/>
+          <path d="M110 86c-17-6-30-21-34-42 19 4 32 21 34 42Z"/>
+          <path d="M110 86c17-6 30-21 34-42-19 4-32 21-34 42Z"/>
+          <circle cx="110" cy="34" r="6"/>
+        </g>
+      </svg>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div class="hero-kicker">格物草本网 · 犬猫日常养护</div>
@@ -488,6 +500,8 @@
     app.innerHTML = html;
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === key));
     nav.classList.remove('open');
+    const nm = document.getElementById('navMore');
+    if (nm) { nm.classList.remove('open'); nm.classList.toggle('active', !!nm.querySelector('.nav-dropdown a.active')); }
     closeSearch();
     if (parts[0] === 'recipes' && !parts[1]) applyRecipeFilters();
     window.scrollTo(0, 0);
@@ -540,6 +554,18 @@
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
   });
   document.getElementById('menuToggle').addEventListener('click', () => nav.classList.toggle('open'));
+  const navMore = document.getElementById('navMore');
+  const navMoreBtn = document.getElementById('navMoreBtn');
+  if (navMore && navMoreBtn) {
+    navMoreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navMore.classList.toggle('open');
+      navMoreBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!navMore.contains(e.target)) { navMore.classList.remove('open'); navMoreBtn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
 
   window.addEventListener('hashchange', route);
   route();
