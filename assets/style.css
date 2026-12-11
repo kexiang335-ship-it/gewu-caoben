@@ -130,6 +130,9 @@ main { min-height: 60vh; }
   font-size: 12px; letter-spacing: .26em; color: var(--brown); margin-bottom: 10px;
 }
 .section-kicker::after { content: ""; height: 1px; width: 42px; background: var(--brown-light); }
+.kicker-ico { display: inline-flex; align-items: center; }
+.kicker-ico img { display: block; width: 16px; height: 16px; }
+.card-glyph img { display: block; width: 24px; height: 24px; }
 .section-label { font-size: 12px; letter-spacing: .26em; color: var(--brown); margin-bottom: 8px; }
 .section-title { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); margin: 0 0 10px; letter-spacing: .04em; line-height: 1.32; }
 .section-desc { color: var(--ink-soft); margin: 0; max-width: 720px; line-height: 1.9; }
