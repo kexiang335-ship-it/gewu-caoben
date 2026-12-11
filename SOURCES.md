@@ -1,5 +1,20 @@
 # 资料来源说明
 
+## 宠物主人栏目资料核查（2026-12-11）
+
+「亚健康自查」「保健系列」的公开来源逐条展示在网站 `#/sources`，具体内容记录在 `data/wellness.js`。
+
+| 来源层级 | 原始资料 | 用途与边界 |
+| --- | --- | --- |
+| 中国官方 | [农业农村部《宠物饲料标签规定》](https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm) | 核对标签项目和功能声称。第20条要求声称有证明材料，并禁止把宠物饲料宣传为预防或治疗疾病。 |
+| 中国官方 | [农业农村部第916号公告](https://www.moa.gov.cn/govpublic/xmsyj/202506/t20250611_6474562.htm) | 展示兽用中药研究按动物与证候区分；该公告的15项原则面向猪、牛、鸡，不能外推为犬猫证据。 |
+| 兽医指南 | [WSAVA 全球营养指南](https://wsava.org/Global-Guidelines/Global-Nutrition-Guidelines/) | 饮食史、体重和体况评估的参考框架，网站仅作简要转述。 |
+| 兽医科普 | [VCA 兽医草本治疗](https://vcahospitals.com/know-your-pet/veterinary-herbal-therapy)、[补充品选择](https://vcahospitals.com/know-your-pet/supplements---selecting-supplements-for-your-pet) | 草本使用安全性与补充品标签核查；不据此宣称具体产品有效。 |
+| 兽医协会 | [AVMA 宠物瘙痒教育](https://www.avma.org/resources-tools/practice-management/bring-relief-itchy-pets-veterinary-toolkit)、[急救建议](https://www.avma.org/resources-tools/pet-owners/emergencycare/first-aid-tips-pet-owners) | 需要就医的表现及急症处理原则。 |
+| 品牌资料 | [PetzUp 产品目录](https://www.petzup.com/zh-hans/collections/retail)及各产品页面 | 仅证实品牌公开列有该产品和自述成分。未验证独立好评、犬猫临床疗效、中国大陆登记或可购性。 |
+
+传统中医资料可说明理论出处，但人用理论与其他动物的研究均不能自动证明犬猫使用安全或有效。本站的产品区是资料核查示例，不构成购买、剂量或治疗建议。
+
 ## 目录
 
 - [1. 互联网狗饭食谱](#1-互联网狗饭食谱)

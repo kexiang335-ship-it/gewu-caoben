@@ -164,6 +164,14 @@ main { min-height: 60vh; }
 .product-reference dt { color: var(--green-dark); font-weight: 700; }
 .product-reference dd { margin: 0; }
 .product-reference .product-caveat { font-size: 13px; color: var(--ink-soft); }
+.source-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.source-links strong { width: 100%; color: var(--ink-soft); }
+.source-links a, .source-intro a, .selection-guide a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.source-intro { margin: 20px 0 0; font-size: 13px; color: var(--ink-soft); }
+.selection-guide { margin: 28px 0; }
+.selection-guide h2 { font-family: var(--serif); margin-top: 0; }
+.selection-guide li { margin: 6px 0; }
+.source-card .more { margin-top: 16px; }
 
 /* ---------- Stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: -32px auto 0; position: relative; z-index: 2; }
@@ -289,7 +297,7 @@ main { min-height: 60vh; }
 .footer-note p { margin: 4px 0; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .site-nav {
     display: none; position: absolute; top: 76px; left: 0; right: 0;
     background: var(--paper-2); border-bottom: 1px solid var(--line);
