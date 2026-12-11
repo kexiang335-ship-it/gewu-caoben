@@ -2,9 +2,10 @@
 (function () {
   'use strict';
   const D = window.SITE_DATA;
+  const W = window.WELLNESS_DATA;
   const app = document.getElementById('app');
   const nav = document.getElementById('siteNav');
-  if (!D) { app.innerHTML = '<div class="wrap section"><p>数据未加载。</p></div>'; return; }
+  if (!D || !W) { app.innerHTML = '<div class="wrap section"><p>数据未加载。</p></div>'; return; }
 
   /* ---------- 工具 ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -86,23 +87,31 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div>
-          <div class="hero-kicker">TRADITIONAL CHINESE VETERINARY MEDICINE · 格物致知</div>
-          <h1>格物<em>草本</em>网</h1>
-          <p class="hero-tagline">中兽医宠物食养知识库</p>
-          <p class="lead">以现代营养标准守住安全底线，以中兽医的整体观与辨证论治照顾每一个个体差异。把散落的食谱、营养成分、生理病理与药膳典籍，整理成一册可查、可读、可用的犬猫食养档案。</p>
+          <div class="hero-kicker">格物草本网 · 犬猫日常养护指南</div>
+          <h1>中药 × <em>宠物保健</em></h1>
+          <p class="hero-tagline">先看表现，再了解养护方向</p>
+          <p class="lead">从便便、活动力、皮肤和关节等日常变化出发，读懂五类保健方向与产品成分。记录变化、及时就医，再和兽医讨论是否需要草本产品。</p>
           <div class="hero-actions">
-            <a class="btn" href="#/recipes">浏览鲜食食谱 →</a>
-            <a class="btn ghost" href="#/theory">了解辨证食养</a>
+            <a class="btn" href="#/symptoms">从常见表现开始 →</a>
+            <a class="btn ghost" href="#/series">查看五大保健系列</a>
           </div>
         </div>
         <aside class="hero-aside">
-          <h3>一页导读</h3>
-          <div class="hero-quote">「上工治未病。」<br>食养先于药治，辨证先于进补。<span>——《黄帝内经》意</span></div>
-          <div class="mini">本站按「物种 → 年龄 → 品种」整理鲜食方案，附食材营养表与辨证食养导论。所有配方均需按体重与体况核算，补充剂不可省略。</div>
+          <h3>养宠人阅读顺序</h3>
+          <div class="hero-quote">观察变化 → 了解方向 → 核对产品 → 咨询兽医</div>
+          <div class="mini">“亚健康自查”只帮你整理观察线索，不判断体质或疾病。持续、明显或突然出现的异常应先看兽医。</div>
         </aside>
       </div>
     </section>
     <div class="wrap">
+      <section class="section compact">
+        ${sectionHead('OBSERVE', '先从日常表现看起', '选择最接近的变化，了解该记录什么、何时需要就医。')}
+        <div class="grid cols-3">${W.symptoms.map(s => symptomCard(s)).join('')}</div>
+      </section>
+      <section class="section compact">
+        ${sectionHead('WELLNESS', '五大宠物中药保健系列', '每个方向都说明日常场景、传统草本思路和可核查的产品参考。')}
+        <div class="grid cols-3">${W.series.map(s => seriesCard(s)).join('')}</div>
+      </section>
       <section class="recipe-promo" aria-label="最新食谱">
         <div><span class="tag gold">当前版 · 17 份</span><h2>最新 Word 食谱已转为 Markdown</h2>
         <p>按犬猫、年龄段和品种在线阅读；每份都可直接下载 Markdown 文件。</p></div>
@@ -120,7 +129,7 @@
         <div class="stat"><strong>${D.articles.length}</strong><span>辨证食养导论</span></div>
       </div>
       <section class="section">
-        ${sectionHead('START HERE', '从这里开始', '四条路径，按需取用。')}
+        ${sectionHead('MORE', '继续阅读专业资料', '鲜食食谱、食材数据和中兽医导论供深入学习。')}
         <div class="grid cols-4">
           <a class="card feature-card" href="#/recipes"><div class="card-icon">食</div><h3>鲜食食谱</h3><p>按犬猫、年龄段与品种查找配方，含本地化替换与禁忌提示。</p><span class="more">查看方案 →</span></a>
           <a class="card feature-card" href="#/nutrition"><div class="card-icon">营</div><h3>食材营养</h3><p>南京本地可采购食材的每 100 g 营养数据，替换食材前先查这里。</p><span class="more">查看数据 →</span></a>
@@ -141,6 +150,54 @@
         网上流传的「狗饭食谱」绝大多数不合格；不存在「AAFCO 认证食谱」。本站仅收录有明确标准依据的配方，且所有内容不构成诊疗或营养处方。幼龄、孕哺、老年及患病个体，调整饮食前请咨询执业兽医。
       </div>
     </div>`;
+  }
+
+  function symptomCard(s) {
+    return `<a class="card feature-card" href="#/symptoms/${s.id}"><div class="meta tag">观察线索</div><h3>${esc(s.title)}</h3><p>${esc(s.observe)}</p><span class="more">查看如何观察 →</span></a>`;
+  }
+
+  function seriesCard(s) {
+    return `<a class="card feature-card" href="#/series/${s.id}"><div class="card-icon">${esc(s.icon)}</div><h3>${esc(s.title)}</h3><p>${esc(s.need)}</p><span class="more">了解方向与产品参考 →</span></a>`;
+  }
+
+  function symptoms() {
+    return `<div class="wrap section">${sectionHead('OBSERVE', '宠物亚健康常见表现', '这是一份观察清单，不是诊断工具。选一个表现，查看记录重点与就医提醒。')}
+      <div class="grid cols-3">${W.symptoms.map(symptomCard).join('')}</div>
+      <div class="lock-note">突然或持续的异常，不要靠保健品等待好转；请联系执业兽医。</div></div>`;
+  }
+
+  function symptomDetail(id) {
+    const s = W.symptoms.find(x => x.id === id);
+    if (!s) return notFound();
+    const related = W.series.find(x => x.id === s.series);
+    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 返回亚健康自查</a>
+      <div class="section-label">观察线索</div><h1>${esc(s.title)}</h1>
+      <div class="about-box"><h2>先记录这些变化</h2><p>${esc(s.observe)}</p></div>
+      <div class="warning"><strong>什么时候看兽医</strong>${esc(s.alert)}</div>
+      <div class="about-box"><h2>延伸了解</h2><p>与这个表现相关的保健方向是“${esc(related.title)}”。同一种表现可能有多种原因，不能仅凭表现选产品。</p><a class="btn" href="#/series/${related.id}">了解${esc(related.title)} →</a></div></div>`;
+  }
+
+  function series() {
+    return `<div class="wrap section">${sectionHead('WELLNESS', '宠物中药保健系列', '从养护目的认识五类方向。传统草本思路不等于已证实的犬猫疗效。')}
+      <div class="grid cols-3">${W.series.map(seriesCard).join('')}</div>
+      <div class="lock-note">产品资料来自品牌公开页面，未验证独立用户反馈、临床疗效、当地可购性和注册状态。选购前请核对标签并咨询兽医。</div></div>`;
+  }
+
+  function seriesDetail(id) {
+    const s = W.series.find(x => x.id === id);
+    if (!s) return notFound();
+    const p = s.product;
+    const related = W.symptoms.filter(x => x.series === id);
+    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/series">← 返回保健系列</a>
+      <div class="section-label">保健系列</div><h1>${esc(s.title)}</h1><p class="section-desc">${esc(s.need)}</p>
+      <div class="about-box"><h2>适合先了解什么</h2><p>${esc(s.intro)}</p></div>
+      <div class="about-box"><h2>中药思路</h2><p>${esc(s.herb)}</p></div>
+      <div class="about-box"><h2>相关观察线索</h2>${related.map(x => `<p><a class="more" href="#/symptoms/${x.id}">${esc(x.title)} →</a></p>`).join('')}</div>
+      <div class="about-box product-reference"><div class="section-label">PRODUCT REFERENCE</div><h2>产品参考：${esc(p.name)}</h2>
+        <dl><dt>适用场景</dt><dd>${esc(p.scene)}</dd><dt>对应表现</dt><dd>${esc(p.sign)}</dd><dt>主要成分 / 方向</dt><dd>${esc(p.ingredients)}</dd></dl>
+        <p class="product-caveat">仅据品牌公开资料整理，未验证疗效或“好评”；不是购买推荐。不同剂型成分可能不同，尤其注意草本与现用药的相互作用。</p>
+        <a class="more" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">查看品牌原始页面 ↗</a></div>
+      <div class="warning"><strong>使用前</strong>已有疾病、正在用药、幼龄、妊娠或哺乳的犬猫，请先让执业兽医核对。出现明显不适时先就医。</div></div>`;
   }
 
   function articleCard(a) {
@@ -228,11 +285,11 @@
 
   function about() {
     return `<div class="wrap section">
-      ${sectionHead('ABOUT', '关于本站', '格物草本网是一份中兽医宠物食养的资料整理与知识分享站点。')}
+      ${sectionHead('ABOUT', '关于本站', '格物草本网以“中药 × 宠物保健”为主线，帮助犬猫主人记录表现、理解方向、核对产品。')}
       <div class="about-grid">
         <div class="about-box">
           <h3>站点定位</h3>
-          <p>把「中药食养」目录下的散落资料，整理成一册可查、可读、可用的犬猫食养档案：</p>
+          <p>从日常表现进入五大保健系列；专业食谱、营养和典籍资料供进一步学习：</p>
           <ul>
             <li>以 AAFCO / FEDIAF 等现代营养标准守住安全底线；</li>
             <li>以中兽医整体观、四气五味与辨证论治处理个体差异；</li>
@@ -309,6 +366,8 @@
     switch (parts[0]) {
       case '':
       case 'home': html = home(); break;
+      case 'symptoms': html = parts[1] ? symptomDetail(parts[1]) : symptoms(); key = 'symptoms'; break;
+      case 'series': html = parts[1] ? seriesDetail(parts[1]) : series(); key = 'series'; break;
       case 'theory': html = parts[1] ? articleDoc(parts[1]) : theory(); key = 'theory'; break;
       case 'recipes': html = parts[1] ? recipeDoc(parts[1]) : recipes(); key = 'recipes'; break;
       case 'nutrition': html = parts[1] ? nutritionDoc(parts[1]) : nutrition(); key = 'nutrition'; break;
@@ -335,6 +394,8 @@
   const input = document.getElementById('searchInput');
   const results = document.getElementById('searchResults');
   const index = [];
+  W.symptoms.forEach(s => index.push({ kind: '亚健康自查', title: s.title, text: s.observe + s.alert, href: '#/symptoms/' + s.id }));
+  W.series.forEach(s => index.push({ kind: '保健系列', title: s.title, text: s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
   D.articles.forEach(a => index.push({ kind: '辨证食养', title: a.title, text: a.content, href: '#/theory/' + encodeURIComponent(a.id) }));
   D.recipes.forEach(r => index.push({ kind: '鲜食食谱', title: r.title, text: `${r.species} ${r.age} ${r.breed} ${r.content}`, href: '#/recipes/' + encodeURIComponent(r.id) }));
   if (D.recipeGuide) index.push({ kind: '食谱说明', title: '猫犬食养食谱库 · 总说明', text: D.recipeGuide, href: '#/recipes/guide' });
