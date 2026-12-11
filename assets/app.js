@@ -313,9 +313,15 @@
   }
 
   function nutrition() {
+    const groups = [...new Set(D.nutrition.map(n => n.group || '食材营养'))];
+    const body = groups.map(g => {
+      const list = D.nutrition.filter(n => (n.group || '食材营养') === g);
+      return `<div class="nut-group"><h3 class="nut-group-title">${esc(g)} <span>${list.length}</span></h3>
+        <div class="grid cols-3">${list.map(n => mediaCard({ href: '#/nutrition/' + encodeURIComponent(n.id), glyph: '营', eyebrow: g, title: n.title, desc: n.excerpt, more: '查看数据 →' })).join('')}</div></div>`;
+    }).join('');
     return `<div class="wrap section">
-      ${sectionHead('食材营养成分', '每 100 g 可食部、生鲜状态为主。替换食材前，先在这里核对数据。')}
-      <div class="grid cols-2">${D.nutrition.map(n => mediaCard({ href: '#/nutrition/' + encodeURIComponent(n.id), glyph: '营', eyebrow: '食材营养', title: n.title, desc: n.excerpt, more: '查看数据 →' })).join('')}</div>
+      ${sectionHead('食材营养成分', '每 100 g 可食部、生鲜状态为主。按类别查阅单个食材，替换食材前先在这里核对数据。', '营养')}
+      ${body}
       <div class="lock-note">数据出自《中国食物成分表（第 6 版）》等来源，明确声明不得用于商业目的。不同来源数值不可混用；做配方时以同一来源的同一条目为准。</div>
     </div>`;
   }
@@ -335,7 +341,7 @@
   }
   function bookCard(b) {
     const meta = `<div class="book-meta">${esc(b.category)} ｜ 整理文本约 ${b.sizeKB} KB</div>`;
-    return mediaCard({ glyph: '典', eyebrow: b.group, title: b.title, desc: '', extra: meta });
+    return mediaCard({ glyph: '典', eyebrow: b.group, title: b.title, desc: b.desc || '', extra: meta });
   }
 
   function guides() {

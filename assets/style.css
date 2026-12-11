@@ -249,6 +249,9 @@ main { min-height: 60vh; }
 .gloss-item { background: var(--white); border: 1px solid rgba(30,42,33,.12); border-radius: 12px; padding: 16px 20px; }
 .gloss-item dt { font-family: var(--serif); font-size: 16px; color: var(--green-dark); margin-bottom: 4px; }
 .gloss-item dd { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
+.nut-group { margin-bottom: 34px; }
+.nut-group-title { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 20px; color: var(--green-dark); margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.nut-group-title span { font-family: var(--sans); font-size: 12px; color: var(--brown-deep); background: var(--brown-light); border-radius: 20px; padding: 1px 10px; }
 .recipe-promo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin: 34px 0 8px; padding: 26px 30px; background: var(--white); border: 1px solid rgba(30,42,33,.12); border-left: 4px solid var(--green); border-radius: 14px; }
 .recipe-promo h2 { font-family: var(--serif); font-size: 24px; margin: 8px 0 4px; }
 .recipe-promo p { color: var(--ink-soft); margin: 0; font-size: 14px; }
