@@ -1,14 +1,14 @@
 /* 格物草本网 · 中兽医宠物食养知识库 */
 :root {
-  /* 绿白为底，药材棕作点缀 */
-  --paper: #f5f8f4;
-  --paper-2: #fafcfa;
-  --ink: #24302a;
-  --ink-soft: #58665d;
-  --green: #3c6b4e;
-  --green-dark: #2c5139;
-  --green-light: #e2eee4;
-  --brown: #8a6a43;
+  /* 绿白为底，药材棕作点缀；深植物绿参考澳洲草本站 */
+  --paper: #f7f7f1;
+  --paper-2: #fcfcf8;
+  --ink: #1e2a21;
+  --ink-soft: #55645a;
+  --green: #345f45;
+  --green-dark: #244733;
+  --green-light: #e4eee5;
+  --brown: #8a6741;
   --brown-deep: #6d5234;
   --brown-light: #f0e8d9;
   /* gold 作为 brown 的别名保留，供旧样式复用 */
@@ -46,7 +46,7 @@ img { max-width: 100%; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(245,248,244,.92);
+  background: rgba(247,247,241,.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -118,14 +118,14 @@ main { min-height: 60vh; }
 .section-title { font-family: var(--serif); font-size: 30px; margin: 0 0 8px; letter-spacing: 1px; }
 .section-desc { color: var(--ink-soft); margin: 0; max-width: 720px; }
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
-  border-radius: 6px; font-size: 14px; border: 1px solid var(--green);
-  background: var(--green); color: #fff; cursor: pointer; transition: .2s;
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px;
+  border-radius: 999px; font-size: 14px; border: 1px solid var(--green);
+  background: var(--green); color: #fff; cursor: pointer; transition: background-color .2s, border-color .2s;
 }
-.btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+.btn:hover { background: var(--green-dark); border-color: var(--green-dark); }
 .btn.ghost { background: transparent; color: var(--green); }
-.btn.ghost:hover { background: var(--green-light); }
-.btn.sm { padding: 7px 14px; font-size: 13px; }
+.btn.ghost:hover { background: var(--green-light); border-color: var(--green-light); }
+.btn.sm { padding: 7px 16px; font-size: 13px; }
 .tag {
   display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 20px;
   background: var(--green-light); color: var(--green-dark); margin: 0 6px 6px 0;
@@ -135,13 +135,13 @@ main { min-height: 60vh; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden; padding: 78px 0 70px;
-  background: linear-gradient(135deg, #eef4ec 0%, #e4efe6 100%);
+  background: linear-gradient(135deg, #eef1e7 0%, #e3ece2 100%);
   border-bottom: 1px solid var(--line);
 }
 .hero::after {
   content: ""; position: absolute; right: -120px; top: -120px; width: 460px; height: 460px;
-  border: 1px solid rgba(60,107,78,.14); border-radius: 50%;
-  box-shadow: 0 0 0 40px rgba(60,107,78,.05), 0 0 0 80px rgba(60,107,78,.035);
+  border: 1px solid rgba(52,95,69,.14); border-radius: 50%;
+  box-shadow: 0 0 0 40px rgba(52,95,69,.05), 0 0 0 80px rgba(52,95,69,.035);
 }
 .hero-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 50px; align-items: center; }
 .hero-kicker { font-size: 13px; letter-spacing: 4px; color: var(--gold); margin-bottom: 16px; }
@@ -181,8 +181,8 @@ main { min-height: 60vh; }
 /* ---------- Stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: -32px auto 0; position: relative; z-index: 2; }
 .stat {
-  background: var(--white); border: 1px solid var(--line); border-radius: 10px;
-  padding: 20px; text-align: center; box-shadow: var(--shadow);
+  background: var(--white); border: 1px solid rgba(30,42,33,.12); border-radius: 12px;
+  padding: 20px; text-align: center;
 }
 .stat strong { display: block; font-family: var(--serif); font-size: 30px; color: var(--green); }
 .stat span { font-size: 13px; color: var(--ink-soft); }
@@ -193,10 +193,10 @@ main { min-height: 60vh; }
 .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .card {
-  background: var(--white); border: 1px solid var(--line); border-radius: 10px;
-  padding: 22px; transition: .22s; display: block;
+  background: var(--white); border: 1px solid rgba(30,42,33,.12); border-radius: 12px;
+  padding: 22px; transition: border-color .2s, background-color .2s; display: block;
 }
-.card:hover { border-color: var(--green); }
+.card:hover { border-color: var(--green); background: var(--paper-2); }
 .card .card-icon { font-family: var(--serif); font-size: 26px; color: var(--green); margin-bottom: 10px; }
 .card h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 19px; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
