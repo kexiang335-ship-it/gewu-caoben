@@ -232,6 +232,23 @@ main { min-height: 60vh; }
 .card-actions .more { margin-top: 0; }
 .card-actions a:hover { text-decoration: underline; }
 .card-body .book-meta { font-size: 12px; color: var(--ink-soft); margin-top: auto; padding-top: 10px; }
+.card-note { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.7; color: var(--brown-deep); }
+.myth-box { margin-top: 14px; padding: 12px 16px; background: var(--brown-light); border-radius: 10px; }
+.myth-box strong { display: block; font-size: 12px; letter-spacing: .1em; color: var(--brown-deep); margin-bottom: 4px; }
+.myth-box ul { margin: 0; padding-left: 18px; color: var(--brown-deep); font-size: 13px; line-height: 1.8; }
+.flag-list { margin: 10px 0 0; padding-left: 20px; }
+.flag-list li { margin: 5px 0; }
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item { background: var(--white); border: 1px solid rgba(30,42,33,.12); border-radius: 12px; }
+.faq-item summary { display: flex; gap: 12px; align-items: baseline; padding: 16px 20px; cursor: pointer; font-weight: 600; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { background: var(--paper-2); border-radius: 12px; }
+.faq-no { font-family: var(--serif); color: var(--brown); flex-shrink: 0; }
+.faq-a { padding: 0 20px 18px 48px; color: var(--ink-soft); font-size: 14px; line-height: 1.9; }
+.glossary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; }
+.gloss-item { background: var(--white); border: 1px solid rgba(30,42,33,.12); border-radius: 12px; padding: 16px 20px; }
+.gloss-item dt { font-family: var(--serif); font-size: 16px; color: var(--green-dark); margin-bottom: 4px; }
+.gloss-item dd { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
 .recipe-promo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin: 34px 0 8px; padding: 26px 30px; background: var(--white); border: 1px solid rgba(30,42,33,.12); border-left: 4px solid var(--green); border-radius: 14px; }
 .recipe-promo h2 { font-family: var(--serif); font-size: 24px; margin: 8px 0 4px; }
 .recipe-promo p { color: var(--ink-soft); margin: 0; font-size: 14px; }
@@ -347,7 +364,7 @@ main { min-height: 60vh; }
   .product-reference dl { grid-template-columns: 1fr; gap: 2px; }
   .wrap { width: calc(100% - 28px); }
   .brand-text small { display: none; }
-  .grid.cols-2, .grid.cols-3, .grid.cols-4, .stats { grid-template-columns: 1fr; }
+  .grid.cols-2, .grid.cols-3, .grid.cols-4, .stats, .glossary { grid-template-columns: 1fr; }
   .section { padding: 44px 0; }
   .doc { padding: 24px 20px; }
   .prose h1 { font-size: 22px; }
