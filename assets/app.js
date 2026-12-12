@@ -143,7 +143,7 @@
   }
 
   function seriesCard(s) {
-    return mediaCard({ href: '#/series/' + s.id, picture: topics[s.id], title: s.title, desc: s.need, more: '了解方向与产品参考 →' });
+    return mediaCard({ href: '#/series/' + s.id, picture: topics[s.id], title: s.title, desc: s.need });
   }
 
 
@@ -207,38 +207,59 @@
       <p class="fine">问诊记录参考《兽医临床诊断学》第一章。<a href="#/library">查看书目 →</a></p></div>`;
   }
 
+  const labelChecks = [
+    '包装上写的是主粮、营养补充剂、零食，还是兽药？',
+    '适用犬还是猫？年龄、使用限制、生产商和有效期都能找到吗？',
+    '把完整配料表与正在用的药、补充剂放在一起，有没有重复成分？',
+    '宣传中的作用，有针对犬猫和这款产品的证据吗？'
+  ];
   function series() {
-    return `<div class="wrap section">${sectionHead('五大保健方向', '保健方向')}
+    return `<div class="wrap section">${sectionHead('日常保健', '保健方向')}
       <div class="grid cols-3">${W.series.map(seriesCard).join('')}</div>
-      <div class="about-box selection-guide"><h2>看产品之前，先核对四件事</h2><ol>${W.selection.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-      </div>`;
+      <section class="about-box selection-guide"><h2>对着包装核对</h2>
+        ${labelChecks.map((q,i)=>`<label class="tick"><input type="checkbox" data-check="${i}" ${noteDrafts.has('label'+i)?'checked':''}>${q}</label>`).join('')}
+        ${sourceLinks(['moa-label','vca-supplement'])}</section></div>`;
   }
-
+  app.addEventListener('change',e => {
+    if (e.target.matches('[data-check]')) {
+      const key='label'+e.target.dataset.check;
+      if (e.target.checked) noteDrafts.set(key,true); else noteDrafts.delete(key);
+    }
+  });
   function seriesDetail(id) {
-    const s = W.series.find(x => x.id === id);
-    if (!s) return notFound();
-    const p = s.product;
-    const related = W.symptoms.filter(x => x.series === id);
-    const guide = W.seriesGuide[id];
-    const extra = (W.seriesExtra && W.seriesExtra[id]) || { daily: [], myths: [] };
-    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/series">← 返回保健系列</a>
-      <div class="mast"><h1>${esc(s.title)}</h1>${art(topics[s.id])}</div><p class="section-desc">${esc(s.need)}</p>
-      <div class="about-box"><h2>先做的日常管理</h2><p>${esc(guide.baseline)}</p><p>${esc(s.intro)}</p>${extra.daily.length ? `<ul>${extra.daily.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
-      <div class="about-box"><h2>传统草本思路</h2><p>${esc(s.herb)}</p>${extra.myths.length ? `<div class="myth-box"><strong>常见误区</strong><ul>${extra.myths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>
-      <div class="about-box"><h2>相关观察线索</h2>${related.map(x => `<p><a class="more" href="#/symptoms/${x.id}">${esc(x.title)} →</a></p>`).join('')}</div>
-      <div class="about-box product-reference"><h2>产品参考：${esc(p.name)}</h2>
-        <dl><dt>适用场景</dt><dd>${esc(p.scene)}</dd><dt>对应表现</dt><dd>${esc(p.sign)}</dd><dt>主要成分 / 方向</dt><dd>${esc(p.ingredients)}</dd></dl>
-        <p class="product-caveat">以上信息取自品牌公开页面，未经独立核实，不涉及疗效判断，也不是购买推荐。已有疾病、正在用药或处于幼龄、妊娠、哺乳期的犬猫，先让执业兽医核对再用。</p>
-        <a class="more" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">查看品牌原始页面 ↗</a></div>
-      <div class="about-box"><h2>带去问兽医</h2><p>${esc(guide.question)}</p></div>
-      ${sourceLinks([...guide.sources, 'moa-label', 'petzup'])}</div>`;
+    const item = W.series.find(x=>x.id===id);
+    if (!item) return notFound();
+    const guide = W.seriesGuide[id], p = item.product;
+    const related = W.symptoms.find(s=>s.series===id);
+    const list = W.seriesExtra[id].daily;
+    return `<div class="wrap section wellness-detail">
+      <a class="doc-back" href="#/series">← 日常保健</a>
+      <div class="mast"><h1>${esc(item.title)}</h1>${art(topics[id])}</div>
+      <nav class="switcher" aria-label="其他保健主题">${W.series.map(x=>`<a href="#/series/${x.id}" ${x===item?'aria-current="page"':''}>${esc(x.title)}</a>`).join('')}</nav>
+      <p class="opening">${esc(item.intro)}</p>
+      <ul class="routine">${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="callout"><h2>问诊时可以这样问</h2><p>${esc(guide.question)}</p>
+      <a class="quiet-link" href="#/symptoms/${related.id}">记录「${esc(related.title)}」 →</a></div>
+      <h2>读配料表</h2><p>${esc(item.herb)}</p>
+      <details class="faq-item"><summary>品牌标签示例 · ${esc(p.name)}</summary>
+        <div class="faq-a"><p>${esc(p.ingredients)}</p><p>以上为品牌自述，未独立验证疗效。添加前请让兽医核对成分与现用药物。</p>
+        <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="quiet-link">品牌原页 ↗</a></div></details>
+      ${sourceLinks([...new Set([...guide.sources,'moa-label','vca-supplement'])])}</div>`;
   }
 
   function sources() {
-    return `<div class="wrap section">${sectionHead('资料依据与核查方法', '核查')}
-      <div class="about-box selection-guide"><h2>给养宠人的产品核对清单</h2><ol>${W.selection.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-      <div class="grid cols-2">${W.sources.map(s => mediaCard({ href: s.url, external: true, glyph: '据', title: s.title, desc: s.kind + " · " + s.note, more: '查看原始资料 ↗' })).join('')}</div>
-      <div class="lock-note">原始资料整理于 ${esc(W.reviewed)}。网站未对产品进行临床试验，也未验证其好评、注册状态或当地可购性；如来源更新，以原始页面为准。</div></div>`;
+    const groups = [
+      ['食品成分与监管',['cdc','moa-label','moa-herb']],
+      ['日常照护与急诊',['bones','season-cat','season-dog','triage','allium','avma-firstaid','avma-itch']],
+      ['营养与用药',['wsava','home-diet','senior-care','vca-herb','vca-supplement']],
+      ['品牌自述',['petzup']]
+    ];
+    return `<div class="wrap section">${sectionHead('资料来源','核查')}
+      <div class="sources-grid">${groups.map(([name,ids])=>`<section><h2>${name}</h2>
+        ${ids.map(id=>W.sources.find(s=>s.id===id)).map(s=>`<a class="source-row" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
+          <strong>${esc(s.title)} ↗</strong><span>${esc(s.kind)} · ${esc(s.note)}</span></a>`).join('')}</section>`).join('')}
+        <section><h2>原始资料</h2><nav class="line-list"><a href="#/nutrition">食材成分与逐项出处</a><a href="#/recipes">犬猫食谱原文</a><a href="#/library">教材与典籍</a></nav></section></div>
+        <p class="fine">原资料整理于 ${esc(W.reviewed)}。官网若有更新，请查阅链接中的最新版本。</p></div>`;
   }
 
   const summaries = [

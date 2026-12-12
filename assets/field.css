@@ -37,3 +37,18 @@
 .notes textarea,.tools textarea {font:inherit;color:var(--ink);background:var(--paper-2);resize:vertical;width:100%;padding:9px 12px;display:block;margin-top:6px;border:1px solid #c4cdbc;border-radius:6px}
 .notes .fine {margin-top:14px}
 .warning a {text-decoration:underline;text-underline-offset:4px}
+
+.sources-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 7%}
+.sources-grid h2,.wellness-detail h2 {font-size:23px;margin-bottom:14px}
+.source-row,.tick {padding:16px 0;border-top:1px solid var(--line);display:block}
+.tick {display:flex;gap:12px;align-items:baseline;cursor:pointer}
+.tick input {accent-color:var(--green);width:18px;height:18px;flex:none}
+.source-row span {display:block;font-size:14px;color:var(--ink-soft)}
+.source-row:hover strong {color:var(--brown)}
+.switcher {display:flex;gap:10px 24px;flex-wrap:wrap;font-size:15px}
+.switcher [aria-current],.switcher a:hover {color:var(--brown);text-decoration:underline;text-underline-offset:6px}
+.opening {font:600 21px/1.9 var(--serif);margin:32px 0 18px}
+.routine {line-height:2.15;padding-left:1.3em}
+.callout {background:var(--green-light);padding:24px;border-radius:10px;margin:28px 0}
+.callout p {margin:8px 0 14px}
+@media(max-width:700px){.sources-grid{grid-template-columns:1fr}.opening{font-size:19px}}

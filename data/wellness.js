@@ -10,7 +10,7 @@ window.WELLNESS_DATA = {
   },
   seriesGuide: {
     immunity: { baseline: '先核对完整饮食、疫苗与驱虫计划；活力下降本身需要寻找原因。', question: '这只犬猫是否有基础病或正在服药？补充草本的具体目标和监测指标是什么？', sources: ['vca-herb', 'wsava'] },
-    digestion: { baseline: '先记录饮食与排便；出现持续软便、呕吐或体重下降应由兽医评估。', question: '需要先排除寄生虫、感染或食物不耐受吗？怎样判断产品没有延误诊疗？', sources: ['vca-herb', 'avma-firstaid'] },
+    digestion: { baseline: '先记录饮食与排便；出现持续软便、呕吐或体重下降应由兽医评估。', question: '需要先排除寄生虫、感染或食物不耐受吗？这几天的排便记录还缺什么？', sources: ['vca-herb', 'avma-firstaid'] },
     liver: { baseline: '不凭“肝脏负担”选品；依据检查结果和兽医意见安排复查。', question: '目前的肝脏指标和用药是什么？草本成分可能与现用药相互作用吗？', sources: ['vca-herb'] },
     joints: { baseline: '先看体重、体况和疼痛表现。关节养护与补钙是两件事。', question: '主粮是否完整均衡？需要疼痛评估、体重管理，还是确实需要钙补充？', sources: ['wsava', 'vca-herb'] },
     skin: { baseline: '先排查寄生虫和皮肤问题；持续瘙痒属于需要诊察的表现。', question: '是否需要皮肤检查？这款产品是否适用于已诊断的病因？', sources: ['avma-itch', 'vca-herb'] }
@@ -22,6 +22,7 @@ window.WELLNESS_DATA = {
     '带上现用药和体检结果问兽医；不要把人用中药直接给犬猫。'
   ],
   sources: [
+    {id:'cdc',kind:'中国疾控中心营养与健康所',title:'食物营养成分查询平台',note:'按品种和加工状态查每 100 克可食部。未经许可不得商用。',url:'https://nlc.chinanutri.cn/fq/' },
     {id:'triage', kind:'兽医手册', title:'默沙东兽医手册 · 犬猫急诊', note:'哪些情况需要立刻就医，就诊时医生会询问什么。', url:'https://www.merckvetmanual.com/special-pet-topics/emergencies/evaluation-and-initial-treatment-of-dog-and-cat-emergencies'},
     {id:'season-dog',kind:'上海市农业农村委员会',title:'犬一年四季管理的重点是什么？',note:'按季节查犬的日常照护。',url:'https://nyncw.sh.gov.cn/bwbdcwl/20260123/3f192ea5b6e143eb94695fc76f71884b.html'},
     {id:'season-cat',kind:'上海市农业农村委员会',title:'猫的四季管理要点是什么？',note:'梳毛、活动与冬季保暖。',url:'https://nyncw.sh.gov.cn/bwbdcwl/20240913/4a972e244e9e4c5ba485fa35683ba22d.html'},
@@ -29,8 +30,8 @@ window.WELLNESS_DATA = {
     {id:'home-diet',kind:'兽医指南',title:'AAHA · 自制饮食',note:'与兽医营养专业人员核对配方。',url:'https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/home-prepared-diets/'},
     { id: 'allium', kind: '兽医手册', title: '默沙东兽医手册 · 葱属植物中毒', note: '犬猫摄入葱蒜的风险，含生、熟及浓缩制品。', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals' },
     { id: 'senior-care', kind: '兽医指南', title: 'AAHA · 老年犬猫照护指南', note: '按物种、品种、健康状况和生活阶段评估老年照护需求。', url: 'https://www.aaha.org/wp-content/uploads/2022/12/2023-aaha-senior-care-guidelines-for-dogs-and-cats.pdf' },
-    { id: 'moa-label', kind: '中国官方', title: '宠物饲料标签规定', note: '核对标签信息与功能声称；第20条要求声称有证明材料，禁止把宠物饲料宣传为预防或治疗疾病。', url: 'https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm' },
-    { id: 'moa-herb', kind: '中国官方', title: '兽用中药临床研究技术指导原则公告', note: '农业农村部按动物和证候发布研究原则；该公告的15项原则面向猪、牛、鸡，不能当作犬猫疗效证据。', url: 'https://www.moa.gov.cn/govpublic/xmsyj/202506/t20250611_6474562.htm' },
+    { id: 'moa-label', kind: '农业农村部', title: '宠物饲料标签规定', note: '核对标签信息与功能声称；第20条要求声称有证明材料，禁止把宠物饲料宣传为预防或治疗疾病。', url: 'https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm' },
+    { id: 'moa-herb', kind: '农业农村部', title: '兽用中药临床研究技术指导原则公告', note: '农业农村部按动物和证候发布研究原则；该公告的15项原则面向猪、牛、鸡，不能当作犬猫疗效证据。', url: 'https://www.moa.gov.cn/govpublic/xmsyj/202506/t20250611_6474562.htm' },
     { id: 'wsava', kind: '兽医指南', title: 'WSAVA 全球营养指南与工具', note: '提供饮食史、体重与体况评分等营养评估工具；有中文版资源。', url: 'https://wsava.org/Global-Guidelines/Global-Nutrition-Guidelines/' },
     { id: 'vca-herb', kind: '兽医科普', title: 'VCA 兽医草本治疗说明', note: '提醒人和动物、犬和猫之间的代谢差异；草本使用应先有准确诊断和兽医指导。', url: 'https://vcahospitals.com/know-your-pet/veterinary-herbal-therapy' },
     { id: 'vca-supplement', kind: '兽医科普', title: 'VCA 如何选择宠物补充品', note: '说明补充品证据与质量控制的限制，并提供查看成分标签的要点。', url: 'https://vcahospitals.com/know-your-pet/supplements---selecting-supplements-for-your-pet' },
@@ -46,17 +47,17 @@ window.WELLNESS_DATA = {
     { id: 'skin', title: '掉毛、抓痒或舔毛', observe: '翻开毛看一眼，皮肤有没有发红、结痂或皮屑？', series: 'skin', alert: '抓破皮、渗液、大片脱毛或持续瘙痒，应就医。' }
   ],
   series: [
-    { id: 'immunity', title: '强化免疫', icon: '护', need: '日常活力与免疫支持', intro: '“抵抗力差”不是诊断。先确认营养、疫苗、驱虫、睡眠与基础疾病，再讨论补充品。', herb: '黄芪、人参、白术等见于传统补气配方；不能据此推断能延寿或预防疾病。', product: { name: 'PetzUp 补气活力配方', scene: '希望了解传统补气类产品的主人；实际适用性需兽医判断。', sign: '活动量下降等表现，须先排查疾病。', ingredients: '红人参、黄芪、白术、当归等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/bu-zhong-yi-qi-tang' } },
-    { id: 'digestion', title: '肠胃调理', icon: '胃', need: '消化与排便日常管理', intro: '先记录换粮、零食和排便；持续腹泻或呕吐不能当作“脾胃虚弱”自行处理。', herb: '白术、茯苓、陈皮等见于传统健脾和胃配方；犬猫使用需核对具体配方。', product: { name: 'PetzUp 肠胃调理配方', scene: '关注排便与食欲日常管理时，可了解其配方信息。', sign: '软便、食欲变化；持续或加重应就医。', ingredients: '白术、茯苓、陈皮、甘草等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/liu-jun-zhi-tang' } },
-    { id: 'liver', title: '保肝护肝', icon: '肝', need: '体检后的肝脏健康管理', intro: '肝脏养护应从兽医解读的检查结果出发，不能靠“肝脏负担重”等模糊说法选产品。', herb: '枸杞子、当归等见于传统滋养肝肾配方；不等于能改善肝功能指标。', product: { name: 'PetzUp 肝肾双补配方', scene: '已有兽医评估、希望了解草本配方时。', sign: '不用于凭外观判断肝病；异常指标应复诊。', ingredients: '生地黄、枸杞子、当归、麦门冬等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/yi-guan-jian' } },
-    { id: 'joints', title: '健骨补钙', icon: '骨', need: '关节活动与骨骼营养', intro: '起身慢可能与疼痛、体重或年龄有关。完整主粮之外是否需要补钙，要按饮食结构判断。', herb: '独活、杜仲、桑寄生等见于传统关节养护配方；草本配方不等于补钙。', product: { name: 'PetzUp 关节骨骼配方', scene: '关注关节活动的主人，可了解其草本配方。', sign: '起身变慢、活动减少；跛行和疼痛须就医。', ingredients: '独活、杜仲、桑寄生等；该产品并非钙补充剂。', url: 'https://www.petzup.com/zh-hans/products/du-huo-ji-sheng-tang' } },
-    { id: 'skin', title: '护肤美发', icon: '毛', need: '皮肤与被毛养护', intro: '掉毛和瘙痒常有不同原因，先排查寄生虫、皮肤病、过敏及营养问题。', herb: '地肤子、白鲜皮等见于传统皮肤配方；不能替代病因检查。', product: { name: 'PetzUp 皮肤舒缓配方', scene: '了解草本皮肤产品时，先核对兽医诊断与配方。', sign: '抓痒、皮屑或掉毛；红肿渗液应就医。', ingredients: '地肤子、白鲜皮、黄芩等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/long-dan-er-miao-san' } }
+    { id: 'immunity', title: '活力与免疫', icon: '护', need: '活动减少要查什么？', intro: '它平时一听见拿牵引绳就跑过来，最近却趴着不动。把变化从哪天开始、胃口有没有变一起记下来。', herb: '黄芪、人参、白术等见于传统补气配方；不能据此推断能延寿或预防疾病。', product: { name: 'PetzUp 补气活力配方', scene: '希望了解传统补气类产品的主人；实际适用性需兽医判断。', sign: '活动量下降等表现，须先排查疾病。', ingredients: '红人参、黄芪、白术、当归等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/bu-zhong-yi-qi-tang' } },
+    { id: 'digestion', title: '消化与排便', icon: '胃', need: '换粮后怎样记录排便？', intro: '先记录换粮、零食和排便；持续腹泻或呕吐不能当作“脾胃虚弱”自行处理。', herb: '白术、茯苓、陈皮等见于传统健脾和胃配方；犬猫使用需核对具体配方。', product: { name: 'PetzUp 消化与排便配方', scene: '关注排便与食欲日常管理时，可了解其配方信息。', sign: '软便、食欲变化；持续或加重应就医。', ingredients: '白术、茯苓、陈皮、甘草等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/liu-jun-zhi-tang' } },
+    { id: 'liver', title: '肝脏检查', icon: '肝', need: '复查要带哪些报告？', intro: '把两次检查的日期、指标、单位和参考范围放在一起。告诉兽医期间换过哪些药、主粮或补充品。', herb: '枸杞子、当归等见于传统滋养肝肾配方；不等于能改善肝功能指标。', product: { name: 'PetzUp 肝肾双补配方', scene: '已有兽医评估、希望了解草本配方时。', sign: '不用于凭外观判断肝病；异常指标应复诊。', ingredients: '生地黄、枸杞子、当归、麦门冬等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/yi-guan-jian' } },
+    { id: 'joints', title: '关节与骨骼', icon: '骨', need: '走路慢就要补钙吗？', intro: '起身慢可能与疼痛、体重或年龄有关。完整主粮之外是否需要补钙，要按饮食结构判断。', herb: '独活、杜仲、桑寄生等见于传统关节养护配方；草本配方不等于补钙。', product: { name: 'PetzUp 关节骨骼配方', scene: '关注关节活动的主人，可了解其草本配方。', sign: '起身变慢、活动减少；跛行和疼痛须就医。', ingredients: '独活、杜仲、桑寄生等；该产品并非钙补充剂。', url: 'https://www.petzup.com/zh-hans/products/du-huo-ji-sheng-tang' } },
+    { id: 'skin', title: '皮肤与被毛', icon: '毛', need: '换毛还是皮肤痒？', intro: '梳子上留下的毛多了，还是总在舔同一个地方？拍一张局部照片，再记下最近洗澡和驱虫的时间。', herb: '地肤子、白鲜皮等见于传统皮肤配方；不能替代病因检查。', product: { name: 'PetzUp 皮肤舒缓配方', scene: '了解草本皮肤产品时，先核对兽医诊断与配方。', sign: '抓痒、皮屑或掉毛；红肿渗液应就医。', ingredients: '地肤子、白鲜皮、黄芩等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/long-dan-er-miao-san' } }
   ],
   seriesExtra: {
     immunity: { daily: ['按时疫苗与驱虫，记录体重与体况', '保证完整均衡饮食，不靠单一补充品', '规律作息与适量运动；活力下降先查原因'], myths: ['「吃补品就不生病」——疫苗、驱虫与营养才是基础', '「越贵越补」——成分、剂量要对着标签看'] },
-    digestion: { daily: ['7–10 天渐进换粮，逐日记录排便', '固定喂食时间，避免频繁换零食', '持续软便先留样本供兽医检查'], myths: ['「软便就是脾胃虚」——先排除寄生虫、感染、食物不耐受', '「益生菌万能」——菌株与剂量要对应具体问题'] },
+    digestion: { daily: ['换粮时写下新旧粮的比例和每天排便的次数', '固定喂食时间，避免频繁换零食', '持续软便请联系兽医，询问是否需要留样'], myths: ['「软便就是脾胃虚」——先排除寄生虫、感染、食物不耐受', '「益生菌万能」——菌株与剂量要对应具体问题'] },
     liver: { daily: ['按兽医安排复查肝指标', '核对正在用的药与补充品，防相互作用', '控制体重，避免霉变食物'], myths: ['「护肝片能降指标」——不能替代病因治疗', '「眼白发黄才要紧」——异常指标可能毫无外观表现'] },
-    joints: { daily: ['控制体重，体况比「补钙」更关键', '做低冲击运动，避免滑地跳跃', '记录起身、上下楼变化并拍视频'], myths: ['「关节不好就补钙」——多数是软骨与炎症问题', '「老了就该慢」——疼痛可管理，应先评估'] },
+    joints: { daily: ['定期称重，和兽医一起看体况', '做低冲击运动，避免滑地跳跃', '记录起身、上下楼变化并拍视频'], myths: ['「关节不好就补钙」——多数是软骨与炎症问题', '「老了就该慢」——疼痛可管理，应先评估'] },
     skin: { daily: ['按兽医确认的计划做体外驱虫，勤查耳根与趾间', '洗澡后彻底吹干，选温和洗护', '记录瘙痒部位与季节性变化'], myths: ['「掉毛就是缺营养」——先排查寄生虫、过敏与内分泌', '「草本止痒更安全」——不能替代病因检查'] }
   },
   extraSignals: [
