@@ -40,6 +40,20 @@ for(const x of INGREDIENTS) {
 }
 for(const x of SITE_DATA.recipes) assert.ok(read(decodeURIComponent(x.download)).length,x.id);
 require('./data/studies.js');
+require('./data/course.js');
+require('./data/labs.js');
+unique(CLASS_LABS.items,'id');
+for (const lesson of COURSE_DATA.lessons) assert.ok(CLASS_LABS.items.some(x=>x.id===lesson.id),lesson.id);
+for (const item of CLASS_LABS.items) {
+  assert.ok(item.prompt && item.guide && COURSE_DATA.lessons.some(l=>l.id===(item.lesson||item.id)),item.id);
+  for (const ref of item.refs||[]) {
+    const [title,url]=CLASS_LABS.sources[ref];
+    link(url);
+    assert.ok(credits.includes(url) && credits.includes(title),ref);
+  }
+  for (const [,answer] of item.rows||[]) assert.ok(item.groups[answer],item.id);
+}
+console.log('已核对互动实验',CLASS_LABS.items.length,'项。');
 assert.ok(FIELD_NOTES.films.length && STUDIES.length);
 for(const [id,title,author] of FIELD_NOTES.films) {
   assert.match(id,/^BV[a-zA-Z0-9]{10}$/);

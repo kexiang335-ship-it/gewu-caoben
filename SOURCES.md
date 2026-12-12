@@ -149,3 +149,19 @@
 - [犬的淀粉消化与驯化 · Axelsson 等，Nature，2013](https://www.nature.com/articles/nature11837)
 - [伴侣犬衰老的长期随访 · Creevy 等，Nature，2022](https://www.nature.com/articles/s41586-021-04282-9)
 - [肥胖程度与犬猫减重结局 · Broome 等，Scientific Reports，2023](https://www.nature.com/articles/s41598-023-50197-y)
+
+## 互动课堂 · 2026-12-12
+
+七节随课推演沿用各课标注的教材与本地讲义。病例、样签和读数为本站虚构练习。教师提问与判读反馈为教学设计，不属于临床结论。
+
+标本图、过程示意图与关系图由本站用 SVG 绘制。性状特征参考西湖大学神农知识库收录的 2020 年版《中国药典》资料，未复制原图。干燥仅借用湿基质量守恒关系，色谱只模拟读板，不提供实验工艺参数。两所中医院校的教学案例仅供交互设计参考。
+
+- [上海中医药大学 · 生药学实验室](https://jxsyzx.shutcm.edu.cn/ggjzyyxsy/2024/0423/c3943a159697/page.htm)
+- [南京中医药大学 · 临床思维训练](https://xnfzsyjx.njucm.edu.cn/ResourceDetail.aspx?rid=CDD4C37101AC8525)
+- [西湖大学神农知识库 · 陈皮](https://shennongalpha.westlake.edu.cn/knowledge/nmm-00jg)
+- [西湖大学神农知识库 · 甘草](https://shennongalpha.westlake.edu.cn/knowledge/nmm-00ma)
+- [西湖大学神农知识库 · 山药](https://shennongalpha.westlake.edu.cn/knowledge/nmm-009e)
+- [得州农工大学 · 干燥质量守恒（第 5 章）](https://pheed.tamu.edu/wp-content/uploads/sites/102/2026/01/Chapter-5-Drying-and-Storage-of-Cereal-Crops.pdf#page=7)
+- [威斯康星大学麦迪逊分校 · 薄层色谱判读](https://www2.chem.wisc.edu/deptfiles/genchem/lab/labdocs/modules/tlc/tlcinterp.htm)
+- [华东师范大学 · 五行生克关系（第 40 页）](https://faculty.ecnu.edu.cn/picture/article/581/4c/13/70698a88404ba500daaabf610ca7/05207aa1-ebf0-45e8-892e-d362823c4ab7.pdf.x#page=40)
+- [农业农村部 · 宠物饲料标签规定](https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm)

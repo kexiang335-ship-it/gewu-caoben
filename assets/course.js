@@ -36,6 +36,7 @@
       mistakes: {},
       events: [],
       settings: { teacher: false },
+      labs: {},
       lastLesson: null
     };
   }
@@ -50,6 +51,12 @@
   }
 
   let state = loadState();
+  const labs = window.createClassLabs(window.CLASS_LABS, lessons, id => {
+    if (!state.labs[id]) {
+      state.labs[id] = true;
+      save();
+    }
+  });
   let timerId = null;
   let bankFilters = { lesson: 'all', kind: 'all', difficulty: 'all', pool: 'all', count: '10' };
 
@@ -308,6 +315,7 @@
     if (page === 'learn') active = parts[1];
     if (page === 'attempt' || page === 'result') active = 'exam';
     if (page === 'practice') active = 'bank';
+    labs.leave(page === 'lab');
     applyTeacher();
     renderSidebar(active);
     main.innerHTML = viewFor(page, parts);
@@ -319,6 +327,7 @@
 
   function viewFor(page, parts) {
     switch (page) {
+      case 'lab': return labs.view(parts[1], state.settings.teacher);
       case 'learn': {
         const lesson = lessonById[parts[1]];
         return lesson ? viewLesson(lesson) : notFound('没有找到这个知识点。');
@@ -348,6 +357,7 @@
   }
 
   function afterRender(page, parts) {
+    if (page === 'lab') labs.enter();
     if (page === 'learn' && lessonById[parts[1]]) {
       state.lastLesson = parts[1];
       save();
@@ -420,6 +430,7 @@
 
         <div class="hero-actions">
           <a class="btn" href="#/learn/${next.id}">${stat.answered?"继续":"开始"} · ${esc(next.title)}</a>
+          <a class="btn ghost" href="#/lab/herbs">互动实验</a>
           <a class="btn ghost" href="#/exam/diagnostic">入门测验</a>
           <a class="btn ghost" href="#/bank">题库</a>
         </div>
@@ -432,6 +443,7 @@
         <div class="stat-card"><strong>${stat.mistakes}</strong><span>待复习错题</span></div>
       </div>` : ''}
 
+      ${state.settings.teacher ? '<div class="lab-teacher-link"><a class="btn" href="#/teacher">教师工作台 →</a></div>' : ''}
       <section class="panel">
         <div class="panel-head"><div><h2>课程目录</h2></div><a class="text-link" href="#/record">学习档案 →</a></div>
         ${lessonCards}
@@ -442,6 +454,7 @@
         <div class="paper-grid">${C.papers.map(paperCard).join('')}</div>
       </section>
 
+      ${labs.index(state.settings.teacher ? {} : state.labs)}
       <p class="source-note">${esc(C.sourceNote)} 本课程用于教学演示，不构成诊疗或处方。</p>`;
   }
 
@@ -491,6 +504,7 @@
           </div>
           <div class="hero-actions">
             <button class="btn" data-action="start-lesson-practice" data-lesson="${lesson.id}">开始本课独立练习（${practiceQuestions.length} 题）</button>
+            <a class="btn ghost" href="#/lab/${lesson.id}">随课推演 · ${window.CLASS_LABS.items.find(x=>x.id===lesson.id).title}</a>
             <a class="btn ghost" href="#/bank">到题库筛选</a>
           </div>
         </header>
@@ -957,6 +971,7 @@
       <div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>知识点</th><th>状态</th><th>样本</th><th>正确率</th><th>提示</th><th>进度</th></tr></thead><tbody>${masteryRows}</tbody></table></div>
     </section>
 
+    ${labs.index(state.labs)}
     <section class="panel">
       <div class="panel-head"><div><h2>整卷成绩</h2><p>只统计已交卷的整卷作答；专项训练不进入这里。</p></div></div>
       ${exams.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>试卷</th><th>分数</th><th>正确率</th><th>用时</th><th>交卷时间</th><th></th></tr></thead><tbody>
@@ -1014,6 +1029,7 @@
     return `<div class="page-head">
       <h1>教师工作台</h1>
       </div>
+    ${labs.index()}
     ${papers()}
     <section class="panel">
       <div class="panel-head"><div><h2>题目审校</h2><p>共 ${C.questions.length} 题。答案仅供教师核对，不应在作答前展示给学生。</p></div></div>
