@@ -17,7 +17,7 @@ window.COURSE_DATA = {
     {
       id: 'intro',
       title: '整体观与辨证论治',
-      short: '“没吃早饭”是观察到的现象。要说清原因，还缺哪些信息？',
+      short: '食欲变化与问诊记录',
       minutes: 25,
       source: '教材绪论；本地讲义第 1–2 页',
       goals: [
@@ -67,7 +67,7 @@ window.COURSE_DATA = {
     {
       id: 'yinyang',
       title: '阴阳与五行：分类工具',
-      short: '白天和夜间怎么分阴阳？如果只看白天，比较的对象又是谁？',
+      short: '昼夜与时段的相对关系',
       minutes: 30,
       source: '教材第一章；本地讲义第 2–6 页',
       goals: [
@@ -117,7 +117,7 @@ window.COURSE_DATA = {
     {
       id: 'zangfu',
       title: '脏腑：功能系统的语言',
-      short: '中兽医说的“脾”和检查单上的脾脏，指的是同一件事吗？',
+      short: '中兽医脏腑与解剖学器官',
       minutes: 30,
       source: '教材第二章；本地讲义第 7–10 页',
       goals: [
@@ -167,7 +167,7 @@ window.COURSE_DATA = {
     {
       id: 'qixue',
       title: '气、血、津液的关系',
-      short: '皮肤弹性变差，尿量也变少。哪些能写进记录，哪些还要核实？',
+      short: '皮肤弹性与尿量记录',
       minutes: 25,
       source: '教材第三章；本地讲义第 10–12 页',
       goals: [
@@ -217,7 +217,7 @@ window.COURSE_DATA = {
     {
       id: 'sizhen',
       title: '四诊：把观察变成记录',
-      short: '家里人说“它这几天蔫了”，接下来你会问什么？',
+      short: '精神状态与四诊问项',
       minutes: 35,
       source: '教材第六章；本地讲义第 14–18 页',
       goals: [
@@ -268,7 +268,7 @@ window.COURSE_DATA = {
     {
       id: 'bagang',
       title: '八纲辨证：组织线索',
-      short: '两条线索指向不同的判断，该把哪一项暂时留空？',
+      short: '线索冲突与存疑项',
       minutes: 35,
       source: '教材第七章；本地讲义第 19–22 页',
       goals: [
@@ -318,7 +318,7 @@ window.COURSE_DATA = {
     {
       id: 'safety',
       title: '方药、针灸与食养的边界',
-      short: '看到一份配方，先核对哪些信息才能和兽医讨论？',
+      short: '配方核对与用药风险',
       minutes: 30,
       source: '教材第九至十五章；格物草本网食养导论',
       goals: [

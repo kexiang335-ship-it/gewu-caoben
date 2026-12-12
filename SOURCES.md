@@ -96,7 +96,7 @@
 
 图表依据 [Stockman 等 2013 年研究](https://pubmed.ncbi.nlm.nih.gov/23683013/) 与[加州大学戴维斯分校摘要](https://ccah.vetmed.ucdavis.edu/sites/g/files/dgvnsk4586/files/local_resources/pdfs/Homemade_dog_food_recipes_July-15-2013_UCD-News.pdf)。统计对象为 200 份成犬维持期食谱。日常卫生参照[美国 FDA](https://www.fda.gov/animal-veterinary/animal-health-literacy/tips-safe-handling-pet-food-and-treats)。
 
-[康奈尔大学猫健康中心护理视频](https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/medication-care)使用学院公布的[刷牙](https://www.youtube.com/playlist?list=PLgyMKAquGJOZHeMX7VmuAuCrujjBPPY1O)和[剪指甲](https://www.youtube.com/playlist?list=PLgyMKAquGJOamRhk1qN-qfVlfv5Qif48s)播放列表，仅外链，不转载视频或缩略图。
+
 
 实拍图片取自 [Unsplash 免费许可](https://unsplash.com/license) 下的单张作品，按下载页记录作者。保存宽 1050 像素的 JPEG，页面按版心裁切。仅作日常情景配图，不代表病例或推荐关系。
 
@@ -105,3 +105,47 @@
 - `assets/art/run.jpg`　[草地奔跑 · Marian Florinel Condruz](https://unsplash.com/photos/a-golden-retriever-dog-running-in-a-grassy-field-ZWP0VKqgupw)
 - `assets/art/walk.jpg`　[户外活动 · Michelle Huber](https://unsplash.com/photos/golden-retriever-running-on-green-grass-field-during-daytime-b7MWU185w3s)
 - `assets/art/coat.jpg`　[理毛 · C](https://unsplash.com/photos/an-orange-tabby-cat-grooming-its-paw-ubg-07k3VOc)
+
+## 栏目导图与养宠专栏
+
+[栏目导图](map.svg)以杜老师建议为依据。亚健康自查与保健系列为独立一级入口。五个系列名仅作选题分类，不能用于推断商品疗效。
+
+### 专栏依据
+
+- [上海市农业农村委 · 饲养宠物猫](https://nyncw.sh.gov.cn/bwbdcwl/20230926/e76d3ba8229b45cba3c7b6f0a489112d.html)
+- [上海市政府 · 虹口区养犬办事指南（当地示例）](https://www.shanghai.gov.cn/nw17239/20260708/e44b5502609740328edd4176e96dfd72.html)
+- [康奈尔大学 · 猫到家前的准备](https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/choosing-and-caring-your-new-cat)
+- [英国 PDSA · 接幼犬用品清单](https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/new-puppy-checklist)
+- [英国 PDSA · 幼犬到家第一天](https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/first-day-and-night-with-puppy)
+- [英国 PDSA · 犬分娩与急诊](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/whelping-a-guide-to-your-dog-giving-birth)
+- [英国 PDSA · 猫分娩与急诊](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-labour-a-guide-to-your-cat-giving-birth)
+- [默沙东兽医手册 · 犬猫分娩与产后护理](https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/labor-delivery-and-postpartum-care-in-bitches-and-queens)
+- [默沙东兽医手册 · 新生幼犬幼猫照护](https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/management-of-the-neonate-in-dogs-and-cats)
+- [康奈尔大学 · 母犬正常产程](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/normal-whelping-process)
+- [VCA 动物医院 · 母猫妊娠与分娩](https://vcahospitals.com/know-your-pet/pregnancy-and-parturition-in-cats)
+
+### 国内视频
+
+以下均为哔哩哔哩创作者原页，标题为站内简写。2026-12-12 核对原页、发布者和时长。仅作延伸观看，未下载视频或使用封面，不作为临床指导。
+
+- [新手养猫的日常准备 · 桃鱼七夕大脸萌](https://www.bilibili.com/video/BV1Bc411w7UJ/)
+- [幼犬到家的第一周 · 艾老师-宠物行为训练](https://www.bilibili.com/video/BV1Tu411x7hn/)
+- [给猫刷牙 · 羊羊在养猫](https://www.bilibili.com/video/BV1reHrzoEsa/)
+- [猫咪剪指甲与日常护理 · 李多猫UMAO](https://www.bilibili.com/video/BV1LG4y1i7Fw/)
+- [犬难产就医案例（含医疗画面） · 兽医侠脑哥](https://www.bilibili.com/video/BV1LPx3z6E45/)
+- [医生与兽医谈养宠习惯 · 大物是也](https://www.bilibili.com/video/BV1UV4y1L7Sv/)
+
+### 摄影
+
+沿用上文 Unsplash 免费许可。按页面比例裁切，非病例照片。
+
+- assets/art/family.jpg　[母猫和幼猫 · Maximus Beaumont](https://unsplash.com/photos/a-mother-cat-nurses-her-kittens-k6i1NKpSKW0)
+- assets/art/puppy.jpg　[毯子旁的小狗 · Viktoria Lavrynenko](https://unsplash.com/photos/a-puppy-laying-on-the-floor-next-to-a-blanket-ZvspET7SMhw)
+- assets/art/nursing.jpg　[母犬和幼犬 · Rafael Hoyos Weht](https://unsplash.com/photos/a-mother-dog-nurses-her-puppies-in-the-grass-F7hRhBlR11c)
+- assets/art/kitten.jpg　[睡梦中的幼猫 · Zetong Li](https://unsplash.com/photos/a-small-kitten-sleeping-on-top-of-a-blanket-yP9RVhXbC60)
+
+### 教师备课文献
+
+- [犬的淀粉消化与驯化 · Axelsson 等，Nature，2013](https://www.nature.com/articles/nature11837)
+- [伴侣犬衰老的长期随访 · Creevy 等，Nature，2022](https://www.nature.com/articles/s41586-021-04282-9)
+- [肥胖程度与犬猫减重结局 · Broome 等，Scientific Reports，2023](https://www.nature.com/articles/s41598-023-50197-y)

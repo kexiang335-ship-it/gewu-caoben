@@ -500,7 +500,7 @@
           <button data-read="work">练习</button><button data-read="mistakes">易错点</button>
           <button data-read="references">出处</button>
         </nav>
-        <details class="lesson-plan"><summary>学完这课，你能做什么？</summary>
+        <details class="lesson-plan"><summary>学习目标</summary>
           <ul class="goal-list">${lesson.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
         </details>
         ${prereqLesson ? `<div class="prereq-box">
@@ -521,17 +521,17 @@
           <div class="example-box">
             <h3>${esc(lesson.example.title)}</h3>
             <p class="example-stem">${esc(lesson.example.stem)}</p>
-            <details class="reasoning"><summary>看解题过程</summary><ol class="step-list">${lesson.example.steps.map((s, i) => `<li><span class="step-label">${esc(s.label)}</span><p>${esc(s.text)}</p></li>`).join('')}</ol>
+            <details class="reasoning"><summary>解题过程</summary><ol class="step-list">${lesson.example.steps.map((s, i) => `<li><span class="step-label">${esc(s.label)}</span><p>${esc(s.text)}</p></li>`).join('')}</ol>
             <div class="takeaway"><strong>小结</strong>${esc(lesson.example.takeaway)}</div></details>
           </div>
         </section>
 
         <section class="lesson-block">
-          <h2>换个情形</h2>
+          <h2>变式练习</h2>
           <div class="variant-box">
             <p class="example-stem">${esc(lesson.variant.stem)}</p>
             <p>${esc(lesson.variant.prompt)}</p>
-            <details class="reasoning"><summary>看提示</summary><p>${esc(lesson.variant.note)}</p></details>
+            <details class="reasoning"><summary>提示</summary><p>${esc(lesson.variant.note)}</p></details>
           </div>
         </section>
 
@@ -560,14 +560,14 @@
           </div>
         </section>
 
-        ${state.settings.teacher ? `<section class="lesson-block teacher-note"><h2>教师备课提示</h2><p>${esc(lesson.teacherNote)}</p><p class="muted-text">参考章节：${esc(lesson.source)}。课堂示例为教学模拟，不用于真实动物诊断。</p></section>` : ''}
+        ${state.settings.teacher ? `<section class="lesson-block teacher-note"><h2>备课要点</h2><p>${esc(lesson.teacherNote)}</p><p class="muted-text">参考章节：${esc(lesson.source)}。课堂示例为教学模拟，不用于真实动物诊断。</p></section>${papers(lesson.id)}` : ''}
 
         <footer class="lesson-footer">
           ${index > 0 ? `<a class="btn sm ghost" href="#/learn/${lessons[index - 1].id}">← ${esc(lessons[index - 1].title)}</a>` : '<span></span>'}
           ${index < lessons.length - 1 ? `<a class="btn sm" href="#/learn/${lessons[index + 1].id}">下一课：${esc(lessons[index + 1].title)} →</a>` : '<a class="btn sm" href="#/exam/final">进入结课综合卷 →</a>'}
         </footer>
         <section id="references" class="source-note">
-          <h2>本课出处</h2>
+          <h2>参考章节</h2>
           <p>刘钟杰、许剑琴主编《中兽医学》第四版 · ${esc(lesson.source.replaceAll('；',' · '))}</p>
           <p>本站编写的例题仅供练习，不作诊疗依据。</p>
           <a href="index.html#/${['intro','sizhen'].includes(lesson.id)?'symptoms':lesson.id==='safety'?'calculator':'theory'}">${['intro','sizhen'].includes(lesson.id)?'试着写一份观察记录':lesson.id==='safety'?'查食材成分与原始数据':'阅读食养导论'} →</a>
@@ -845,7 +845,7 @@
         <div class="result-copy">
           <div class="eyebrow">${r.passed ? '已及格' : '未及格'}</div>
           <h1>${esc(attempt.paperTitle)}</h1>
-          <p class="lead">${r.passed ? '达到及格线。下一步：把错题重练一遍，再做一次复测。' : '未达及格线。先看错题解析，回到对应知识点，再安排复测。'}</p>
+
           <div class="meta-row">
             <span class="pill ${r.passed ? 'good' : 'warn'}">${r.passed ? '通过' : '未通过'} · 及格线 ${r.passScore}%</span>
             <span class="pill muted">答对 ${r.correctCount} / ${r.total} 题</span>
@@ -986,9 +986,15 @@
   }
 
   /* ---------- 教师工作台 ---------- */
+  function papers(lesson){
+    const entries=window.STUDIES.filter(x=>!lesson||x.lesson===lesson);
+    return entries.length?`<section class="panel papers"><h2>备课文献</h2>
+    ${entries.map(x=>`<article class="citation"><h3>${x.topic}</h3><p>${x.text}</p>
+      <a class="text-link" href="https://www.nature.com/articles/${x.id}" target="_blank" rel="noopener">${x.author} · ${x.journal} · ${x.year} ↗</a></article>`).join('')}</section>`:'';
+  }
   function viewTeacher() {
     if (!state.settings.teacher) {
-      return `<div class="page-head"><h1>教师工作台</h1><p class="lead">用于查看题目审校信息、试卷蓝图与班级（本机）错因分布。</p></div>
+      return `<div class="page-head"><h1>教师工作台</h1><p class="lead">题目审校 · 备课文献 · 试卷与错因</p></div>
         <div class="panel empty-panel"><p>教师工作台需要先开启教师备课模式。</p><button class="btn" data-action="enable-teacher">开启教师备课模式</button></div>`;
     }
     const usage = {};
@@ -1007,8 +1013,8 @@
 
     return `<div class="page-head">
       <h1>教师工作台</h1>
-      <p class="lead">本页只读取本机作答数据；题目为原创，来源与审校状态可核对。</p>
-    </div>
+      </div>
+    ${papers()}
     <section class="panel">
       <div class="panel-head"><div><h2>题目审校</h2><p>共 ${C.questions.length} 题。答案仅供教师核对，不应在作答前展示给学生。</p></div></div>
       <div class="table-wrap"><table class="data-table teacher-table"><thead><tr><th>ID</th><th>知识点</th><th>题型</th><th>难度</th><th>答案</th><th>组卷次数</th><th>审校</th><th>来源</th></tr></thead><tbody>${rows}</tbody></table></div>

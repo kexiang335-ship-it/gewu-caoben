@@ -1,0 +1,75 @@
+/* 主页只列三项。桌面内页与手机菜单共用同一套标题。 */
+.at-home .site-nav,.at-home #menuToggle {display:none}
+.urgent-link {font-size:14px;color:#87422d;margin-right:10px;white-space:nowrap}
+.urgent-link:hover {text-decoration:underline;text-underline-offset:4px}
+.site-header .brand,.site-header .header-actions {flex-shrink:0}
+.at-home .front {border:none;display:grid;align-items:center;min-height:clamp(510px,calc(100svh - 219px),850px)}
+.at-home .front-inner {grid-template-columns:43% 57%;padding:clamp(36px,6vh,90px) 0}
+.at-home .front-copy {padding:0 0 0 5%}
+.at-home .front h1 {font-size:clamp(34px,4.1vw,56px);letter-spacing:.02em}
+.at-home .front img {max-height:550px}
+.contents {margin-top:clamp(32px,6vh,72px);width:min(94%,390px);border-bottom:var(--rule)}
+.contents a {display:flex;align-items:center;gap:1.2em;padding:21px 6px;border-top:var(--rule);font:600 clamp(23px,2.1vw,30px)/1.5 var(--serif);letter-spacing:.05em}
+.contents a span {font:500 .78em var(--serif);color:var(--brown)}
+.contents i {font:20px var(--sans);margin-left:auto;color:var(--brown)}
+.contents a:hover,.contents a:focus-visible {color:var(--brown)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .contents i {transition:transform .2s ease-out}
+  .contents a:hover i {transform:translateX(5px)}
+}
+.shelves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+.shelves .scene {aspect-ratio:1.9}
+.shelves h2,.column h2 {font-size:clamp(21px,2vw,27px);margin:28px 0 15px}
+.shelves .line-list>a {padding-block:14px}
+.directions small {font:15px var(--sans);margin-left:auto;color:var(--ink-soft)}
+.column .switcher {margin:18px 0 24px;font-size:17px}
+.column .scene {margin:24px 0;aspect-ratio:2.5}
+.column .emergency {display:block;line-height:1.9}
+.column .emergency strong {margin-right:1em}
+.column .tools {margin:30px 0 10px}
+.column .notes {padding-top:5px}
+.brief dt {font-weight:600;color:var(--green-dark)}
+.brief dd {margin:4px 0 18px;line-height:1.9}
+.column .tick {padding:14px 0}
+.citation {border-top:var(--rule);padding:18px 0}
+.citation h3 {font-size:18px;margin:0}
+.citation p {font-size:15px;color:var(--ink-soft);line-height:1.9;margin:8px 0}
+.film small {flex-shrink:0}
+#app .directions a {display:flex}
+@media(max-width:900px){
+  .shelves {grid-template-columns:1fr;gap:32px}
+  .shelves section {display:grid;grid-template-columns:38% 1fr;column-gap:6%;align-content:start}
+  .shelves .scene {grid-row:1/3;aspect-ratio:1.15}
+  .shelves h2 {margin-top:0}
+  .at-home .front-copy {padding-left:0}
+}
+@media(max-width:740px){
+  .at-home .front {min-height:0}
+  .at-home .front-inner {grid-template-columns:1fr;gap:4px;padding:18px 0 36px}
+  .at-home .front-copy {display:contents}
+  .at-home .front img {grid-row:1;width:min(100%,390px)}
+  .at-home .front h1 {text-align:center;font-size:clamp(28px,8vw,42px);margin:4px 0 18px}
+  .contents {margin:0 auto;width:min(98%,440px)}
+  .contents a {font-size:22px;padding:15px 8px}
+  .urgent-link {font-size:13px;margin:0 3px}
+  .header-actions {gap:4px}
+  .header-inner {gap:6px}
+  .header-inner .brand {gap:7px}
+  .brand-text strong {font-size:18px}
+  .column .scene {aspect-ratio:1.75}
+  .line-list>a.film {align-items:start;flex-direction:column;gap:5px}
+  .directions small {font-size:14px}
+}
+@media(max-width:540px){
+  .shelves section {display:block}
+  .shelves .scene {aspect-ratio:2.4}
+  .shelves h2 {margin:16px 0 10px}
+}
+@media(max-width:365px){
+  .site-header .brand-seal {display:none}
+  .header-inner .icon-btn {width:34px;height:36px}
+}
+@media print {
+  .column .switcher,.column .fine,.column .line-list,.column .tools,.column .doc-back {display:none}
+  .column .tick {padding:4px 0}
+}

@@ -23,7 +23,43 @@ window.FIELD_NOTES = {
     {"id":"appetite","species":"猫","title":"突然不吃东西","observe":"闻一闻就走，还是想吃却嚼不动？","alert":"猫突然拒食应尽快联系兽医，不要等几天再看。","source":{"org":"康奈尔大学","topic":"猫食欲不振","url":"https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/anorexia"},"log":["最后一次正常进食","实际吃进去多少","是否流涎、呕吐或躲藏"]},
     {"id":"toxin","species":"犬","title":"疑似误食有毒物","observe":"保留原包装，尽量估计误食时间与数量。","alert":"即使没有症状也应立即联系急诊，勿自行催吐。","source":{"org":"康奈尔大学","topic":"犬误食急救","url":"https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/first-aid-poisonous-substances"},"log":["原包装和成分","误食时间及大致数量","体重与现有表现"]}
   ],
+  films: [
+  [
+    "BV1Bc411w7UJ",
+    "新手养猫的日常准备",
+    "桃鱼七夕大脸萌"
+  ],
+  [
+    "BV1Tu411x7hn",
+    "幼犬到家的第一周",
+    "艾老师-宠物行为训练"
+  ],
+  [
+    "BV1reHrzoEsa",
+    "给猫刷牙",
+    "羊羊在养猫"
+  ],
+  [
+    "BV1LG4y1i7Fw",
+    "猫咪剪指甲与日常护理",
+    "李多猫UMAO"
+  ],
+  [
+    "BV1LPx3z6E45",
+    "犬难产就医案例（含医疗画面）",
+    "兽医侠脑哥"
+  ],
+  [
+    "BV1UV4y1L7Sv",
+    "医生与兽医谈养宠习惯",
+    "大物是也"
+  ]
+],
   photos: [
+    {"id":"family","caption":"母猫和幼猫","author":"Maximus Beaumont","url":"https://unsplash.com/photos/a-mother-cat-nurses-her-kittens-k6i1NKpSKW0"},
+    {"id":"puppy","caption":"毯子旁的小狗","author":"Viktoria Lavrynenko","url":"https://unsplash.com/photos/a-puppy-laying-on-the-floor-next-to-a-blanket-ZvspET7SMhw"},
+    {"id":"nursing","caption":"母犬和幼犬","author":"Rafael Hoyos Weht","url":"https://unsplash.com/photos/a-mother-dog-nurses-her-puppies-in-the-grass-F7hRhBlR11c"},
+    {"id":"kitten","caption":"睡梦中的幼猫","author":"Zetong Li","url":"https://unsplash.com/photos/a-small-kitten-sleeping-on-top-of-a-blanket-yP9RVhXbC60"},
   {
     "id": "meal",
     "caption": "饭碗旁",
@@ -56,6 +92,17 @@ window.FIELD_NOTES = {
   }
 ],
   references: [
+    {"id":"cncat","title":"上海市农业农村委 · 饲养宠物猫","url":"https://nyncw.sh.gov.cn/bwbdcwl/20230926/e76d3ba8229b45cba3c7b6f0a489112d.html","kind":"专栏资料","note":"饲养宠物猫"},
+    {"id":"cndog","title":"上海市政府 · 虹口区养犬办事指南（当地示例）","url":"https://www.shanghai.gov.cn/nw17239/20260708/e44b5502609740328edd4176e96dfd72.html","kind":"专栏资料","note":"虹口区养犬办事指南（当地示例）"},
+    {"id":"newcat","title":"康奈尔大学 · 猫到家前的准备","url":"https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/choosing-and-caring-your-new-cat","kind":"专栏资料","note":"猫到家前的准备"},
+    {"id":"newdog","title":"英国 PDSA · 接幼犬用品清单","url":"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/new-puppy-checklist","kind":"专栏资料","note":"接幼犬用品清单"},
+    {"id":"dogday","title":"英国 PDSA · 幼犬到家第一天","url":"https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/first-day-and-night-with-puppy","kind":"专栏资料","note":"幼犬到家第一天"},
+    {"id":"whelp","title":"英国 PDSA · 犬分娩与急诊","url":"https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/whelping-a-guide-to-your-dog-giving-birth","kind":"专栏资料","note":"犬分娩与急诊"},
+    {"id":"queen","title":"英国 PDSA · 猫分娩与急诊","url":"https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/cat-labour-a-guide-to-your-cat-giving-birth","kind":"专栏资料","note":"猫分娩与急诊"},
+    {"id":"labor","title":"默沙东兽医手册 · 犬猫分娩与产后护理","url":"https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/labor-delivery-and-postpartum-care-in-bitches-and-queens","kind":"专栏资料","note":"犬猫分娩与产后护理"},
+    {"id":"neonate","title":"默沙东兽医手册 · 新生幼犬幼猫照护","url":"https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/management-of-the-neonate-in-dogs-and-cats","kind":"专栏资料","note":"新生幼犬幼猫照护"},
+    {"id":"dogbirth","title":"康奈尔大学 · 母犬正常产程","url":"https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/normal-whelping-process","kind":"专栏资料","note":"母犬正常产程"},
+    {"id":"catbirth","title":"VCA 动物医院 · 母猫妊娠与分娩","url":"https://vcahospitals.com/know-your-pet/pregnancy-and-parturition-in-cats","kind":"专栏资料","note":"母猫妊娠与分娩"},
   {"id":"urgent-table","title":"默沙东兽医手册 · 何时就医","url":"https://www.merckvetmanual.com/multimedia/table/when-to-see-a-veterinarian","kind":"兽医手册","note":"急诊与尽快就诊的区别"},
   {
     "id": "foodplan",
@@ -91,13 +138,6 @@ window.FIELD_NOTES = {
     "url": "https://nyncw.sh.gov.cn/bwbdcwl/20240321/9a53cbbe3ae04b69a4f2883daaf8857b.html",
     "kind": "原始资料",
     "note": "耳、齿、眼护理"
-  },
-  {
-    "id": "video",
-    "title": "康奈尔大学 · 猫的日常护理视频",
-    "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/medication-care",
-    "kind": "原始资料",
-    "note": "猫的日常护理视频"
   },
   {
     "id": "bcs",

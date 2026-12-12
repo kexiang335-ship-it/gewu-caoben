@@ -39,8 +39,16 @@ for(const x of INGREDIENTS) {
     assert.ok(x[n]===null || (Number.isFinite(x[n]) && x[n]>=0),x.label+' '+n);
 }
 for(const x of SITE_DATA.recipes) assert.ok(read(decodeURIComponent(x.download)).length,x.id);
-const videos=[...app.matchAll(/'(PL[a-zA-Z0-9_-]{20,})'/g)];
-assert.ok(videos.length,'护理视频');
-for(const [,id] of videos)assert.ok(credits.includes('playlist?list='+id),'视频出处 '+id);
+require('./data/studies.js');
+assert.ok(FIELD_NOTES.films.length && STUDIES.length);
+for(const [id,title,author] of FIELD_NOTES.films) {
+  assert.match(id,/^BV[a-zA-Z0-9]{10}$/);
+  assert.ok(title && author && credits.includes('bilibili.com/video/'+id+'/'),title);
+}
+for(const p of STUDIES)assert.ok(p.journal && p.year && credits.includes('nature.com/articles/'+p.id),p.topic);
+for(const f of ['index.html','course.html','data/fieldnotes.js','assets/app.js','assets/course.js'])
+  assert.ok(!/youtu(?:be|\.be)/i.test(read(f)),f+' 视频平台');
+for(const title of ['亚健康自查','保健系列','食养与养宠'])
+  for(const f of ['index.html','assets/app.js','map.svg'])assert.ok(read(f).includes(title),title);
 assert.ok(read('AGENTS.md').includes('编辑与发布标准.md') && read('编辑与发布标准.md').includes('查证'));
 console.log('已核对',signals.length,'条症状、',photos.length,'张照片、',INGREDIENTS.length,'种食材、',SITE_DATA.recipes.length,'份食谱。');

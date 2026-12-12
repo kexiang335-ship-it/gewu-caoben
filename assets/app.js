@@ -94,55 +94,51 @@
   W.sources.push(...F.references);
   const photo=(name,alt)=>`<img class="scene" loading="lazy" src="assets/art/${name}.jpg" alt="${esc(alt)}">`;
   const storyLink=i=>'#/theory/'+encodeURIComponent(D.articles[i].id);
-  const stories=[
-    ['meal','狗饭里，多加一勺算多少？','#/meals','小狗守在装着主粮的碗旁'],
-    ['water','猫喝水多了，先看什么？','#/symptoms/water','猫从透明水碗里喝水'],
-    ['run','它为什么在散步时停下？','#/symptoms/energy','草地上奔跑的金毛犬']
-  ];
+  const sections=[['一','亚健康自查','symptoms'],['二','保健系列','series'],['三','食养与养宠','learn']];
+  const directions={immunity:'强化免疫',digestion:'肠胃调理',liver:'保肝护肝',joints:'健骨补钙',skin:'护肤美发'};
   function home(){
-    return `<section class="front"><div class="wrap front-inner">
-      <div class="front-copy"><h1>犬猫的<br>中药食养</h1>
-      <div class="actions"><a class="btn" href="#/meals">从一餐开始 <span>→</span></a>
-      <a class="quiet-link" href="#/symptoms">查症状</a></div></div>
-      <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木与小黄花间的柴犬和狸花猫">
-    </div></section>
-    <nav class="wrap quick" aria-label="常用工具"><a href="#/guides/urgent">何时急诊</a><a href="#/journal">饮食记录</a><a href="#/calculator">食材计算器</a><a href="#/recipes">鲜食食谱</a></nav>
-    <section class="wrap features">${stories.map(([img,t,link,alt])=>`<a href="${link}">${photo(img,alt)}<h2>${t}</h2></a>`).join('')}</section>
-    <section class="wash"><div class="wrap reading">
-      <div><h2>读懂草本与配方</h2><nav class="line-list">
-        <a href="${storyLink(1)}">古书里的“凉”，指温度吗？</a>
-        <a href="${storyLink(3)}">山药干和复方粉有什么不同？</a>
-        <a href="#/series">核对草本产品的配料表</a>
-        <a href="#/nutrition">对照食材成分</a>
-      </nav></div><a class="class-link" href="course.html">${art('books')}<h2>中兽医学课堂 →</h2></a>
-    </div></section>`;
+    return `<section class="front"><div class="wrap front-inner"><div class="front-copy">
+      <h1>中药<span>×</span>宠物保健</h1><nav class="contents" aria-label="首页目录">
+      ${sections.map(([num,name,route])=>`<a href="#/${route}"><span>${num}</span>${name}<i aria-hidden="true">→</i></a>`).join('')}</nav></div>
+      <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木间的柴犬与狸花猫"></div></section>`;
   }
-
+  const shelves=[
+    ['养宠专栏','puppy',[['第一次养宠','first'],['犬猫生产与产后','birth'],['日常护理与视频','guides']]],
+    ['饮食工具','meal',[['一日饮食','meals'],['饮食记录','journal'],['鲜食食谱','recipes'],['食材成分对照','nutrition'],['食材计算器','calculator']]],
+    ['中药食养','water',[['食养导读','theory'],['中兽医学课堂','course.html'],['典籍库','library'],['术语表','guides/glossary'],['资料来源','sources']]]
+  ];
+  function learn(){
+    return `<div class="wrap section">${sectionHead('食养与养宠','食谱')}
+      <div class="shelves">${shelves.map(([title,img,list])=>`<section>${photo(img,'')}<h2>${title}</h2>
+        <nav class="line-list" aria-label="${title}">${list.map(([t,r])=>`<a href="${r==='course.html'?r:'#/'+r}">${t}</a>`).join('')}</nav>
+      </section>`).join('')}</div></div>`;
+  }
   function meals(){
-    return `<article class="wrap section sheet feature-page"><h1>狗饭里，多加一勺算多少？</h1>
+    return `<article class="wrap section sheet feature-page"><h1>犬的一日饮食</h1>
       ${photo('meal','狗和一碗主粮')}
       <p class="opening">早上拌了半勺肉，训练时奖励了几块，晚饭后家里人又分了一口。要说清它一天吃了什么，只看饭碗就漏了两顿加餐。</p>
-      <h2>先把一天的食物摆在一起</h2>
+      <h2>一日饮食记录</h2>
       <table class="meal-table"><thead><tr><th>吃了什么</th><th>怎么记</th></tr></thead><tbody>
         <tr><th>主粮</th><td>称出盛进碗里的量，再减去剩下的量。</td></tr>
         <tr><th>鲜食</th><td>写明生重或熟重、去骨与否，别把一锅当一餐。</td></tr>
         <tr><th>零食</th><td>把训练奖励和家人给的小食也算上。</td></tr>
         <tr><th>补充品</th><td>拍下完整标签，记下实际用了多少。</td></tr>
       </tbody></table>
-      <a class="btn" href="#/journal">记下今天吃了什么 →</a>
-      <h2>食材多，营养就齐了吗？</h2>
+      <a class="btn" href="#/journal">填写记录 →</a>
+      <h2>自制食谱的营养缺口</h2>
       <figure class="survey"><strong>95%</strong><figcaption>研究中的 200 份成犬维持期食谱里，约 95% 至少有一种必需营养素不足。</figcaption>
         <div aria-hidden="true"></div>
         <small><a href="https://pubmed.ncbi.nlm.nih.gov/23683013/" target="_blank" rel="noopener">Stockman 等 · JAVMA 2013 ↗</a>　<a target="_blank" rel="noopener" href="https://ccah.vetmed.ucdavis.edu/sites/g/files/dgvnsk4586/files/local_resources/pdfs/Homemade_dog_food_recipes_July-15-2013_UCD-News.pdf">加州大学戴维斯分校原文 ↗</a></small>
       </figure>
       <p>研究人员分析的是书本和网站收集的食谱。这一比例不能用来预测某只狗患病的概率，也不适用于猫。</p>
-      <h2>每天能做的三件事</h2>
+      <h2>待办清单</h2>
       <ul class="routine"><li>固定用同一台秤记录体重，结合<a class="quiet-link" href="#/symptoms/weight">体况评分图</a>看腰线和肋骨。</li>
         <li>把家人一天给的零食集中记在一处，复诊时带上主粮包装。</li>
         <li>接触宠物食品前后洗手。用过的食盆和量勺及时清洗，剩下的湿粮及时冷藏或丢弃。</li></ul>
-      <h2>再看这一勺里有什么</h2><p>同样写着“山药”，鲜山药、干片和混有其他材料的粉末，称出来的十克并不相同。读本草可以了解“健脾”一词的来历。要判断手里的产品能不能加入日粮，还得看完整配料和现用药物。</p>
+      <h2>草本配料</h2><p>同样写着“山药”，鲜山药、干片和混有其他材料的粉末，称出来的十克并不相同。读本草可以了解“健脾”一词的来历。要判断手里的产品能不能加入日粮，还得看完整配料和现用药物。</p>
       <p>打算长期自制，或给正在吃处方粮的犬猫加餐，请先让兽医营养专业人员核算整份配方。</p>
       <nav class="line-list"><a href="${storyLink(3)}">药食同源的材料，犬猫也能吃吗？</a><a href="#/recipes">查阅食谱原稿</a></nav>
+      <details class="references"><summary>犬的淀粉消化研究</summary>${research('safety')}</details>
       ${sourceLinks(['foodplan','home-diet','wsava','weight-cn','vca-herb','foodsafe'])}</article>`;
   }
   const mealsFields=['日期、犬猫名与体重','主粮与实际吃下的量','鲜食、生熟状态与重量','零食、训练奖励和家人加餐','补充剂、草本产品与用药','食欲、排便和活动变化'];
@@ -190,12 +186,12 @@
     }
   });
   function symptoms(){
-    return `<div class="wrap section">${sectionHead('犬猫症状表','观察')}
+    return `<div class="wrap section">${sectionHead('亚健康自查','观察')}
       <a class="emergency" href="#/guides/urgent"><strong>立即急诊 →</strong><span>呼吸困难、昏倒、抽搐、尿不出或疑似中毒</span></a>
       <div class="signal-tools"><div class="compare-source" role="group" aria-label="原文适用物种">
       ${['全部','犬','猫'].map(x=>`<button data-pet="${x}" aria-pressed="${x===signalState.species}">${x}</button>`).join('')}</div>
       <input id="lookup" type="search" value="${esc(signalState.query)}" placeholder="搜表现，如干呕、抓痒" aria-label="查找症状"></div>
-      <table class="signals"><thead><tr><th>表现</th><th>原文物种</th><th>观察重点</th><th>出处</th></tr></thead>
+      <table class="signals" aria-label="犬猫症状表"><thead><tr><th>表现</th><th>原文物种</th><th>观察重点</th><th>出处</th></tr></thead>
       <tbody>${allSignals.map(s=>`<tr data-signal="${s.id}"><th scope="row"><a href="#/symptoms/${s.id}">${esc(s.title)} →</a></th>
       <td>${s.species}</td><td>${esc(s.observe)}</td><td>${signalLink(s)}</td></tr>`).join('')}</tbody></table>
       <p id="no-signal" hidden role="status">未找到匹配项。拿不准时请联系兽医。</p>
@@ -223,11 +219,11 @@
   function symptomDetail(id) {
     const s=allSignals.find(x=>x.id===id);
     if(!s)return notFound();
-    const refs={weight:['weight-cn'],dental:['video'],ear:['care-cn'],eye:['care-cn'],heat:['season-dog']};
+    const refs={weight:['weight-cn'],dental:['care-cn'],ear:['care-cn'],eye:['care-cn'],heat:['season-dog']};
     const scene={energy:['run','草地上奔跑的犬'],water:['water','猫从碗里喝水'],behavior:['coat','猫在舔爪'],joints:['walk','草地上的金毛犬']};
     const prompts=s.log;
     exportText=()=>[s.species+' · '+s.title,...prompts.map((q,i)=>q+'　'+(noteDrafts.get(id+i)||'未记录')),s.alert,s.source.url].join('\n');
-    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 犬猫症状表</a>
+    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 亚健康自查</a>
       <div class="mast"><h1>${esc(s.title)}</h1></div>
       <div class="warning">${esc(s.alert)} <a href="#/guides/urgent">急诊指引 →</a></div>
       <p class="opening">${esc(s.observe)}</p>
@@ -235,22 +231,21 @@
       ${scene[id]?photo(...scene[id]):''}
       <section class="about-box notes"><h2>就诊记录</h2>${fields(prompts,id)}
         ${tools('复制记录')}<p class="fine">刷新后清空。急症请先就医。</p></section>
-      <nav class="line-list">${s.series?`<a href="#/series/${s.series}">${esc(W.series.find(x=>x.id===s.series).need)}</a>`:''}
-        ${id==='dental'?videos(1):''}<a href="#/journal">饮食记录</a><a href="#/symptoms">返回症状表</a></nav>
-      ${sourceLinks(['urgent-table',...(refs[id]||[])])}</div>`;
+      <nav class="line-list">${s.series?`<a href="#/series/${s.series}">保健系列 · ${directions[s.series]}</a>`:''}
+        ${id==='dental'?videos(2):''}<a href="#/journal">饮食记录</a><a href="#/symptoms">返回亚健康自查</a></nav>
+      ${sourceLinks(['urgent-table',...(refs[id]||[])])}
+      ${id==='weight'||id==='senior'?`<details class="references"><summary>研究文献</summary>${research(id==='weight'?'intro':'sizhen')}</details>`:''}</div>`;
   }
 
   const labelChecks = [
-    '包装上写的是主粮、营养补充剂、零食，还是兽药？',
-    '适用犬还是猫？年龄、使用限制、生产商和有效期都能找到吗？',
-    '把完整配料表与正在用的药、补充剂放在一起，有没有重复成分？',
-    '宣传中的作用，有针对犬猫和这款产品的证据吗？'
+    '产品类别与适用物种','生命阶段、禁忌和使用限制','配料与现用药物、补充剂的重复及相互作用','生产商、批次和保质期','功效声称与犬猫研究依据'
   ];
   function series() {
-    return `<div class="wrap section">${sectionHead('日常照护', '保健方向')}
+    return `<div class="wrap section">${sectionHead('保健系列', '保健方向')}
       <div class="editorial-split"><div>${photo('walk','草地上的金毛犬')}</div>
-      <nav class="line-list">${W.series.map(x=>`<a href="#/series/${x.id}">${esc(x.need)}</a>`).join('')}</nav></div>
-      <section class="about-box selection-guide"><h2>对着包装核对</h2>
+      <nav class="line-list directions">${W.series.map(x=>`<a href="#/series/${x.id}"><strong>${directions[x.id]}</strong><small>${esc(x.title)}</small></a>`).join('')}</nav></div>
+      <p class="fine">系列名沿用保健主题分类，不代表产品功效。</p>
+      <section class="about-box selection-guide"><h2>标签核对清单</h2>
         ${labelChecks.map((q,i)=>`<label class="tick"><input type="checkbox" data-check="${i}" ${noteDrafts.has('label'+i)?'checked':''}>${q}</label>`).join('')}
         ${sourceLinks(['moa-label','vca-supplement'])}</section></div>`;
   }
@@ -267,26 +262,29 @@
     const related = allSignals.find(s=>s.series===id);
     const list = W.seriesExtra[id].daily;
     return `<div class="wrap section wellness-detail">
-      <a class="doc-back" href="#/series">← 日常照护</a>
-      <div class="mast"><h1>${esc(item.title)}</h1>${art(topics[id])}</div>
-      <nav class="switcher" aria-label="其他保健主题">${W.series.map(x=>`<a href="#/series/${x.id}" ${x===item?'aria-current="page"':''}>${esc(x.title)}</a>`).join('')}</nav>
+      <a class="doc-back" href="#/series">← 保健系列</a>
+      <div class="mast"><h1>${directions[id]}</h1>${art(topics[id])}</div>
+      <nav class="switcher" aria-label="其他保健主题">${W.series.map(x=>`<a href="#/series/${x.id}" ${x===item?'aria-current="page"':''}>${directions[x.id]}</a>`).join('')}</nav>
       <p class="opening">${esc(item.intro)}</p>
       <ul class="routine">${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="callout"><h2>带去问兽医</h2><p>${esc(guide.question)}</p>
+      <div class="callout"><h2>问诊要点</h2><p>${esc(guide.question)}</p>
       <a class="quiet-link" href="#/symptoms/${related.id}">记录「${esc(related.title)}」 →</a></div>
-      <h2>读配料表</h2><p>${esc(item.herb)}</p><a class="quiet-link" href="${storyLink(3)}">查草本材料的用法与风险 →</a>
-      <details class="faq-item"><summary>品牌标签示例 · ${esc(p.name)}</summary>
+      <h2>草本配料</h2><p>${esc(item.herb)}</p><a class="quiet-link" href="${storyLink(3)}">草本材料与风险 →</a>
+      <details class="faq-item"><summary>产品参考 · ${esc(p.name)}</summary>
         <div class="faq-a"><p>${esc(p.ingredients)}</p><p>以上为品牌自述，未独立验证疗效。添加前请让兽医核对成分与现用药物。</p>
         <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="quiet-link">品牌原页 ↗</a></div></details>
       ${sourceLinks([...new Set([...guide.sources,'moa-label','vca-supplement'])])}</div>`;
   }
 
+  function research(lesson){
+    return window.STUDIES.filter(x=>!lesson||x.lesson===lesson).map(p=>`<article class="citation"><a class="ref-link" href="https://www.nature.com/articles/${p.id}" target="_blank" rel="noopener">${p.topic} · ${p.author}，${p.journal}，${p.year} ↗</a><p>${p.text}</p></article>`).join('');
+  }
   function sources() {
     const groups = [
       ['食品成分与监管',['cdc','moa-label','moa-herb','flavours']],['营养标准与配方参照',['fediaf','aafco','moss','judy','balance']],
       ['日常照护与急诊',['bones','season-cat','season-dog','triage','allium','avma-firstaid','avma-itch']],
       ['营养与用药',['wsava','home-diet','senior-care','vca-herb','vca-supplement']],
-      ['饮食与护理',F.references.map(x=>x.id)],['品牌自述',['petzup']]
+      ['饮食与护理',F.references.filter(x=>x.kind!=='专栏资料').map(x=>x.id)],['养宠专栏',F.references.filter(x=>x.kind==='专栏资料').map(x=>x.id)],['品牌自述',['petzup']]
     ];
     return `<div class="wrap section">${sectionHead('资料来源','核查')}
       <div class="sources-grid">${groups.map(([name,ids])=>`<section><h2>${name}</h2>
@@ -297,6 +295,8 @@
           <nav class="food-sources">${verified.map(origin).join('')}</nav></details>
         <details class="references"><summary>症状与专业原文 · ${F.checked}</summary>
           <nav class="food-sources">${allSignals.map(s=>`<a class="ref-link" target="_blank" rel="noopener" href="${esc(s.source.url)}">${esc(s.title+' · '+s.source.org)} ↗</a>`).join('')}</nav></details>
+        <details class="references"><summary>研究文献</summary>${research()}</details>
+        <details class="references"><summary>哔哩哔哩 · 创作者视频</summary><nav class="line-list">${videos(0,1,2,3,4,5)}</nav></details>
         <details class="references"><summary>摄影与授权</summary>
           <nav class="food-sources">${F.photos.map(x=>`<a class="ref-link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.caption+' · '+x.author)} ↗</a>`).join('')}<a href="https://unsplash.com/license" rel="noopener" target="_blank">Unsplash 许可 ↗</a></nav></details>
         <p class="fine">资料整理于 ${esc(W.reviewed)}，食物成分于 2026-12-12 核对。官网更新请以原页为准。</p></div>`;
@@ -501,28 +501,72 @@
 </article>`;
   }
 
-  function videos(count=2){
-    return [['给猫刷牙','PLgyMKAquGJOZHeMX7VmuAuCrujjBPPY1O'],['给猫剪指甲','PLgyMKAquGJOamRhk1qN-qfVlfv5Qif48s']]
-      .slice(0,count).map(([name,id])=>`<a class="film" href="https://www.youtube.com/playlist?list=${id}" target="_blank" rel="noopener noreferrer"><span>▷　${name}</span><small>YouTube ↗</small></a>`).join('');
+  function videos(...indices){
+    return indices.map(i=>{
+      const [id,title,author]=F.films[i];
+      return `<a class="film" href="https://www.bilibili.com/video/${id}/" target="_blank" rel="noopener noreferrer"><span>▷　${esc(title)}</span><small>${esc(author)} · B站 ↗</small></a>`;
+    }).join('');
   }
-  function guides() {
-    return `<div class="wrap section">${sectionHead('养护指南','指南')}
-      <div class="editorial-split"><div><nav class="line-list">
-        <a href="#/guides/urgent">何时需要急诊？</a>
-        <a href="#/symptoms">犬猫症状表</a>
-        <a href="#/guides/season">四季养护</a>
-        <a href="#/journal">一日饮食记录</a>
-        <a href="#/guides/faq">常见问题</a>
-        <a href="#/guides/glossary">术语表</a>
-      </nav></div><div>${photo('coat','阳光下舔爪的猫')}<h2>康奈尔大学 · 护理示范</h2>
-      <nav class="line-list">${videos()}<a href="${F.references.find(r=>r.id==='video').url}" target="_blank" rel="noopener">学院原页 ↗</a></nav></div></div></div>`;
+  function guides(){
+    return `<div class="wrap section">${sectionHead('日常护理','指南')}
+      <div class="editorial-split"><div>${photo('coat','舔爪的猫')}</div><div>
+      <nav class="line-list"><a href="#/guides/season">四季养护</a><a href="#/guides/faq">常见问题</a><a href="#/guides/glossary">术语表</a></nav>
+      <h2>护理视频</h2><nav class="line-list">${videos(2,3,5)}</nav>
+      ${sourceLinks(['oral-cn','care-cn'])}</div></div></div>`;
+  }
+  const prep={
+    dog:['合身的胸背或项圈、牵引绳、身份牌','适合体型的外出箱、睡垫、清洁袋','原有幼犬粮、食碗、水碗、磨牙玩具'],
+    cat:['能关牢的航空箱、躲藏窝、抓板','猫砂盆、原用猫砂、砂铲','原有猫粮、食碗、水碗、逗猫棒']
+  };
+  function column(kind,pet='dog'){
+    if(!['dog','cat'].includes(pet))return notFound();
+    const dog=pet==='dog',first=kind==='first',title=first?'第一次养宠':'犬猫生产与产后';
+    const plan=first?[['采购清单',prep[pet]],['到家待办清单',[
+      '收起电线、药品和清洁剂，检查门窗与阳台。',
+      dog?'安排安静的休息区，睡醒和饭后带到固定地点排便。':'先留一间安静的房间，食水远离猫砂盆。猫躲起来时别强行抱出。',
+      '沿用原来的食物和餐次，记录进食、饮水和排便。'
+    ]],['首周待办',[
+      '整理原有病历、疫苗和驱虫记录，预约体检。',
+      dog?'向当地主管部门核对养犬登记要求，和兽医确认免疫计划及外出范围。':'多猫家庭先分区安置，准备比猫数多一个的猫砂盆。',
+      '存好夜间急诊电话，确认地址和路线。'
+    ]]]:[['产前待办',[
+      '与兽医确认预产期、复诊安排和夜间转诊医院。',
+      '备好安静的产窝、干净垫巾、电子秤和运输箱。',
+      '把检查报告、急诊电话和行车路线放在一起。'
+    ]]];
+    const key=kind+'-'+pet+'-';
+    const todos=plan.map(([heading,rows],i)=>`<section class="todo"><h2>${heading}</h2>${rows.map((q,j)=>{
+      const id=key+i+j;
+      return `<label class="tick"><input type="checkbox" data-check="${id}" ${noteDrafts.has('label'+id)?'checked':''}>${esc(q)}</label>`;
+    }).join('')}</section>`).join('');
+    const emergency=first?(dog?'反复干呕、腹部胀大或呼吸费力，立即急诊。':'反复蹲盆却尿不出，或张口喘气，立即急诊。'):'幼崽卡住、大量出血、剧痛或倒地，立即联系急诊。不要牵拉幼崽或自行用催产药。';
+    const tips=first?`<h2>常见情况</h2><dl class="brief">
+      <dt>${dog?'夜间叫唤':'躲在床下'}</dt><dd>${dog?'先排查排便需求和不适，保持环境安静，不要责罚。':'保留藏身处，留意食物、水和猫砂盆有没有用过。'}</dd>
+      <dt>拒食、呕吐或腹泻</dt><dd>幼龄动物出现这些变化，尽快联系兽医。明显虚弱、便血或呼吸困难，立即急诊。</dd></dl>
+      <nav class="line-list"><a href="#/journal">饮食记录</a><a href="#/symptoms">亚健康自查</a></nav>`:
+    `<h2>产程观察</h2><dl class="brief">
+      <dt>开始用力</dt><dd>从腹部明显、反复用力时计时。筑窝和来回走动另记。</dd>
+      <dt>紧急信号</dt><dd>${dog?'强烈用力 20 分钟仍未产出幼犬，或第一只幼犬出生前出现绿色分泌物，立即联系急诊。':'强烈用力 20 分钟仍未产出幼猫，立即联系急诊。若已看到幼猫却卡住，马上求助。'}有异常不必等到计时结束。</dd>
+      <dt>两次出生之间</dt><dd>${dog?'若怀疑还有幼犬，两只间隔超过 2 小时，立即联系兽医。':'母猫可能暂停用力、照料幼猫。分不清休息还是难产时，立即联系兽医。'}</dd></dl>
+      <h2>产后观察</h2><p>留意母${dog?'犬':'猫'}的精神、出血和哺乳情况。逐只记录出生时间、吃奶和每日体重。母体明显虚弱、分泌物恶臭，或幼崽发凉、无力吸奶，立即联系兽医。</p>
+      <section class="notes"><h2>产程记录</h2>${fields(['开始用力的时间','每只幼崽的出生时间、体重和吃奶情况','母体状态与异常表现'],key)}</section>`;
+    exportText=()=>[title+' · '+(dog?'犬':'猫'),...plan.flatMap(([h,rows],i)=>[h,...rows.map((x,j)=>(noteDrafts.has('label'+key+i+j)?'☑ ':'☐ ')+x)]),...(first?[]:['开始用力','幼崽记录','母体状态'].map((x,i)=>x+'　'+(noteDrafts.get(key+i)||'未记录'))),emergency].join('\n');
+    const refs=first?(dog?['newdog','dogday','cndog']:['cncat','newcat']):(dog?['whelp','dogbirth']:['queen','catbirth']);
+    return `<article class="wrap section sheet column"><a class="doc-back" href="#/learn">← 食养与养宠</a><h1>${title}</h1>
+      <nav class="switcher" aria-label="物种">${['dog','cat'].map(x=>`<a href="#/${kind}/${x}" ${x===pet?'aria-current="page"':''}>${x==='dog'?(first?'养犬':'母犬'):(first?'养猫':'母猫')}</a>`).join('')}</nav>
+      <a class="emergency" href="#/guides/urgent"><strong>急诊信号</strong>${emergency}</a>
+      ${photo(first?(dog?'puppy':'kitten'):(dog?'nursing':'family'),first?(dog?'幼犬':'幼猫'):(dog?'母犬与幼犬':'母猫与幼猫'))}
+      ${todos}${tips}${tools(first?'复制清单':'复制产程记录')}<p class="fine">刷新前请复制或打印。</p>
+      ${sourceLinks([...refs,...(first?['urgent-table']:['labor','neonate'])])}
+      ${first||dog?`<h2>${first?'养宠视频':'就医案例'}</h2><nav class="line-list">${videos(first?(dog?1:0):4)}</nav>`:''}
+      </article>`;
   }
 
   function guideUrgent() {
     return `<div class="wrap section">${sectionHead('就医指引', '指南')}
-      <div class="warning"><strong>出现以下情况，立即联系急诊兽医</strong><ul class="flag-list">${W.redFlags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="about-box"><h2>何时可以短期观察？</h2><p>如有上述急症，请立即就医。其他情况下，先联系兽医确认是否适合在家观察。</p><ul>${W.observeFirst.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="about-box"><h2>就医前准备好这些</h2><ul>
+      <div class="warning"><strong>立即急诊</strong><ul class="flag-list">${W.redFlags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="about-box"><h2>短期观察</h2><p>以下情况须先经兽医确认适合居家观察。</p><ul>${W.observeFirst.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="about-box"><h2>就诊清单</h2><ul>
         <li>开始时间、频率与变化过程；</li>
         <li>近期换粮、零食、误食与用药；</li>
         <li>体重、饮水量与排便记录，可附照片或视频；</li>
@@ -558,11 +602,11 @@
     return `<div class="wrap section sheet">${sectionHead('关于格物草本网','关于')}
       <p class="opening">格物草本网整理犬猫饮食、日常照护与中兽医学资料。</p>
       <nav class="line-list">
-        <a href="#/symptoms">看日常变化，整理就诊记录</a>
-        <a href="#/nutrition">查食物成分和数据出处</a>
+        <a href="#/symptoms">亚健康自查</a>
+        <a href="#/nutrition">食材成分与出处</a>
         <a href="#/calculator">按可食重量计算</a>
-        <a href="#/library">浏览教材与典籍</a>
-        <a href="#/sources">核对官网、指南与品牌原文</a></nav>
+        <a href="#/library">教材与典籍</a>
+        <a href="#/sources">资料来源</a></nav>
       <p>《中医药膳学》《本草纲目》等用来解释传统术语。食谱来自本地整理稿，未经逐份临床验证。品牌页只用于核对标签。</p>
       <p>摄影署名、研究原文和视频出处见<a class="quiet-link" href="#/sources">资料来源</a>。</p>
       ${sourceLinks(['cdc','home-diet','wsava'])}</div>`;
@@ -651,11 +695,11 @@
   }
   function recipeDoc(id) {
     if (id === 'guide') {
-      return docLayout([],id,'怎么读这份食谱','鲜食食谱',`<h2>先看计量单位</h2>
+      return docLayout([],id,'食谱读法','鲜食食谱',`<h2>计量单位</h2>
         <p>一张表可能写着每日热量，下一张却列整批配料。先找“每日”“每餐”或“整批”，再看食材是生重还是熟重。</p>
-        <h2>换材料要重新核算</h2><p>原资料把部分火鸡换成鸡胸肉、牡蛎换成贝肉。食材重量一样，营养也可能不同。不要直接照搬原方克数。</p>
+        <h2>替换食材</h2><p>原资料把部分火鸡换成鸡胸肉、牡蛎换成贝肉。食材重量一样，营养也可能不同。不要直接照搬原方克数。</p>
         <h2>幼犬和幼猫</h2><p>资料没有给出通用克数。带上当前体重、体况、主粮和补充剂标签，请兽医营养专业人员评估。</p>
-        <p><a href="content/recipes/guide.md" download>原文 · 猫犬食养食谱库总说明 ↓</a></p>${sourceLinks(['home-diet','fediaf','aafco'])}`,'#/recipes');
+        <p><a href="content/recipes/guide.md" download>食谱总说明 ↓</a></p>${sourceLinks(['home-diet','fediaf','aafco'])}`,'#/recipes');
     }
     const r=D.recipes.find(x=>x.id===id);
     if (!r) return notFound();
@@ -668,13 +712,13 @@
     const table=r.content.split('## 4.')[1]?.split('## 5.')[0]?.match(/^(?:\|.*(?:\n|$))+/m)?.[0];
     const where=r.content.match(/^出处：(.+?)(?:（原文|$)/m)?.[1] || r.title;
     const detail = `<p class="interpretation">示例配方。请兽医核算后再喂。</p>
-      <h2>原稿适用范围</h2><p>${esc(weight)}</p>
+      <h2>适用范围</h2><p>${esc(weight)}</p>
       <p>${young?'幼龄配方没有通用克数。请带上最近几次称重记录。':r.age.startsWith('老年')?'复诊时带上体重变化和最近的检查报告，确认原配方是否仍合适。':'核对实际体重、活动量和绝育情况。下面的折算只对应原稿中的配方。'}</p>
       ${table?'<h2>体重与热量</h2>'+mdToHtml(table):''}
       <h2>配料与出处</h2>
       <p>${esc(where)} · ${esc(D.meta.built)}</p>
       <p><a href="${esc(r.download)}" download>下载食谱原文 ↓</a>　<a href="#/calculator">核对食材重量 →</a></p>
-      <details class="original"><summary>展开原稿与全部表格</summary>${mdToHtml(docMd(r.content)).replace(/<(\/?)h2>/g,'<$1h3>')}</details>
+      <details class="original"><summary>原稿与附表</summary>${mdToHtml(docMd(r.content)).replace(/<(\/?)h2>/g,'<$1h3>')}</details>
       <p class="fine">指南仅供查阅评估方法，具体克数见原稿。</p>${sourceLinks(refs)}`;
     return docLayout(D.recipes.map(x=>({id:x.id,href:'#/recipes/'+encodeURIComponent(x.id),label:x.breed+' · '+x.age})),r.id,r.breed+' · '+r.age,'鲜食食谱',detail,'#/recipes');
   }
@@ -733,6 +777,9 @@
     exportText = null;
     let html, key = 'home';
     switch (parts[0] || "home") {
+      case 'learn': html=learn(); key='learn'; break;
+      case 'first': html=column('first',parts[1]); key='first'; break;
+      case 'birth': html=column('birth',parts[1]); key='birth'; break;
       case 'meals': html=meals(); key='meals'; break;
       case 'journal': html=journal(); key='journal'; break;
       case 'home': html = home(); break;
@@ -756,6 +803,12 @@
       case 'about': html = about(); key = 'about'; break;
       default: html = notFound();
     }
+    const parent = key==='home'?'home':(key==='symptoms'||hash==='guides/urgent'||hash.startsWith('guides/urgent/'))?'symptoms':key==='series'?'series':'learn';
+    document.body.classList.toggle('at-home',key==='home');
+    const backTo = key==='guides' && parts[1]
+      ? (parts[1]==='urgent' ? ['symptoms','亚健康自查'] : ['guides','日常护理'])
+      : parent==='learn' && key!=='learn' && !html.includes('class="doc-back"') ? ['learn','食养与养宠'] : null;
+    if (backTo) html=html.replace(/<([a-z]+) class="wrap section[^"]*">/,m=>m+`<a class="doc-back" href="#/${backTo[0]}">← ${backTo[1]}</a>`);
     app.dataset.page = key;
     app.innerHTML = html;
     if(document.getElementById('lookup')) filterSignals();
@@ -764,12 +817,10 @@
     setupReader();
     document.title = (app.querySelector('h1')?.textContent || '资料查询') + ' · 格物草本网';
     document.querySelectorAll('[data-nav]').forEach(a => {
-      if (a.classList.toggle('active', a.dataset.nav === key)) a.setAttribute('aria-current','page');
+      if (a.classList.toggle('active', a.dataset.nav === parent)) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     toggleMenu(false);
-    const nm = document.getElementById('navMore');
-    if (nm) { nm.classList.remove('open'); nm.classList.toggle('active', !!nm.querySelector('.nav-dropdown a.active')); }
     closeSearch();
     if (key === 'recipes' && !parts[1]) {
       if (viewState.recipes) ['fSpecies','fAge','fBreed','fText'].forEach((id,i) => {
@@ -789,7 +840,7 @@
     if (match && !restoreY) match.scrollIntoView({block:'center', behavior:'instant'});
     else window.scrollTo({ top: restoreY, behavior: 'instant' });
     if (location.hash) app.focus({preventScroll:true});
-    document.getElementById('navMoreBtn').setAttribute('aria-expanded','false');
+
   }
 
   /* ---------- 筛选事件（委托） ---------- */
@@ -805,13 +856,16 @@
   const results = document.getElementById('searchResults');
   const index = [
     {kind:'工具',title:'饮食记录',text:'一日三餐 记账 零食 加餐',href:'#/journal'},
-    {kind:'食养',title:'狗饭里，多加一勺算多少？',text:'自制 日粮 狗饭 猫饭 草本 食谱',href:'#/meals'},
-    {kind:'指南',title:'猫咪刷牙与剪指甲视频',text:'视频 康奈尔 护理',href:'#/guides'},
+    {kind:'食养',title:'犬的一日饮食',text:'自制 日粮 狗饭 猫饭 草本 食谱',href:'#/meals'},
+    ...sections.map(([,title,r])=>({kind:'栏目',title,text:'',href:'#/'+r})),
+    {kind:'专栏',title:'第一次养宠',text:'新手养猫 养狗 购买清单 到家第一周',href:'#/first'},
+    {kind:'专栏',title:'犬猫生产与产后',text:'怀孕 分娩 难产 生孩子 孕期 哺乳 幼猫 幼犬 急诊',href:'#/birth'},
+    ...F.films.map(([id,title,author],i)=>({kind:'哔哩哔哩',title,text:author+' 视频 B站',href:i===4?'#/birth/dog':i<2?'#/first/'+(i?'dog':'cat'):'#/guides'})),
     {kind:'工具',title:'食材计算器',text:'食物 克重 热量 能量 蛋白质 脂肪 钙 磷',href:'#/calculator'},
     {kind:'课堂',title:'中兽医学课堂',text:'题库 练习 考试 错题本 学习',href:'course.html'}
   ];
   allSignals.forEach(s => index.push({ kind: '日常观察', title: s.title, text: s.species + s.observe + s.alert, href: '#/symptoms/' + s.id }));
-  W.series.forEach(s => index.push({ kind: '日常照护', title: s.title, text: s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
+  W.series.forEach(s => index.push({ kind: '保健系列', title: directions[s.id], text: s.title + s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
   (W.faqs || []).forEach((f,i) => index.push({ kind: '常见问题', title: f.q, text: f.a, href: '#/guides/faq/' + (i+1) }));
   (W.glossary || []).forEach((g,i) => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary/' + (i+1) }));
   (W.seasons || []).forEach((s,i) => index.push({ kind: '四季养护', title: s.name + '季养护', text: s.dog + s.cat + s.tip, href: '#/guides/season/' + (i+1) }));
@@ -848,8 +902,6 @@
     if (panel.open) return;
     priorFocus = nav.contains(document.activeElement) ? document.getElementById('searchOpen') : document.activeElement;
     toggleMenu(false);
-    navMore.classList.remove('open');
-    navMoreBtn.setAttribute('aria-expanded','false');
     panel.showModal();
     input.focus();
     runSearch();
@@ -875,11 +927,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       if (panel.open) { e.preventDefault(); closeSearch(); }
-      else if (navMore.classList.contains('open')) {
-        navMore.classList.remove('open');
-        navMoreBtn.setAttribute('aria-expanded','false');
-        navMoreBtn.focus();
-      } else if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
+      else if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
     }
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
   });
@@ -887,19 +935,6 @@
   document.addEventListener('click', e => {
     if (!menuBtn.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) toggleMenu(false);
   });
-  const navMore = document.getElementById('navMore');
-  const navMoreBtn = document.getElementById('navMoreBtn');
-  if (navMore && navMoreBtn) {
-    navMoreBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = navMore.classList.toggle('open');
-      navMoreBtn.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('click', (e) => {
-      if (!navMore.contains(e.target)) { navMore.classList.remove('open'); navMoreBtn.setAttribute('aria-expanded', 'false'); }
-    });
-  }
-
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#/"]');
     if (link && link.hash === location.hash && !e.ctrlKey && !e.metaKey) {
