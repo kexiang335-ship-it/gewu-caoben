@@ -79,19 +79,14 @@
 
   function sectionHead(title, desc, kicker) {
     const ico = kicker ? KICKER_ICONS[kicker] : null;
-    return `<div class="section-head">
-      ${kicker ? `<div class="section-kicker">${ico ? `<span class="kicker-ico"><img src="assets/icons/${ico}.svg" alt="" width="16" height="16"></span>` : ''}${esc(kicker)}</div>` : ''}
-      <h2 class="section-title">${esc(title)}</h2>
-      ${desc ? `<p class="section-desc">${esc(desc)}</p>` : ''}
-    </div>`;
+    return `<div class="section-head"><h2 class="section-title">${ico ? `<span class="title-ico"><img src="assets/icons/${ico}.svg" alt="" width="24" height="24"></span>` : ''}${esc(title)}</h2></div>`;
   }
 
   function mediaCard({ href, glyph, icon, eyebrow, title, desc, more, extra, external }) {
     const badge = icon
       ? `<span class="card-glyph"><img src="assets/icons/${icon}.svg" alt="" width="24" height="24"></span>`
       : `<span class="card-glyph">${esc(glyph)}</span>`;
-    const body = `<div class="card-top">${badge}<span class="card-eyebrow">${esc(eyebrow)}</span></div>
-      <div class="card-body"><h3>${esc(title)}</h3>${desc ? `<p>${esc(desc)}</p>` : ''}${extra || ''}${more ? `<span class="more">${esc(more)}</span>` : ''}</div>`;
+    const body = `<div class="card-body"><div class="card-head">${badge}<h3>${esc(title)}</h3></div>${desc ? `<p>${esc(desc)}</p>` : ''}${extra || ''}${more ? `<span class="more">${esc(more)}</span>` : ''}</div>`;
     if (!href) return `<article class="card">${body}</article>`;
     const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `<a class="card" href="${esc(href)}"${attrs}>${body}</a>`;
@@ -123,7 +118,7 @@
         <div class="hero-copy">
           <div class="hero-kicker">格物草本网 · 犬猫日常养护</div>
           <h1>中药<span class="hero-x">×</span>宠物保健</h1>
-          <p class="hero-tagline">先看表现，再了解养护方向</p>
+          
           <p class="lead">从便便、活动力、皮肤和关节等日常变化出发，读懂五类保健方向与产品成分。记录变化、及时就医，再和兽医讨论是否需要草本产品。</p>
           <div class="hero-actions">
             <a class="btn" href="#/symptoms">从常见表现开始 →</a>
@@ -138,7 +133,7 @@
             <li><span class="step-no">03</span><div><strong>核对产品</strong><p>看标签、成分与适用对象，分辨资料与自述。</p></div></li>
             <li><span class="step-no">04</span><div><strong>咨询兽医</strong><p>用药、幼龄、妊娠或已患病时，先让兽医判断。</p></div></li>
           </ol>
-          <p class="mini">“亚健康自查”只整理观察线索，不判断体质或疾病。</p>
+          
         </aside>
       </div>
     </section>
@@ -153,23 +148,20 @@
     <section class="wrap section">
       ${sectionHead('五大宠物中药保健系列', '每个方向都说明日常场景、传统草本思路和可核查的产品参考。', '保健方向')}
       <div class="grid cols-3">${W.series.map(s => seriesCard(s)).join('')}</div>
-      <p class="source-intro">内容按中国官方文件、兽医指南、兽医科普和品牌说明区分来源。<a href="#/sources">查看资料依据与核查方法 →</a></p>
+      
     </section>
 
     <div class="wrap">
       <section class="recipe-promo" aria-label="最新食谱">
-        <div><span class="tag gold">当前版 · 17 份</span><h2>最新 Word 食谱已转为 Markdown</h2>
-        <p>按犬猫、年龄段和品种在线阅读；每份都可直接下载 Markdown 文件。</p></div>
+        <div><h2>最新 Word 食谱已转为 Markdown</h2></div>
         <a class="btn" href="#/recipes">查看全部 17 份 →</a>
       </section>
       <section class="recipe-promo" aria-label="中兽医学课堂">
-        <div><span class="tag gold">教学新功能 · 7 课</span><h2>中兽医学课堂</h2>
-        <p>章节导学、课堂活动、即时练习、学习进度与教师备课提示。</p></div>
+        <div><h2>中兽医学课堂</h2></div>
         <a class="btn" href="course.html">进入课堂 →</a>
       </section>
       <section class="recipe-promo small" aria-label="养护指南">
-        <div><span class="tag gold">指南</span><h2>就医指引 · 四季养护 · 常见问题 · 术语</h2>
-        <p>拿不准严不严重时，先看养护指南再决定观察还是就医。</p></div>
+        <div><h2>就医指引 · 四季养护 · 常见问题 · 术语</h2></div>
         <a class="btn sm" href="#/guides">打开养护指南 →</a>
       </section>
       <div class="stats">
@@ -243,7 +235,7 @@
     const related = W.series.find(x => x.id === s.series);
     const guide = W.observations[id];
     return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 返回亚健康自查</a>
-      <div class="section-label">观察线索</div><h1>${esc(s.title)}</h1>
+      <h1>${esc(s.title)}</h1>
       <div class="about-box"><h2>先记录这些变化</h2><p>${esc(s.observe)}</p><ul>${guide.log.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="about-box"><h2>先做什么</h2><p>${esc(guide.first)}</p></div>
       <div class="warning"><strong>什么时候看兽医</strong>${esc(s.alert)}</div>
@@ -254,8 +246,8 @@
   function series() {
     return `<div class="wrap section">${sectionHead('宠物中药保健系列', '从养护目的认识五类方向。传统草本思路不等于已证实的犬猫疗效。', '保健方向')}
       <div class="grid cols-3">${W.series.map(seriesCard).join('')}</div>
-      <div class="about-box selection-guide"><h2>看产品之前，先核对四件事</h2><ol>${W.selection.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p><a href="#/sources">查看农业农村部文件与完整资料依据 →</a></p></div>
-      <div class="lock-note">下列产品示例来自香港品牌公开页面，未验证独立用户反馈、犬猫临床疗效、中国大陆可购性和登记状态。</div></div>`;
+      <div class="about-box selection-guide"><h2>看产品之前，先核对四件事</h2><ol>${W.selection.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      </div>`;
   }
 
   function seriesDetail(id) {
@@ -266,7 +258,7 @@
     const guide = W.seriesGuide[id];
     const extra = (W.seriesExtra && W.seriesExtra[id]) || { daily: [], myths: [] };
     return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/series">← 返回保健系列</a>
-      <div class="section-label">保健系列</div><h1>${esc(s.title)}</h1><p class="section-desc">${esc(s.need)}</p>
+      <h1>${esc(s.title)}</h1><p class="section-desc">${esc(s.need)}</p>
       <div class="about-box"><h2>先做的日常管理</h2><p>${esc(guide.baseline)}</p><p>${esc(s.intro)}</p>${extra.daily.length ? `<ul>${extra.daily.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
       <div class="about-box"><h2>传统草本思路</h2><p>${esc(s.herb)}</p>${extra.myths.length ? `<div class="myth-box"><strong>常见误区</strong><ul>${extra.myths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>
       <div class="about-box"><h2>相关观察线索</h2>${related.map(x => `<p><a class="more" href="#/symptoms/${x.id}">${esc(x.title)} →</a></p>`).join('')}</div>
@@ -297,7 +289,7 @@
     return `<div class="wrap section">
       ${sectionHead('辨证食养', '中兽医的整体观与辨证论治，回答「同一份配方，为什么适合它而不适合它」。', '理论')}
       <div class="grid cols-2">${D.articles.map(a => articleCard(a)).join('')}</div>
-      <div class="lock-note">以上导论为知识梳理，不构成诊断、处方或营养处方。具体个体的体质判断与食养方案，请咨询执业中兽医。</div>
+      
     </div>`;
   }
 
@@ -305,7 +297,7 @@
     const breeds = [...new Set(D.recipes.map(r => r.breed))];
     return `<div class="wrap section">
       ${sectionHead('最新食谱 · 17 份 Word 转 Markdown', '直接来自「中药食养/食谱」目录当前版 Word 文件。按物种、年龄段与品种筛选，点击在线阅读或下载 Markdown。', '食谱')}
-      <div class="recipe-promo small"><div><strong>当前版总说明</strong><p>了解版本、资料来源和使用限制。</p></div><a class="btn sm ghost" href="#/recipes/guide">阅读总说明 →</a><a class="btn sm ghost" href="content/recipes/guide.md" download>下载总说明 ↓</a></div>
+      <div class="recipe-promo small"><div><strong>当前版总说明</strong></div><a class="btn sm ghost" href="#/recipes/guide">阅读总说明 →</a><a class="btn sm ghost" href="content/recipes/guide.md" download>下载总说明 ↓</a></div>
       <div class="filters">
         <div class="field"><label>物种</label><select id="fSpecies"><option value="">全部</option><option value="犬">犬</option><option value="猫">猫</option></select></div>
         <div class="field"><label>年龄段</label><select id="fAge"><option value="">全部</option><option value="幼">幼年</option><option value="成">成年</option><option value="老年">老年</option></select></div>
@@ -357,7 +349,7 @@
         ${groups.map(g => `<a class="btn sm ${group === g ? '' : 'ghost'}" href="#/library/${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}
       </div>
       <div class="grid cols-3">${list.map(bookCard).join('')}</div>
-      <div class="lock-note">本站仅登记典籍目录与元数据，未嵌入 OCR 全文。需要查阅原始资料时，请回到「中药食养」目录下对应书籍库。</div>
+      
     </div>`;
   }
   function bookCard(b) {
@@ -390,7 +382,7 @@
 
   function guideSeason() {
     return `<div class="wrap section">${sectionHead('四季养护', '随季节调整驱虫、饮水、保暖与运动，是日常养护的基础。', '指南')}
-      <div class="grid cols-2">${W.seasons.map(s => `<article class="card"><div class="card-top"><span class="card-glyph">${esc(s.name)}</span><span class="card-eyebrow">${esc(s.name)}季</span></div><div class="card-body"><h3>${esc(s.name)}季要点</h3><p><strong>犬：</strong>${esc(s.dog)}</p><p><strong>猫：</strong>${esc(s.cat)}</p><div class="card-note">${esc(s.tip)}</div></div></article>`).join('')}</div>
+      <div class="grid cols-2">${W.seasons.map(s => `<article class="card"><div class="card-body"><div class="card-head"><span class="card-glyph">${esc(s.name)}</span><h3>${esc(s.name)}季要点</h3></div><p><strong>犬：</strong>${esc(s.dog)}</p><p><strong>猫：</strong>${esc(s.cat)}</p><div class="card-note">${esc(s.tip)}</div></div></article>`).join('')}</div>
       <div class="lock-note">季节建议为一般性提示，具体按所在地区气候与兽医建议调整。</div></div>`;
   }
 
@@ -446,7 +438,7 @@
         <article class="doc">
           <a class="doc-back" href="${back}">← 返回列表</a>
           <h1>${esc(title)}</h1>
-          <div class="doc-kicker">${esc(kicker)} · 格物草本网</div>
+          
           <div class="prose">${content}</div>
         </article>
       </div>

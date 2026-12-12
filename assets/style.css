@@ -132,9 +132,11 @@ main { min-height: 60vh; }
 .section-kicker::after { content: ""; height: 1px; width: 42px; background: var(--brown-light); }
 .kicker-ico { display: inline-flex; align-items: center; }
 .kicker-ico img { display: block; width: 16px; height: 16px; }
-.card-glyph img { display: block; width: 24px; height: 24px; }
+.card-glyph img { display: block; width: 22px; height: 22px; }
 .section-label { font-size: 12px; letter-spacing: .26em; color: var(--brown); margin-bottom: 8px; }
-.section-title { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); margin: 0 0 10px; letter-spacing: .04em; line-height: 1.32; }
+.section-title { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); margin: 0; letter-spacing: .04em; line-height: 1.32; display: flex; align-items: center; gap: 12px; }
+.title-ico { display: inline-flex; align-items: center; }
+.title-ico img { display: block; width: 26px; height: 26px; }
 .section-desc { color: var(--ink-soft); margin: 0; max-width: 720px; line-height: 1.9; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px;
@@ -232,18 +234,14 @@ main { min-height: 60vh; }
   transition: border-color .2s, transform .2s;
 }
 .card:hover { border-color: var(--green); transform: translateY(-2px); }
-.card-top {
-  display: flex; align-items: center; gap: 12px; padding: 18px 22px;
-  background: linear-gradient(180deg, #eef3ea, #e8eee4);
-  border-bottom: 1px solid rgba(30,42,33,.08);
-}
+.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.card-head h3 { margin: 0; }
 .card-glyph {
-  font-family: var(--serif); font-size: 25px; line-height: 1; color: var(--green-dark);
-  width: 46px; height: 46px; display: grid; place-items: center;
-  background: var(--white); border: 1px solid rgba(30,42,33,.1); border-radius: 50%; flex-shrink: 0;
+  font-family: var(--serif); font-size: 21px; line-height: 1; color: var(--green-dark);
+  width: 40px; height: 40px; display: grid; place-items: center;
+  background: var(--paper-2); border: 1px solid rgba(30,42,33,.1); border-radius: 50%; flex-shrink: 0;
 }
-.card-eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--brown-deep); }
-.card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
 .card-body h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 19px; line-height: 1.42; }
 .card-body p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
 .card .more { display: inline-block; margin-top: 14px; color: var(--green); font-size: 13px; }
