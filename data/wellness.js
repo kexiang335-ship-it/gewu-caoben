@@ -22,6 +22,11 @@ window.WELLNESS_DATA = {
     '带上现用药和体检结果问兽医；不要把人用中药直接给犬猫。'
   ],
   sources: [
+    {id:'triage', kind:'兽医手册', title:'默沙东兽医手册 · 犬猫急诊', note:'哪些情况需要立刻就医，就诊时医生会询问什么。', url:'https://www.merckvetmanual.com/special-pet-topics/emergencies/evaluation-and-initial-treatment-of-dog-and-cat-emergencies'},
+    {id:'season-dog',kind:'上海市农业农村委员会',title:'犬一年四季管理的重点是什么？',note:'按季节查犬的日常照护。',url:'https://nyncw.sh.gov.cn/bwbdcwl/20260123/3f192ea5b6e143eb94695fc76f71884b.html'},
+    {id:'season-cat',kind:'上海市农业农村委员会',title:'猫的四季管理要点是什么？',note:'梳毛、活动与冬季保暖。',url:'https://nyncw.sh.gov.cn/bwbdcwl/20240913/4a972e244e9e4c5ba485fa35683ba22d.html'},
+    {id:'bones',kind:'上海市农业农村委员会',title:'宠物犬不能吃的食物有哪些？',note:'骨头及其他误食风险。',url:'https://nyncw.sh.gov.cn/bwbdcwl/20230410/d8cc8887c9f04f57aca25439c44731ec.html'},
+    {id:'home-diet',kind:'兽医指南',title:'AAHA · 自制饮食',note:'与兽医营养专业人员核对配方。',url:'https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/home-prepared-diets/'},
     { id: 'allium', kind: '兽医手册', title: '默沙东兽医手册 · 葱属植物中毒', note: '犬猫摄入葱蒜的风险，含生、熟及浓缩制品。', url: 'https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals' },
     { id: 'senior-care', kind: '兽医指南', title: 'AAHA · 老年犬猫照护指南', note: '按物种、品种、健康状况和生活阶段评估老年照护需求。', url: 'https://www.aaha.org/wp-content/uploads/2022/12/2023-aaha-senior-care-guidelines-for-dogs-and-cats.pdf' },
     { id: 'moa-label', kind: '中国官方', title: '宠物饲料标签规定', note: '核对标签信息与功能声称；第20条要求声称有证明材料，禁止把宠物饲料宣传为预防或治疗疾病。', url: 'https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm' },
@@ -34,11 +39,11 @@ window.WELLNESS_DATA = {
     { id: 'petzup', kind: '品牌页面', title: 'PetzUp 产品目录与配方页面', note: '仅用于核对市场上存在的产品及其自述成分；不是独立疗效或好评证据。', url: 'https://www.petzup.com/zh-hans/collections/retail' }
   ],
   symptoms: [
-    { id: 'energy', title: '最近没以前爱动', observe: '记录活动量、食欲、体重和睡眠变化；先看看天气、作息与年龄是否变化。', series: 'immunity', alert: '突然明显虚弱、拒食或伴随呼吸异常，应尽快就医。' },
-    { id: 'digestion', title: '便便时好时坏', observe: '记录便便形状、次数、换粮和零食；留意饮水与精神状态。', series: 'digestion', alert: '反复呕吐、持续腹泻、便血或精神差，应就医。' },
-    { id: 'liver', title: '想了解肝脏日常养护', observe: '肝脏问题不能凭外观判断。若已有体检报告，先与兽医核对指标和用药。', series: 'liver', alert: '眼白或牙龈发黄、尿色明显变深、反复呕吐，应及时就医。' },
-    { id: 'joints', title: '起身慢、跳跃少了', observe: '留意上下楼、跳上沙发、散步后的变化，并记录体重。', series: 'joints', alert: '跛行、疼痛或突然不愿站立，需要兽医检查。' },
-    { id: 'skin', title: '掉毛多、常抓痒', observe: '观察是否有局部红斑、皮屑、跳蚤，以及洗护和食物变化。', series: 'skin', alert: '抓破皮、渗液、大片脱毛或持续瘙痒，应就医。' }
+    { id: 'energy', title: '散步总在半路停下', observe: '平时能走到哪儿？今天走到哪里就想回家？', series: 'immunity', alert: '呼吸费力、昏倒或无法站立，请立即就医。突然虚弱或拒食也要尽快联系兽医。' },
+    { id: 'digestion', title: '大便时干时软', observe: '最近换过粮吗？除了正餐，还吃了什么？', series: 'digestion', alert: '反复呕吐、持续腹泻、便血或精神差，应就医。' },
+    { id: 'liver', title: '肝脏指标异常', observe: '把这次和上次报告放在一起，标出用药日期。', series: 'liver', alert: '眼白或牙龈发黄、尿色明显变深、反复呕吐，应及时就医。' },
+    { id: 'joints', title: '起身慢，不爱跳了', observe: '它在楼梯口犹豫，还是睡醒后站起来费劲？', series: 'joints', alert: '跛行、疼痛或突然不愿站立，需要兽医检查。' },
+    { id: 'skin', title: '掉毛、抓痒或舔毛', observe: '翻开毛看一眼，皮肤有没有发红、结痂或皮屑？', series: 'skin', alert: '抓破皮、渗液、大片脱毛或持续瘙痒，应就医。' }
   ],
   series: [
     { id: 'immunity', title: '强化免疫', icon: '护', need: '日常活力与免疫支持', intro: '“抵抗力差”不是诊断。先确认营养、疫苗、驱虫、睡眠与基础疾病，再讨论补充品。', herb: '黄芪、人参、白术等见于传统补气配方；不能据此推断能延寿或预防疾病。', product: { name: 'PetzUp 补气活力配方', scene: '希望了解传统补气类产品的主人；实际适用性需兽医判断。', sign: '活动量下降等表现，须先排查疾病。', ingredients: '红人参、黄芪、白术、当归等（以片剂标签为准）。', url: 'https://www.petzup.com/zh-hans/products/bu-zhong-yi-qi-tang' } },
@@ -55,7 +60,7 @@ window.WELLNESS_DATA = {
     skin: { daily: ['按兽医确认的计划做体外驱虫，勤查耳根与趾间', '洗澡后彻底吹干，选温和洗护', '记录瘙痒部位与季节性变化'], myths: ['「掉毛就是缺营养」——先排查寄生虫、过敏与内分泌', '「草本止痒更安全」——不能替代病因检查'] }
   },
   extraSignals: [
-    { id: 'water', tag: '饮水排尿', title: '喝得多、尿得多', observe: '突然饮水、排尿明显增多，或尿色变深；记录每日饮水量与排尿次数。', alert: '多饮多尿持续数日、尿血或排尿困难，尽快就医（可能涉及肾脏、糖尿病或泌尿问题）。' },
+    { id: 'water', tag: '饮水排尿', title: '喝得多、尿得多', observe: '突然饮水、排尿明显增多，或尿色变深；记录每日饮水量与排尿次数。', alert: '反复蹲下却尿不出来，请立即联系急诊兽医。饮水增多或尿色异常也要尽快就诊。' },
     { id: 'dental', tag: '口腔', title: '口臭、牙结石', observe: '口气变重、牙龈红肿、进食偏一侧或咀嚼变慢。', alert: '牙龈出血、牙齿松动或无法进食，应做口腔检查。' },
     { id: 'ear', tag: '耳道', title: '甩头、抓耳', observe: '频繁甩头抓耳，耳道有异味或分泌物，耳廓发红。', alert: '耳道流脓、明显疼痛或头歪，需排查耳道感染。' },
     { id: 'eye', tag: '眼睛', title: '眼屎多、流泪', observe: '眼分泌物增多、流泪、畏光，眼白或结膜发红。', alert: '眼睑肿胀、角膜发白或突然睁不开眼，尽快就医。' },
@@ -66,7 +71,7 @@ window.WELLNESS_DATA = {
     { id: 'senior', tag: '老年', title: '老年日常养护', observe: '和兽医商定复查间隔，关注体重、饮水、活动与认知变化。', alert: '突然虚弱、站不稳或夜间嚎叫，需及时评估。' }
   ],
   redFlags: [
-    '呼吸困难、张口呼吸、舌色发紫',
+    '呼吸困难、舌色发紫或猫张口喘气',
     '持续抽搐、昏倒或意识不清',
     '无法站立、明显疼痛或后肢瘫痪',
     '反复呕吐腹泻并精神沉郁、脱水',
@@ -96,11 +101,11 @@ window.WELLNESS_DATA = {
     { q: '人用中药可以给犬猫吃吗？', a: '不建议。人和犬猫的代谢、剂量与靶器官差异很大，人用中成药可能含对宠物有毒成分。任何药材使用前先咨询执业兽医。' },
     { q: '「草本」「天然」就一定安全吗？', a: '不是。天然不等于安全，剂量、品种与个体差异都会影响；犬猫对许多植物成分代谢能力差，尤其是猫。' },
     { q: '保健产品能替代处方粮吗？', a: '不能。已确诊疾病（如慢性肾病）须按兽医处方饮食管理，草本或补充品只能作为辅助讨论，不能替代。' },
-    { q: '自制鲜食要注意什么？', a: '以 AAFCO / FEDIAF 营养标准为底线，按体重与热量计算，并补充钙源、牛磺酸与必需脂肪酸；替换食材要重算，不能只改名字。' },
-    { q: '猫可以吃素吗？', a: '不可以。猫是严格肉食动物，缺乏合成牛磺酸、维生素 A、花生四烯酸的关键酶，长期素食会造成严重营养缺乏。' },
+    { q: '自制鲜食要注意什么？', a: '把整份食谱、食材生熟状态和补充剂标签交给兽医营养专业人员核对。只算热量看不出营养是否齐全。' },
+    { q: '猫可以吃素吗？', a: '不可以。猫是严格肉食动物，需要从饮食中获得牛磺酸等营养素。请让兽医评估整份饮食。' },
     { q: '多久做一次体检？', a: '犬猫进入老年期的时间有差异。结合物种、品种、既往病史和最近的检查结果，向兽医确认复查时间。' },
     { q: '驱虫要全年做吗？', a: '请兽医根据当地寄生虫流行情况、外出习惯和所用产品安排频率。' },
-    { q: '换粮需要多久？', a: '一般 7–10 天渐进过渡，旧粮比例逐步减少；敏感个体可延长，期间记录排便。' },
+    { q: '换粮需要多久？', a: '逐步减少旧粮，记录食欲和排便。正在吃处方粮或有不适时，先问兽医怎么换。' },
     { q: '出现异常先观察还是先就医？', a: '急症（呼吸费力、抽搐、尿不出、误食毒物等）立即就医；轻微且精神食欲正常可短期记录观察，但持续不缓解应就诊。' }
   ],
   glossary: [
@@ -116,7 +121,7 @@ window.WELLNESS_DATA = {
     { term: 'RER', def: '静息能量需求，常用 70 × 体重(kg)^0.75 估算。' },
     { term: '体况评分 BCS', def: '用手触摸肋骨与腰线评估胖瘦，常用 1–9 分。' },
     { term: '牛磺酸', def: '猫必需氨基酸，缺乏可致心肌与视力问题。' },
-    { term: '钙磷比 Ca:P', def: '配方中钙与磷的比例，生长期约 1:1–1.5:1。' },
+    { term: '钙磷比 Ca:P', def: '把同一份食物里的钙、磷换成相同单位，再用钙量除以磷量。单一食材的比值不能代表全天饮食。' },
     { term: '处方粮', def: '针对特定疾病、需兽医指导使用的全价食品。' }
   ]
 };

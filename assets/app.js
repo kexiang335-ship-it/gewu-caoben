@@ -139,43 +139,72 @@
   }
 
   function symptomCard(s) {
-    return mediaCard({ href: '#/symptoms/' + s.id, picture: topics[s.id], title: s.title, desc: s.observe, more: '如何观察 →' });
+    return mediaCard({ href: '#/symptoms/' + s.id, picture: topics[s.id], title: s.title, desc: s.observe, more: '' });
   }
 
   function seriesCard(s) {
     return mediaCard({ href: '#/series/' + s.id, picture: topics[s.id], title: s.title, desc: s.need, more: '了解方向与产品参考 →' });
   }
 
-  const SIGNAL_GLYPH = { water: '水', dental: '齿', ear: '耳', eye: '目', resp: '息', weight: '衡', vomit: '呕', behavior: '行', senior: '老' };
 
-  function extraSignalCard(sig) {
-    return mediaCard({ glyph: SIGNAL_GLYPH[sig.id] || '察', title: sig.title, desc: sig.observe, extra: `<div class="card-note">${esc(sig.alert)}</div>` });
+
+  const noteDrafts = new Map();
+  const allSignals = [...W.symptoms, ...W.extraSignals];
+  function tools(label) {
+    return `<div class="tools"><button class="btn sm" type="button" data-copy>${label}</button>
+      <button class="btn sm ghost" type="button" data-print>打印</button><output role="status"></output></div>`;
   }
-
+  let exportText;
+  app.addEventListener('input',e => {
+    const field = e.target.dataset.note;
+    if (field) noteDrafts.set(field,e.target.value);
+  });
+  app.addEventListener('click',async e => {
+    if (e.target.closest('[data-print]')) window.print();
+    const button = e.target.closest('[data-copy]');
+    if (!button || !exportText) return;
+    const out = button.parentElement.querySelector('output');
+    const text = exportText();
+    out.replaceChildren();
+    try {
+      await navigator.clipboard.writeText(text);
+      out.textContent = '已复制';
+    } catch {
+      const area = document.createElement('textarea');
+      area.readOnly = true;
+      area.value = text;
+      area.setAttribute('aria-label','选中后复制');
+      out.append('请手动复制',area);
+      area.select();
+    }
+  });
   function symptoms() {
     return `<div class="wrap section">${sectionHead('犬猫日常观察', '观察')}
-      <div class="warning"><strong>先排除急症</strong>${esc(W.urgent)}</div>
+      <div class="warning"><strong><a href="#/guides/urgent">这些情况请直接联系急诊兽医 →</a></strong>${esc(W.urgent)}</div>
       <div class="grid cols-3">${W.symptoms.map(symptomCard).join('')}</div>
-      <div class="lock-note">观察时可记下开始日期、持续时间、频率与体重变化，必要时拍照或录视频供兽医参考。<a href="#/guides/urgent">查看就医指引 →</a></div>
-    </div>
-    <section class="band"><div class="wrap">
-      ${sectionHead('更多需要留意的信号', '留意')}
-      <div class="grid cols-3">${W.extraSignals.map(extraSignalCard).join('')}</div>
-    </div></section>`;
+      <nav class="line-list signal-list" aria-label="其他表现">${W.extraSignals.map(sig => `<a href="#/symptoms/${sig.id}">${esc(sig.title)}</a>`).join('')}</nav>
+      ${sourceLinks(['triage','wsava','senior-care'])}</div>`;
   }
-
   function symptomDetail(id) {
-    const s = W.symptoms.find(x => x.id === id);
+    const s = allSignals.find(x => x.id === id);
     if (!s) return notFound();
     const related = W.series.find(x => x.id === s.series);
     const guide = W.observations[id];
-    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 返回日常观察</a>
-      <div class="mast"><h1>${esc(s.title)}</h1>${art(topics[s.id])}</div>
-      <div class="about-box"><h2>先记录这些变化</h2><p>${esc(s.observe)}</p><ul>${guide.log.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="about-box"><h2>先做什么</h2><p>${esc(guide.first)}</p></div>
-      <div class="warning"><strong>什么时候看兽医</strong>${esc(s.alert)}</div>
-      <div class="about-box"><h2>延伸了解</h2><p>与这个表现相关的保健方向是“${esc(related.title)}”。同一种表现可能有多种原因，不能仅凭表现选产品。</p><a class="btn" href="#/series/${related.id}">了解${esc(related.title)} →</a></div>
-      ${sourceLinks(guide.sources)}</div>`;
+    const prompts = guide?.log || ['哪天开始的？','一天有几次？每次多久？','吃喝、活动或用药有变化吗？'];
+    const next = allSignals[(allSignals.indexOf(s)+1)%allSignals.length];
+    exportText = () => [s.title,...prompts.map((line,i)=>line+'　'+(noteDrafts.get(id+i)||'未记录')),s.alert].join('\n');
+    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 日常观察</a>
+      <div class="mast"><h1>${esc(s.title)}</h1>${art(topics[s.id] || 'cat')}</div>
+      <div class="warning">${esc(s.alert)} <a href="#/guides/urgent">就医指引 →</a></div>
+      <p>${esc(s.observe)}</p>${guide ? `<p>${esc(guide.first)}</p>` : ''}
+      <section class="about-box notes"><h2>就诊记录</h2>
+        ${prompts.map((line,i)=>`<label>${esc(line)}<textarea rows="2" data-note="${id+i}" maxlength="1200">${esc(noteDrafts.get(id+i)||'')}</textarea></label>`).join('')}
+        ${tools('复制记录')}<p class="fine">仅保留在当前页面，刷新后清空。急症请先就医。</p>
+      </section>
+      <nav class="line-list">${related ? `<a href="#/series/${related.id}">${esc(related.need)}</a>` : ''}
+      <a href="#/symptoms/${next.id}">下一项　${esc(next.title)}</a></nav>
+      ${sourceLinks([...new Set(['triage', ...guide?.sources || ['wsava','senior-care']])])}
+      <p class="fine">问诊记录参考《兽医临床诊断学》第一章。<a href="#/library">查看书目 →</a></p></div>`;
   }
 
   function series() {
@@ -355,13 +384,13 @@
 
   function guides() {
     const items = [
-      { href: '#/guides/urgent', icon: 'stethoscope', title: '什么时候必须就医', desc: '列出需要立即就医的红旗信号，以及可以短期在家观察的情况。' },
-      { href: '#/guides/season', icon: 'calendar-days', title: '四季养护要点', desc: '春夏秋冬，犬猫在驱虫、饮水与保暖上的重点。' },
-      { href: '#/guides/faq', icon: 'circle-help', title: '养宠人常见问题', desc: '软便、草本安全、处方粮、换粮等常见疑问。' },
-      { href: '#/guides/glossary', icon: 'book-open', title: '中兽医与营养术语', desc: '辨证、四气五味、AAFCO、RER 等名词解释。' }
+      { href: '#/guides/urgent', icon: 'stethoscope', title: '什么时候去急诊？', desc: '列出需要立即就医的红旗信号，以及可以短期在家观察的情况。' },
+      { href: '#/guides/season', icon: 'calendar-days', title: '四季照护', desc: '春夏秋冬，犬猫在驱虫、饮水与保暖上的重点。' },
+      { href: '#/guides/faq', icon: 'circle-help', title: '常见问题', desc: '软便、草本安全、处方粮、换粮等常见疑问。' },
+      { href: '#/guides/glossary', icon: 'book-open', title: '术语表', desc: '辨证、四气五味、AAFCO、RER 等名词解释。' }
     ];
     return `<div class="wrap section">${sectionHead('养护指南', '指南')}
-      <div class="grid cols-2">${items.map(mediaCard).join('')}</div></div>`;
+      <div class="grid cols-2">${items.map(item => mediaCard({...item,desc:''})).join('')}</div></div>`;
   }
 
   function guideUrgent() {
@@ -382,18 +411,18 @@
         <table class="matrix seasons"><caption>犬猫日常照护对照</caption><thead><tr><th scope="col">时节</th><th scope="col">犬</th><th scope="col">猫</th><th scope="col">留意</th></tr></thead><tbody>
         ${W.seasons.map(s => `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.dog)}</td><td>${esc(s.cat)}</td><td>${esc(s.tip)}</td></tr>`).join('')}</tbody></table>
       </div>
-      <div class="lock-note">季节建议为一般性提示，具体按所在地区气候与兽医建议调整。</div></div>`;
+      <div class="lock-note">按当地天气和生活习惯调整。</div>${sourceLinks(["season-dog","season-cat"])}</div>`;
   }
 
   function guideFaq() {
-    return `<div class="wrap section">${sectionHead('养宠人常见问题', '指南')}
+    return `<div class="wrap section">${sectionHead('常见问题', '指南')}
       <div class="faq-list">${W.faqs.map((f, i) => `<details class="faq-item"><summary><span class="faq-no">Q${i + 1}</span>${esc(f.q)}</summary><div class="faq-a">${esc(f.a)}</div></details>`).join('')}</div>
-      <div class="lock-note">回答为通用科普，不构成诊疗建议；个体情况请咨询执业兽医。</div></div>`;
+      <div class="lock-note">就诊时带上主粮包装和用药清单。</div>${sourceLinks(["triage","wsava","vca-herb","senior-care","home-diet"])}</div>`;
   }
 
   function guideGlossary() {
-    return `<div class="wrap section">${sectionHead('中兽医与营养术语', '指南')}
-      <dl class="glossary">${W.glossary.map(g => `<div class="gloss-item"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('')}</dl></div>`;
+    return `<div class="wrap section">${sectionHead('术语表', '指南')}
+      <dl class="glossary">${W.glossary.map(g => `<div class="gloss-item"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('')}</dl>${sourceLinks(["wsava","home-diet"])}<p class="fine">传统术语参见<a href="#/theory">辨证食养</a>与<a href="#/library">《中医药膳学》</a>。</p></div>`;
   }
 
   function about() {
@@ -552,6 +581,7 @@
     try { hash = decodeURIComponent(location.hash.replace(/^#\/?/, '')); }
     catch { hash = 'invalid'; }
     const parts = hash.split('/').filter(Boolean);
+    exportText = null;
     let html, key = 'home';
     switch (parts[0] || "home") {
       case 'home': html = home(); break;
@@ -617,7 +647,7 @@
   ];
   W.symptoms.forEach(s => index.push({ kind: '日常观察', title: s.title, text: s.observe + s.alert, href: '#/symptoms/' + s.id }));
   W.series.forEach(s => index.push({ kind: '保健系列', title: s.title, text: s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
-  (W.extraSignals || []).forEach(s => index.push({ kind: '观察信号', title: s.title, text: s.tag + s.observe + s.alert, href: '#/symptoms' }));
+  (W.extraSignals || []).forEach(s => index.push({ kind: '观察信号', title: s.title, text: s.tag + s.observe + s.alert, href: '#/symptoms/' + s.id }));
   (W.faqs || []).forEach(f => index.push({ kind: '常见问题', title: f.q, text: f.a, href: '#/guides/faq' }));
   (W.glossary || []).forEach(g => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary' }));
   (W.seasons || []).forEach(s => index.push({ kind: '四季养护', title: s.name + '季养护', text: s.dog + s.cat + s.tip, href: '#/guides/season' }));
