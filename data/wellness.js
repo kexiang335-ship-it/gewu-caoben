@@ -22,6 +22,12 @@ window.WELLNESS_DATA = {
     '带上现用药和体检结果问兽医；不要把人用中药直接给犬猫。'
   ],
   sources: [
+    {id:'fediaf',kind:'行业指南',title:'FEDIAF · 犬猫营养指南',note:'按生命阶段查阅原版营养标准。',url:'https://www.fediaf.org/self-regulation/nutritional-guidelines/'},
+    {id:'aafco',kind:'标准机构',title:'AAFCO · 宠物食品问答',note:'核对营养声明和“认证”的区别。',url:'https://www.aafco.org/consumers/understanding-pet-food/frequently-asked-questions/'},
+    {id:'flavours',kind:'西藏自治区药品监督管理局',title:'中药的药性只有寒和热的区别吗？',note:'四气五味的传统含义，仅用于解释术语。',url:'https://mpa.xizang.gov.cn/yp/ypkp/202008/t20200826_171324.html'},
+    {id:'moss',kind:'诊所原文',title:'Mossflower · 犬用配方原文（英文）',note:'用于比对原配料，不能直接套用替换后的克数。',url:'https://mossflowervet.com/homemade-dog-food-recipe/'},
+    {id:'judy',kind:'作者原文',title:'Judy Morgan · 猫用鸡肉配方（英文）',note:'知识库中成猫和老年猫配方的参照版本。',url:'https://drjudymorgan.com/blogs/recipes/dr-judys-complete-chicken-recipe-for-cats'},
+    {id:'balance',kind:'配方工具',title:'Balance IT · 配方工具',note:'工具页面不提供本地食谱的认证。',url:'https://balance.it/recipes'},
     {id:'cdc',kind:'中国疾控中心营养与健康所',title:'食物营养成分查询平台',note:'按品种和加工状态查每 100 克可食部。未经许可不得商用。',url:'https://nlc.chinanutri.cn/fq/' },
     {id:'triage', kind:'兽医手册', title:'默沙东兽医手册 · 犬猫急诊', note:'哪些情况需要立刻就医，就诊时医生会询问什么。', url:'https://www.merckvetmanual.com/special-pet-topics/emergencies/evaluation-and-initial-treatment-of-dog-and-cat-emergencies'},
     {id:'season-dog',kind:'上海市农业农村委员会',title:'犬一年四季管理的重点是什么？',note:'按季节查犬的日常照护。',url:'https://nyncw.sh.gov.cn/bwbdcwl/20260123/3f192ea5b6e143eb94695fc76f71884b.html'},

@@ -86,7 +86,7 @@
   }
 
   function mediaCard({ href, glyph, icon, picture, title, desc, more, extra, external }) {
-    const badge = picture ? art(picture) : icon
+    const badge = !picture && !glyph && !icon ? '' : picture ? art(picture) : icon
       ? `<span class="card-glyph"><img src="assets/icons/${icon}.svg" alt="" width="24" height="24"></span>`
       : `<span class="card-glyph">${esc(glyph)}</span>`;
     const body = `<div class="card-body"><div class="card-head">${badge}<h3>${esc(title)}</h3></div>${desc ? `<p>${esc(desc)}</p>` : ''}${extra || ''}${more ? `<span class="more">${esc(more)}</span>` : ''}</div>`;
@@ -249,7 +249,7 @@
 
   function sources() {
     const groups = [
-      ['食品成分与监管',['cdc','moa-label','moa-herb']],
+      ['食品成分与监管',['cdc','moa-label','moa-herb','flavours']],['营养标准与配方参照',['fediaf','aafco','moss','judy','balance']],
       ['日常照护与急诊',['bones','season-cat','season-dog','triage','allium','avma-firstaid','avma-itch']],
       ['营养与用药',['wsava','home-diet','senior-care','vca-herb','vca-supplement']],
       ['品牌自述',['petzup']]
@@ -263,25 +263,25 @@
   }
 
   const summaries = [
-    '从一份日常记录出发，区分营养需求与传统食养的解释。',
-    '四气和入口温度有什么区别？怎样理解传统语境中的寒与热？',
-    '理解肝、脾、肾的传统含义，分清辨证术语和现代医学检查。',
-    '人能吃的草本材料，犬猫就能吃吗？先看物种差异和安全边界。',
-    '读懂营养标准、配方声明与文献依据，学会逐项核对资料。'
+    '它以前能走完整条街，这几天走到一半就停下。就诊时怎么说清楚？',
+    '古书里的“凉”和刚从冰箱拿出来的“凉”，有什么区别？',
+    '书里说的“脾虚”，能从一张检查单上看出来吗？',
+    '同一种材料，人可以吃，犬猫也能吃吗？',
+    '包装上印了 AAFCO，谁检验过这份配方？'
   ];
   function articleCard(a) {
-    return mediaCard({ href: '#/theory/' + encodeURIComponent(a.id), icon: 'flower-2', title: a.title, desc: summaries[D.articles.indexOf(a)], more: '阅读全文 →' });
+    return mediaCard({href:'#/theory/'+encodeURIComponent(a.id),title:a.title,desc:summaries[D.articles.indexOf(a)]});
   }
   function recipeCard(r) {
-    const actions = `<div class="card-actions"><a class="more" href="#/recipes/${encodeURIComponent(r.id)}">在线阅读 →</a>${r.download ? `<a class="more" href="${esc(r.download)}" download>下载 Markdown ↓</a>` : ''}</div>`;
-    return mediaCard({ glyph: esc(r.species), title: r.breed + " · " + r.age, extra: actions });
+    return mediaCard({href:'#/recipes/'+encodeURIComponent(r.id),title:r.breed+' · '+r.age,
+      desc:r.age.startsWith('幼')?'生长期 · 体重与热量表':'体重、热量与配料表'});
   }
 
   function theory() {
     return `<div class="wrap section">
       ${sectionHead('辨证食养', '理论')}
       <div class="grid cols-2">${D.articles.map(a => articleCard(a)).join('')}</div>
-      
+
     </div>`;
   }
 
@@ -289,7 +289,7 @@
     const breeds = [...new Set(D.recipes.map(r => r.breed))];
     return `<div class="wrap section">
       ${sectionHead('犬猫鲜食食谱', '食谱')}
-      <div class="recipe-promo small"><div><strong>自制饮食前，请先咨询执业兽医。</strong></div><a class="btn sm ghost" href="#/recipes/guide">阅读总说明 →</a><a class="btn sm ghost" href="content/recipes/guide.md" download>下载总说明 ↓</a></div>
+      <div class="recipe-promo small"><div><strong>实际换食前，请让兽医核对整份配方。</strong></div><a class="btn sm ghost" href="#/recipes/guide">怎么读食谱 →</a><a class="btn sm ghost" href="content/recipes/guide.md" download>原文 ↓</a></div>
       <div class="filters">
         <div class="field"><label for="fSpecies">物种</label><select id="fSpecies"><option value="">全部</option><option value="犬">犬</option><option value="猫">猫</option></select></div>
         <div class="field"><label for="fAge">年龄段</label><select id="fAge"><option value="">全部</option><option value="幼">幼年</option><option value="成">成年</option><option value="老年">老年</option></select></div>
@@ -298,7 +298,7 @@
         <div class="result-count" id="fCount" role="status"></div>
       </div>
       <div class="grid cols-3" id="recipeGrid"></div>
-      <div class="lock-note">「不存在 AAFCO 认证食谱」。替换食材会改变营养构成，必须按营养成分表重新计算，不能只改名字、不改克数。</div>
+      <div class="lock-note">资料来自《互联网狗饭食谱》和「食谱」当前版。配料经过本地替换，原方克数不能照搬。</div>
     </div>`;
   }
 
@@ -306,6 +306,11 @@
     const grid = document.getElementById('recipeGrid');
     if (!grid) return;
     const sp = document.getElementById('fSpecies').value;
+    const breeds = document.getElementById('fBreed');
+    for (const o of breeds.options) {
+      o.hidden = !!(sp && o.value && !D.recipes.some(r=>r.species===sp && r.breed===o.value));
+    }
+    if (breeds.selectedOptions[0]?.hidden) breeds.value='';
     const ag = document.getElementById('fAge').value;
     const br = document.getElementById('fBreed').value;
     const tx = document.getElementById('fText').value.trim().toLowerCase();
@@ -328,7 +333,24 @@
     const label = n.title + (fields['状态'] === '干' && !n.title.includes('干') ? '（干）' : '');
     return { ...n, label, fields, source };
   });
+  const verified = window.INGREDIENTS;
+  const official = n => 'https://nlc.chinanutri.cn/fq/foodinfo/' + n.code + '.html';
+  const origin = n => `<a class="origin" href="${official(n)}" target="_blank" rel="noopener noreferrer">中国疾控 · ${esc(n.official)} ↗</a>`;
+  const findVerified = id => verified.find(n=>n.id===id || n.alias===id);
+  const calc = window.createFoodCalculator({items:verified,official,sourceLinks,tools,esc});
+  const wing = verified.find(n=>n.code===881);
+  const wingDoc = {id:wing.id,title:wing.label,group:wing.group,content:'中国疾控中心营养与健康所 · 鸡翅的可食部、能量、蛋白质、脂肪、钙和磷'};
+  D.nutrition.push(wingDoc);
+  foods.splice(7,0,{...wingDoc,label:wing.label,fields:{
+    '能量 kcal':String(Math.round(wing.kj/4.184)), '蛋白质 g':String(wing.protein), '脂肪 g':String(wing.fat),
+    '钙 mg':String(wing.calcium), '磷 mg':String(wing.phosphorus)
+  }});
   const groups = [...new Set(foods.map(n => n.group))];
+  const calcLink = n => '#/calculator/'+encodeURIComponent(n.id);
+  function ref(n) {
+    const match = findVerified(n.id);
+    return match ? origin(match) : `<a class="origin" href="${foodLink(n.source)}">仅有整理表 ↗</a>`;
+  }
   function comparison() {
     function picker(id, selected) {
       return `<select id="${id}" aria-label="${id === 'foodA' ? '第一种' : '第二种'}食材">${groups.map(group =>
@@ -338,7 +360,7 @@
     return `<div class="compare">
       <div class="compare-controls">${picker('foodA', foods[0].id)}<span>与</span>${picker('foodB', foods[1].id)}</div>
       <div id="pair" aria-live="polite" aria-atomic="true"></div>
-      <p class="fine">每 100 g 可食部，按各条目标示状态。同一行以较大值为满格，斜纹表示数值范围。— 表示缺数据。<a href="${foodLink(tables[0])}">数据口径 ↗</a></p>
+      <p class="fine">每 100 g 可食部。斜纹表示范围，— 为缺项。对比用知识库值，鸡翅用官网值。<a href="${foodLink(tables[0])}">数据口径 ↗</a></p>
     </div>`;
   }
 
@@ -365,20 +387,21 @@
     const link = n => `<th scope="col"><a href="${foodLink(n)}">${esc(n.label)} ↗</a></th>`;
     target.innerHTML = `<table class="pair-table"><caption class="sr-only">每 100 克可食部营养比较</caption>
       <thead><tr>${link(pair[0])}<th scope="col">每 100 g</th>${link(pair[1])}</tr></thead><tbody>${rows}</tbody></table>` +
+      `<div class="pair-refs">${pair.map(n=>ref(n)).join('')}</div>` +
       (rows.includes('*') ? '<p class="fine">* 不同版本的数值有差异，详见食材页所附原表。</p>' : '');
   }
   function nutrition() {
     return `<div class="wrap section">
       ${sectionHead('食材营养', '营养')}
-      <div class="nutrition-feature"><div><h2>两种食材，逐项对照</h2>
-        <p>先选食材，再看同一行的差异。比较干、鲜食材时要考虑水分，表中的 100 g 只用于比较，不代表每日喂食量。</p>
-        <a class="quiet-link" href="${foodLink(tables[0])}">成分表来源与换算方法 →</a></div>${comparison()}</div>
+      <div class="nutrition-feature"><div><h2>食材对照</h2>
+        <p>这里保留知识库的原始数值和范围。官网版本可能不同，计算器统一使用官网条目。</p>
+        <a class="quiet-link" href="${foodLink(tables[0])}">来源与换算</a>　<a class="btn sm" href="#/calculator">按克计算 →</a></div>${comparison()}</div>
       <div class="food-index">${groups.map(g => {
         const group = foods.filter(n => n.group === g);
-        return `<section><div class="row-title"><h2>${esc(g)}</h2><a href="${foodLink(group[0].source)}">查看原表 →</a></div>
+        return `<section><div class="row-title"><h2>${esc(g)}</h2><a href="${foodLink(group[0].source)}">知识库原表 →</a></div>
           <div class="table-window" tabindex="0" role="region" aria-label="${esc(g)}营养数据">
-          <table class="matrix"><caption>每 100 g 可食部</caption><thead><tr><th scope="col">食材</th>${metrics.map(m => `<th scope="col">${esc(m)}</th>`).join('')}</tr></thead>
-          <tbody>${group.map(n => `<tr><th scope="row"><a href="${foodLink(n)}">${esc(n.label)} ↗</a></th>${metrics.map(m => `<td>${esc(n.fields[m] || '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+          <table class="matrix"><caption>每 100 g 可食部</caption><thead><tr><th scope="col">食材</th>${metrics.map(m => `<th scope="col">${esc(m)}</th>`).join('')}<th scope="col">来源对照</th></tr></thead>
+          <tbody>${group.map(n => `<tr><th scope="row"><a href="${foodLink(n)}">${esc(n.label)} ↗</a></th>${metrics.map(m => `<td>${esc(n.fields[m] || '—')}</td>`).join('')}<td>${ref(n)}</td></tr>`).join('')}</tbody></table></div>
           ${group.some(n => metrics.some(m => n.fields[m]?.includes('*'))) ? '<p class="fine">* 各版本数值有差异，见原表脚注。</p>' : ''}</section>`;
       }).join('')}</div>
       <p class="lock-note">主要依据《中国食物成分表》第 6 版，油脂等补充条目的来源见各组原表。成分表数据仅供非商业查阅，缺项不等于零。</p>
@@ -394,13 +417,33 @@
         <a class="btn sm ${group ? 'ghost' : ''}" href="#/library">全部</a>
         ${groups.map(g => `<a class="btn sm ${group === g ? '' : 'ghost'}" href="#/library/${encodeURIComponent(g)}">${esc(g)}</a>`).join('')}
       </div>
-      <div class="grid cols-3">${list.map(bookCard).join('')}</div>
-      
+      <div class="grid cols-3">${list.map(bookCard).join('')}</div><p class="fine">书目依据本地扫描件整理。引文、页码和数值请核对原书。</p>
+
     </div>`;
   }
+  const readingNotes = [
+    '查能量与营养支持的基本概念。书中人用数值不用于犬猫。',
+    '查分系统检查。读到消化道症状时，区分病史和检查所见。',
+    '查皮肤病的图像和文字描述。相似的皮损可能有不同病因。',
+    '第一章介绍视诊、听诊等基本检查。可对照就诊记录阅读。',
+    '从第一章的问诊部分读起，看看哪些信息需要主人提供。',
+    '第一章有犬猫体表部位和方位名称，可以用来描述疼痛或皮损的位置。',
+    '按病名查阅。诊断依据和日常观察要分开记录。',
+    '先查应用解剖与生理，再读相应系统的疾病章节。',
+    '查能量与必需营养素，留意物种、生命阶段和计量单位。',
+    '查性味和配伍术语。书中膳方以人为对象。',
+    '查本草名称、部位和历史用法。古籍里的动物名还可能指药材。',
+    '按材料查传统药膳方例，区分原料、烹调方法和用途。',
+    '查人用养生方，注意方名相似时配料可能不同。',
+    '按胃肠疾病编排的人用食疗资料。不能据此处理犬猫腹泻。',
+    '民间药膳方汇编。可查历史用法，不能据此判断疗效。',
+    '查“治未病”等概念的语境，注意区分原文、注解和译文。'
+  ];
   function bookCard(b) {
-    const meta = `<div class="book-meta">${esc(b.category)}</div>`;
-    return mediaCard({ glyph: '典', title: b.title, desc: b.desc || '', extra: meta });
+    const i=D.books.indexOf(b);
+    const title=b.title.replace(/（全国中医药.*|（插图本.*|Veterinary Clinical Diagnostic/,'');
+    return `<article class="book-item"><h3>${esc(title)}</h3><p>${esc(readingNotes[i])}</p>
+      <small>${esc(b.group)} · ${esc(b.category.split('：')[0])}</small></article>`;
   }
 
   function guides() {
@@ -443,38 +486,21 @@
 
   function guideGlossary() {
     return `<div class="wrap section">${sectionHead('术语表', '指南')}
-      <dl class="glossary">${W.glossary.map(g => `<div class="gloss-item"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('')}</dl>${sourceLinks(["wsava","home-diet"])}<p class="fine">传统术语参见<a href="#/theory">辨证食养</a>与<a href="#/library">《中医药膳学》</a>。</p></div>`;
+      <dl class="glossary">${W.glossary.map(g => `<div class="gloss-item"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('')}</dl>${sourceLinks(["wsava","home-diet","flavours","aafco","fediaf"])}<p class="fine">传统术语参见<a href="#/theory">辨证食养</a>与<a href="#/library">《中医药膳学》</a>。</p></div>`;
   }
 
   function about() {
-    return `<div class="wrap section">
-      ${sectionHead('关于本站', '关于')}
-      <div class="about-grid">
-        <div class="about-box">
-          <h3>站点定位</h3>
-          <p>从日常表现进入五大保健系列；专业食谱、营养和典籍资料供进一步学习：</p>
-          <ul>
-            <li>以 AAFCO / FEDIAF 等现代营养标准守住安全底线；</li>
-            <li>以中兽医整体观、四气五味与辨证论治处理个体差异；</li>
-            <li>以「治未病」为理念，强调食养先于药治。</li>
-          </ul>
-        </div>
-        <div class="about-box">
-          <h3>资料构成</h3>
-          <ul>
-            <li>${D.recipes.length} 份犬猫鲜食方案（按物种 / 年龄 / 品种）；</li>
-            <li>${D.nutrition.length} 份食材营养资料；</li>
-            <li>${D.books.length} 部典籍与兽医教材目录；</li>
-            <li>${D.articles.length} 篇辨证食养导论。</li>
-          </ul>
-          <p style="font-size:13px;color:var(--ink-soft)">资料整理日期：2026-12-08。原资料来自「中药食养」目录，OCR 文本可能存在识别误差。</p>
-        </div>
-      </div>
-      <div class="warning">
-        <strong>免责声明</strong>
-        本站内容仅作资料整理与知识分享，不构成诊疗、处方或营养处方。自制饮食前应咨询执业兽医；有疾病、妊娠/哺乳、生长期、老年期个体尤须如此。出现持续呕吐腹泻、血尿、黄疸、呼吸困难、明显疼痛或精神沉郁，请立即就医。
-      </div>
-    </div>`;
+    return `<div class="wrap section sheet">${sectionHead('关于格物草本网','关于')}
+      <p class="opening">家里的狗走路慢了，该记录什么？食谱里的鸡腿是带皮还是去皮？我们把这些问题和查得到的原始资料放在一起。</p>
+      <nav class="line-list">
+        <a href="#/symptoms">看日常变化，整理就诊记录</a>
+        <a href="#/nutrition">查食物成分和数据出处</a>
+        <a href="#/calculator">按可食重量计算</a>
+        <a href="#/library">浏览教材与典籍</a>
+        <a href="#/sources">核对官网、指南与品牌原文</a></nav>
+      <p>《中医药膳学》《本草纲目》等用来解释传统术语。食谱来自本地整理稿，未经逐份临床验证。品牌页只用于核对标签。</p>
+      <p>计算结果不能判断食材是否适合你的犬猫。要添加食材、调整处方饮食或使用补充剂，请联系执业兽医。</p>
+      ${sourceLinks(['cdc','home-diet','wsava'])}</div>`;
   }
 
   function setupReader() {
@@ -529,6 +555,8 @@
   window.addEventListener('scroll',updateReader,{passive:true});
 
   function docLayout(items, active, title, kicker, content, back) {
+    const pos=items.findIndex(it=>it.id===active);
+    const adjacent=[items[pos-1],items[pos+1]];
     return `<div class="wrap section">
       <div class="doc-layout">
         <aside class="doc-sidebar">
@@ -538,39 +566,74 @@
         <article class="doc">
           <a class="doc-back" href="${back}">← ${esc(kicker)}</a>
           <h1>${esc(title)}</h1>
-          
+
           <div class="prose">${content}</div>
+          <nav class="chapter-links" aria-label="前后篇">${adjacent.map((it,i)=>it?`<a href="${it.href}">${i?'下一篇':'上一篇'}　${esc(it.label)}</a>`:'').join('')}</nav>
         </article>
       </div>
     </div>`;
   }
 
   const articleSources = [
-    ['wsava','avma-firstaid'], ['allium','vca-herb'], ['wsava','senior-care'],
-    ['allium','vca-herb','vca-supplement'], ['wsava','moa-label']
+    ['wsava','avma-firstaid'], ['flavours','allium','vca-herb'], ['wsava','senior-care'],
+    ['allium','vca-herb','vca-supplement'], ['wsava','moa-label','aafco','fediaf']
   ];
   function articleDoc(id) {
     const a = D.articles.find(x => x.id === id);
     if (!a) return notFound();
     return docLayout(D.articles.map(x => ({ id: x.id, href: '#/theory/' + encodeURIComponent(x.id), label: x.title })),
-      a.id, a.title, '辨证食养', '<p class="interpretation">以下为传统食养理论导读。不能根据单一表现自行辨证或用药。</p>' + mdToHtml(docMd(a.content)) + sourceLinks(articleSources[D.articles.indexOf(a)] || []), '#/theory');
+      a.id, a.title, '辨证食养', '<p class="interpretation">传统理论导读 · 不能凭单一表现辨证或用药。</p>' + mdToHtml(docMd(a.content)) + '<p class="fine">本站编写。术语参照<a href="#/library">《中医药膳学》与《黄帝内经》</a>。下列链接供核对相关主题。</p>' + sourceLinks(articleSources[D.articles.indexOf(a)] || []), '#/theory');
   }
   function recipeDoc(id) {
     if (id === 'guide') {
-      return docLayout([], id, '猫犬食养食谱库 · 总说明', '鲜食食谱',
-        mdToHtml(docMd(D.recipeGuide)), '#/recipes');
+      return docLayout([],id,'怎么读这份食谱','鲜食食谱',`<h2>先看计量单位</h2>
+        <p>一张表可能写着每日热量，下一张却列整批配料。先找“每日”“每餐”或“整批”，再看食材是生重还是熟重。</p>
+        <h2>换材料要重新核算</h2><p>原资料把部分火鸡换成鸡胸肉、牡蛎换成贝肉。食材重量一样，营养也可能不同。不要直接照搬原方克数。</p>
+        <h2>幼犬和幼猫</h2><p>资料没有给出通用克数。带上当前体重、体况、主粮和补充剂标签，请兽医营养专业人员评估。</p>
+        <p><a href="content/recipes/guide.md" download>原文 · 猫犬食养食谱库总说明 ↓</a></p>${sourceLinks(['home-diet','fediaf','aafco'])}`,'#/recipes');
     }
-    const r = D.recipes.find(x => x.id === id);
+    const r=D.recipes.find(x=>x.id===id);
     if (!r) return notFound();
-    const download = r.download ? `<p><a class="btn sm ghost" href="${esc(r.download)}" download>下载 Markdown</a></p>` : '';
-    return docLayout(D.recipes.map(x => ({ id: x.id, href: '#/recipes/' + encodeURIComponent(x.id), label: `${x.species}·${x.age}·${x.breed}` })),
-      r.id, r.title, '鲜食食谱', '<div class="lock-note">食谱供学习和核对。请让执业兽医评估个体情况后再调整饮食。</div>' + download + mdToHtml(docMd(r.content)), '#/recipes');
+    const young=r.age.startsWith('幼');
+    const refs=['home-diet','fediaf','aafco'];
+    if (young) refs.push('balance');
+    else if (r.species==='猫') refs.push('judy');
+    else if (r.content.includes('Gardner')) refs.push('moss');
+    const weight=r.content.match(/^(成年目标体重|体重范围)：.+$/m)?.[0]||'';
+    const table=r.content.split('## 4.')[1]?.split('## 5.')[0]?.match(/^(?:\|.*(?:\n|$))+/m)?.[0];
+    const where=r.content.match(/^出处：(.+?)(?:（原文|$)/m)?.[1] || r.title;
+    const detail = `<p class="interpretation">这是整理稿中的示例。更换食材后，请让兽医重新核算，勿按表直接喂食。</p>
+      <h2>原稿适用范围</h2><p>${esc(weight)}</p>
+      <p>${young?'幼龄配方没有通用克数。请带上最近几次称重记录。':r.age.startsWith('老年')?'复诊时带上体重变化和最近的检查报告，确认原配方是否仍合适。':'核对实际体重、活动量和绝育情况。下面的折算只对应原稿中的配方。'}</p>
+      ${table?'<h2>原稿中的体重与热量表</h2>'+mdToHtml(table):''}
+      <h2>配料与出处</h2>
+      <p>${esc(where)} · ${esc(D.meta.built)}</p>
+      <p><a href="${esc(r.download)}" download>下载食谱原文 ↓</a>　<a href="#/calculator">核对食材重量 →</a></p>
+      <details class="original"><summary>展开原稿与全部表格</summary>${mdToHtml(docMd(r.content)).replace(/<(\/?)h2>/g,'<$1h3>')}</details>
+      <p class="fine">原稿含本地替换和网络参考。下列指南用于查阅评估方法，不为具体克数背书。</p>${sourceLinks(refs)}`;
+    return docLayout(D.recipes.map(x=>({id:x.id,href:'#/recipes/'+encodeURIComponent(x.id),label:x.breed+' · '+x.age})),r.id,r.breed+' · '+r.age,'鲜食食谱',detail,'#/recipes');
   }
+
   function nutritionBody(n) {
     const food = foods.find(x => x.id === n.id);
-    if (!food) return mdToHtml(docMd(n.content));
-    const content = n.content.replace(/- 数据出自.*?\n/, '').replace('生鲜为主', food.fields['状态'] === '干' ? '干重' : '按原表状态');
-    return mdToHtml(content) + `<p class="fine">来源　<a href="${foodLink(food.source)}">${esc(food.source.title)}</a>。— 表示缺数据，Tr 表示微量，* 表示版本差异。</p>`;
+    if (!food) {
+      const refs=foods.filter(x=>x.source===n || (n.id==='nut-畜禽肉与内脏' && x.id===wing.id));
+      return `<div class="fine">知识库 · 互联网狗饭食谱 / 各食物营养成分表 / ${esc(n.id.slice(4))}.md</div>
+        ${refs.length ? `<details class="references"><summary>逐项查出处</summary>${refs.map(x=>`<p>${esc(x.label)}　${findVerified(x.id)?ref(x):'仅有本地资料，未核对到同名同状态的官方条目'}</p>`).join('')}</details>`:''}
+        ${mdToHtml(docMd(n.content))}${sourceLinks(['cdc','home-diet'])}`;
+    }
+    const entry=findVerified(n.id);
+    const original = food.source ? `<a href="${foodLink(food.source)}">知识库 · ${esc(food.source.title)}</a>`:'';
+    const old = food.source ? mdToHtml(n.content.split('## 使用提示')[0].replace('营养数据（每 100 g 可食部，生鲜为主）','知识库记录 · 每 100 g 可食部')) : '';
+    if (!entry) return `<p>尚未找到品名、状态一致的官方条目，仅展示知识库记录，不参与计算。</p>${original}${old}`;
+    const off = [Math.round(entry.kj/4.184),entry.protein,entry.fat,entry.calcium,entry.phosphorus];
+    return `<p>${origin(entry)}　<a class="btn sm" href="${calcLink(entry)}">按克计算 →</a></p>
+      <p class="fine">官网食部比例 ${esc(entry.edible)}，每 100 g 可食部能量 ${entry.kj} kJ。下表用 4.184 换算千卡后取整。</p>
+      ${entry===wing?`<p class="interpretation">先去骨，再称重。不要把整只鸡翅的重量当作可食重量。<a href="${W.sources.find(x=>x.id==='bones').url}" target="_blank" rel="noopener">上海市农业农村委员会 · 犬的骨头误食风险 ↗</a></p>`:''}
+      <table><thead><tr><th>每 100 g</th><th>官网条目</th>${original?'<th>知识库</th>':''}</tr></thead>
+      <tbody>${metrics.map((m,i)=>`<tr><td>${esc(m)}</td><td>${off[i]??'—'}</td>${original?`<td>${esc(food.fields[m] || '—')}</td>`:''}</tr>`).join('')}</tbody></table>
+      <p class="fine">— 表示无数值。官网品名、加工状态或版本与整理表可能不同，计算器只取官网一列。</p>
+      ${original?`<p>${original}</p><details><summary>完整记录及脚注</summary>${old}<p>Tr 表示未检出，* 对应整理表中的版本说明。</p></details>`:''}`;
   }
 
   function nutritionDoc(id) {
@@ -619,6 +682,8 @@
       case 'sources': html = sources(); key = 'sources'; break;
       case 'theory': html = parts[1] ? articleDoc(parts[1]) : theory(); key = 'theory'; break;
       case 'recipes': html = parts[1] ? recipeDoc(parts[1]) : recipes(); key = 'recipes'; break;
+      case 'calculator':
+        key='calculator'; html=calc.view(parts[1]); exportText=calc.copy; break;
       case 'nutrition': html = parts[1] ? nutritionDoc(parts[1]) : nutrition(); key = 'nutrition'; break;
       case 'library': html = library(parts[1] || ''); key = 'library'; break;
       case 'about': html = about(); key = 'about'; break;
@@ -626,6 +691,7 @@
     }
     app.dataset.page = key;
     app.innerHTML = html;
+    if (key==='calculator') calc.mount(app.querySelector('.calc'));
     if (document.getElementById('pair') && viewState.pair) {
       ['foodA','foodB'].forEach((id,i) => { document.getElementById(id).value = viewState.pair[i]; });
     }
@@ -678,8 +744,8 @@
   D.recipes.forEach(r => index.push({ kind: '鲜食食谱', title: r.title, text: `${r.species} ${r.age} ${r.breed} ${r.content}`, href: '#/recipes/' + encodeURIComponent(r.id) }));
   if (D.recipeGuide) index.push({ kind: '食谱说明', title: '猫犬食养食谱库 · 总说明', text: D.recipeGuide, href: '#/recipes/guide' });
   D.nutrition.forEach(n => index.push({ kind: '食材营养', title: n.title, text: n.content, href: '#/nutrition/' + encodeURIComponent(n.id) }));
-  D.books.forEach(b => index.push({ kind: '典籍', title: b.title, text: `${b.group} ${b.category}`, href: '#/library' }));
-  D.sourceNotes.forEach(n => index.push({ kind: '资料说明', title: n.title, text: n.content, href: '#/about' }));
+  D.books.forEach(b => index.push({ kind: '典籍', title: b.title, text: `${b.group} ${readingNotes[D.books.indexOf(b)]}`, href: '#/library' }));
+
 
   function runSearch() {
     const q = input.value.trim().toLowerCase();
