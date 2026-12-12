@@ -4,9 +4,9 @@ window.COURSE_DATA = {
   schema: 2,
   title: '中兽医学课堂',
   subtitle: '从整体观到辨证推理的入门课',
-  intro: '七个知识点，一条完整学习闭环：先诊断先修，再读教学卡，跟做例题，完成独立练习，最后用整卷考试检验。做错的题会自动进入错题本，并按知识点累计掌握度。',
-  sourceNote: '课程结构参考刘钟杰、许剑琴主编《中兽医学》第四版及本地讲义。教学文字、例题与练习均为重新编写；教材 OCR 仅供本地备课核对。',
-  masteryRule: '掌握度采用透明规则：最近 5 次独立作答正确率不低于 80%，其中至少 1 道中高难度题答对，且提示不超过 1 次。数据不足时显示“观察中”，不做黑箱推断。',
+  intro: '读完例题再独立作答。错题会保存在本机。',
+  sourceNote: '参考刘钟杰、许剑琴主编《中兽医学》第四版和课程讲义。讲解、例题和试卷由本站编写。',
+  masteryRule: '每课至少作答 3 次，取最近 5 次。正确率达到 80%、答对过中等或较难的题，且合计最多用过 1 次提示，记为已掌握。',
   modules: [
     { id: 'm1', title: '一、认识中兽医学', lessons: ['intro', 'yinyang'] },
     { id: 'm2', title: '二、建立理论框架', lessons: ['zangfu', 'qixue'] },
@@ -17,7 +17,7 @@ window.COURSE_DATA = {
     {
       id: 'intro',
       title: '整体观与辨证论治',
-      short: '先分清症状、证与疾病，再谈判断。',
+      short: '“没吃早饭”是观察到的现象。要说清原因，还缺哪些信息？',
       minutes: 25,
       source: '教材绪论；本地讲义第 1–2 页',
       goals: [
@@ -67,7 +67,7 @@ window.COURSE_DATA = {
     {
       id: 'yinyang',
       title: '阴阳与五行：分类工具',
-      short: '把阴阳当动态比较，把五行当关系模型。',
+      short: '白天和夜间怎么分阴阳？如果只看白天，比较的对象又是谁？',
       minutes: 30,
       source: '教材第一章；本地讲义第 2–6 页',
       goals: [
@@ -117,7 +117,7 @@ window.COURSE_DATA = {
     {
       id: 'zangfu',
       title: '脏腑：功能系统的语言',
-      short: '同名不等于同义，脏腑用来提问而不是替代检查。',
+      short: '中兽医说的“脾”和检查单上的脾脏，指的是同一件事吗？',
       minutes: 30,
       source: '教材第二章；本地讲义第 7–10 页',
       goals: [
@@ -167,7 +167,7 @@ window.COURSE_DATA = {
     {
       id: 'qixue',
       title: '气、血、津液的关系',
-      short: '三个概念、三类观察，联系需要证据。',
+      short: '皮肤弹性变差，尿量也变少。哪些能写进记录，哪些还要核实？',
       minutes: 25,
       source: '教材第三章；本地讲义第 10–12 页',
       goals: [
@@ -217,7 +217,7 @@ window.COURSE_DATA = {
     {
       id: 'sizhen',
       title: '四诊：把观察变成记录',
-      short: '望闻问切是资料采集，事实与解释要分栏。',
+      short: '家里人说“它这几天蔫了”，接下来你会问什么？',
       minutes: 35,
       source: '教材第六章；本地讲义第 14–18 页',
       goals: [
@@ -268,7 +268,7 @@ window.COURSE_DATA = {
     {
       id: 'bagang',
       title: '八纲辨证：组织线索',
-      short: '四组维度逐项写依据，不确定也是合格答案。',
+      short: '两条线索指向不同的判断，该把哪一项暂时留空？',
       minutes: 35,
       source: '教材第七章；本地讲义第 19–22 页',
       goals: [
@@ -318,7 +318,7 @@ window.COURSE_DATA = {
     {
       id: 'safety',
       title: '方药、针灸与食养的边界',
-      short: '知识不等于处方，食养也要守住现代营养底线。',
+      short: '看到一份配方，先核对哪些信息才能和兽医讨论？',
       minutes: 30,
       source: '教材第九至十五章；格物草本网食养导论',
       goals: [

@@ -311,6 +311,8 @@
     applyTeacher();
     renderSidebar(active);
     main.innerHTML = viewFor(page, parts);
+    const title = main.querySelector("h1")?.textContent;
+    document.title = (title && title !== C.title ? title + " · " : "") + C.title + " · 格物草本网";
     window.scrollTo(0, 0);
     afterRender(page, parts);
   }
@@ -406,7 +408,7 @@
           <h3>${esc(lesson.title)}</h3>
           <p>${esc(lesson.short)}</p>
           <div class="mastery-bar small"><span style="width:${Math.round(m.acc * 100)}%"></span></div>
-          <span class="more">进入教学卡 →</span>
+
         </a>`;
       }).join('');
       return `<div class="module-row"><h3 class="module-title">${esc(module.title)}</h3><div class="lesson-grid">${cards}</div></div>`;
@@ -415,10 +417,10 @@
     return `<div class="page-hero">
         <span aria-hidden="true" class="spot spot-books"></span>
         <h1>${esc(C.title)}</h1>
-        <p class="lead">从整体观到辨证推理，分七课学习。每课配有例题和练习，答错的题会自动收进错题本。</p>
+        <p class="lead">“它今天没怎么吃。”从这句话开始，学着分清亲眼看到的变化和自己的推测。</p>
         <div class="hero-actions">
-          <a class="btn" href="#/learn/${next.id}">继续学习：${esc(next.title)}</a>
-          <a class="btn ghost" href="#/exam/diagnostic">先做入门诊断</a>
+          <a class="btn" href="#/learn/${next.id}">${stat.answered?"继续":"开始"} · ${esc(next.title)}</a>
+          <a class="btn ghost" href="#/exam/diagnostic">入门测验</a>
           <a class="btn ghost" href="#/bank">打开题库</a>
         </div>
       </div>
@@ -431,25 +433,13 @@
       </div>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>七个知识点</h2><p>正确率和使用提示的次数会影响掌握度。</p></div><a class="text-link" href="#/record">查看学习档案 →</a></div>
+        <div class="panel-head"><div><h2>课程目录</h2></div><a class="text-link" href="#/record">查看学习档案 →</a></div>
         ${lessonCards}
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>整卷考试</h2><p>限时作答，本地自动保存草稿；交卷后才显示答案与解析。</p></div><a class="text-link" href="#/exam">全部试卷 →</a></div>
+        <div class="panel-head"><div><h2>整卷考试</h2><p>草稿保存在本机，交卷后看解析。</p></div><a class="text-link" href="#/exam">全部试卷 →</a></div>
         <div class="paper-grid">${C.papers.map(paperCard).join('')}</div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head"><div><h2>学习顺序</h2></div></div>
-        <ol class="loop-strip">
-          <li><strong>先修诊断</strong><span>先确认前置概念</span></li>
-          <li><strong>教学卡</strong><span>概念、例题、变式</span></li>
-          <li><strong>独立练习</strong><span>提示分级，错因归类</span></li>
-          <li><strong>整卷考试</strong><span>限时、草稿、交卷</span></li>
-          <li><strong>错题本</strong><span>待复习与已解决</span></li>
-          <li><strong>复测</strong><span>掌握度更新</span></li>
-        </ol>
       </section>
 
       <p class="source-note">${esc(C.sourceNote)} 本课程用于教学演示，不构成诊疗或处方。</p>`;
@@ -473,6 +463,14 @@
   }
 
   /* ---------- 教学卡 ---------- */
+  main.addEventListener('click',e=>{
+    const b=e.target.closest('[data-read]');
+    if(!b) return;
+    const target=document.getElementById(b.dataset.read);
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
   function viewLesson(lesson) {
     const m = masteryOf(lesson.id);
     const index = lessonIndex(lesson.id);
@@ -483,12 +481,12 @@
     return `<div class="breadcrumb"><a href="#/overview">学习总览</a><span>/</span><span>${esc(lesson.title)}</span></div>
       <article class="lesson-page">
         <header class="lesson-head">
-          <div class="eyebrow">第 ${index + 1} 课 · ${lesson.minutes} 分钟 · ${esc(lesson.source)}</div>
+          <div class="eyebrow">第 ${index + 1} 课 · ${lesson.minutes} 分钟</div>
           <h1>${esc(lesson.title)}</h1>
           <p class="lead">${esc(lesson.short)}</p>
           <div class="meta-row">
             <span class="pill ${m.cls}">${m.label}</span>
-            <span class="pill muted">最近 ${m.n} 次 · 正确率 ${Math.round(m.acc * 100)}% · 提示 ${m.hints} 次</span>
+            ${m.n ? `<span>最近 ${m.n} 次 · 正确率 ${Math.round(m.acc * 100)}% · 提示 ${m.hints} 次</span>` : ""}
             ${state.settings.teacher ? '<span class="pill gold">教师模式已开启</span>' : ''}
           </div>
           <div class="hero-actions">
@@ -497,20 +495,19 @@
           </div>
         </header>
 
-        <section class="lesson-block">
-          <h2>学习目标</h2>
+        <nav class="lesson-jump" aria-label="本课目录">
+          <button data-read="concepts">讲解</button><button data-read="example">例题</button>
+          <button data-read="work">练习</button><button data-read="mistakes">易错点</button>
+          <button data-read="references">出处</button>
+        </nav>
+        <details class="lesson-plan"><summary>学完这课，你能做什么？</summary>
           <ul class="goal-list">${lesson.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
-        </section>
-
-        <section class="lesson-block">
-          <h2>先修诊断</h2>
-          ${prereqLesson ? `<div class="prereq-box">
-            <div><strong>先修：${esc(prereqLesson.title)}</strong><p>先用 ${prereq.questionIds.length} 道诊断题确认前置概念；不确定时先回看先修教学卡。</p></div>
-            <button class="btn sm ghost" data-action="start-prereq" data-lesson="${lesson.id}">做先修诊断</button>
-          </div>` : `<p class="muted-text">本课是起点，没有先修要求。可以从概念讲解直接开始。</p>`}
-        </section>
-
-        <section class="lesson-block">
+        </details>
+        ${prereqLesson ? `<div class="prereq-box">
+          <a href="#/learn/${prereqLesson.id}">回顾 · ${esc(prereqLesson.title)}</a>
+          <button class="btn sm ghost" data-action="start-prereq" data-lesson="${lesson.id}">课前自测（${prereq.questionIds.length} 题）</button>
+        </div>` : ''}
+        <section class="lesson-block" id="concepts">
           <h2>概念讲解</h2>
           <div class="concept-grid">${lesson.concepts.map(c => `<article class="concept-card">
             <h3>${esc(c.heading)}</h3>
@@ -519,35 +516,35 @@
           </article>`).join('')}</div>
         </section>
 
-        <section class="lesson-block">
-          <h2>完整例题</h2>
+        <section class="lesson-block" id="example">
+          <h2>例题</h2>
           <div class="example-box">
             <h3>${esc(lesson.example.title)}</h3>
             <p class="example-stem">${esc(lesson.example.stem)}</p>
-            <ol class="step-list">${lesson.example.steps.map((s, i) => `<li><span class="step-label">${esc(s.label)}</span><p>${esc(s.text)}</p></li>`).join('')}</ol>
-            <div class="takeaway"><strong>小结</strong>${esc(lesson.example.takeaway)}</div>
+            <details class="reasoning"><summary>看解题过程</summary><ol class="step-list">${lesson.example.steps.map((s, i) => `<li><span class="step-label">${esc(s.label)}</span><p>${esc(s.text)}</p></li>`).join('')}</ol>
+            <div class="takeaway"><strong>小结</strong>${esc(lesson.example.takeaway)}</div></details>
           </div>
         </section>
 
         <section class="lesson-block">
-          <h2>变式例题</h2>
+          <h2>换个情形</h2>
           <div class="variant-box">
             <p class="example-stem">${esc(lesson.variant.stem)}</p>
-            <p><strong>任务：</strong>${esc(lesson.variant.prompt)}</p>
-            <p class="muted-text">${esc(lesson.variant.note)}</p>
+            <p>${esc(lesson.variant.prompt)}</p>
+            <details class="reasoning"><summary>看提示</summary><p>${esc(lesson.variant.note)}</p></details>
           </div>
         </section>
 
-        <section class="lesson-block">
+        <section class="lesson-block" id="work">
           <div class="block-head"><h2>独立练习</h2><button class="btn sm" data-action="start-lesson-practice" data-lesson="${lesson.id}">开始练习</button></div>
-          <p>练习可使用分级提示；提示次数会计入掌握度，但不会直接显示答案。</p>
+          <p>提示次数会计入掌握度。</p>
           <div class="q-list">${practiceQuestions.map((q, i) => `<div class="q-row">
             <div class="q-row-main"><div class="q-meta"><span>第 ${i + 1} 题</span><span>${KIND[q.kind]}</span><span>${DIFF[q.difficulty]}</span></div><p class="q-stem">${esc(q.stem)}</p></div>
-            <span class="pill muted">进入练习后作答</span>
+
           </div>`).join('')}</div>
         </section>
 
-        <section class="lesson-block">
+        <section class="lesson-block" id="mistakes">
           <h2>常见错误</h2>
           <table class="data-table"><thead><tr><th>错误表现</th><th>错因</th><th>纠正</th></tr></thead><tbody>
             ${lesson.commonErrors.map(e => `<tr><td>${esc(e.sign)}</td><td>${esc(e.cause)}</td><td>${esc(e.fix)}</td></tr>`).join('')}
@@ -569,7 +566,12 @@
           ${index > 0 ? `<a class="btn sm ghost" href="#/learn/${lessons[index - 1].id}">← ${esc(lessons[index - 1].title)}</a>` : '<span></span>'}
           ${index < lessons.length - 1 ? `<a class="btn sm" href="#/learn/${lessons[index + 1].id}">下一课：${esc(lessons[index + 1].title)} →</a>` : '<a class="btn sm" href="#/exam/final">进入结课综合卷 →</a>'}
         </footer>
-        <p class="source-note">参考章节：${esc(lesson.source)}。讲解与练习为重新编写，不构成诊疗或处方。</p>
+        <section id="references" class="source-note">
+          <h2>本课出处</h2>
+          <p>刘钟杰、许剑琴主编《中兽医学》第四版 · ${esc(lesson.source.replaceAll('；',' · '))}</p>
+          <p>本站编写的例题仅供练习，不作诊疗依据。</p>
+          <a href="index.html#/${['intro','sizhen'].includes(lesson.id)?'symptoms':lesson.id==='safety'?'calculator':'theory'}">${['intro','sizhen'].includes(lesson.id)?'试着写一份观察记录':lesson.id==='safety'?'查食材成分与原始数据':'阅读食养导论'} →</a>
+        </section>
       </article>`;
   }
 
@@ -598,7 +600,7 @@
     const list = bankList();
     return `<div class="page-head">
       <h1>题库与专项训练</h1>
-      <p class="lead">按知识点、题型、难度和作答状态筛题。专项训练独立统计，不污染整卷成绩；提示会单独计数。</p>
+      <p class="lead">练习成绩和考试成绩分开记录。</p>
     </div>
     <section class="panel">
       <div class="bank-filters">
@@ -711,7 +713,7 @@
   function viewExamList() {
     return `<div class="page-head">
       <h1>整卷考试</h1>
-      <p class="lead">限时作答，草稿自动保存在本机。答案与解析在交卷前不会出现在作答页；多选题全对得分。</p>
+      <p class="lead">草稿自动保存在本机。多选题全对才得分，交卷后可看解析。</p>
     </div>
     <div class="paper-grid">${C.papers.map(paperCard).join('')}</div>
     <section class="panel">
@@ -841,7 +843,7 @@
       <div class="result-hero ${r.passed ? 'passed' : 'failed'}">
         <div class="score-ring" style="--pct:${r.percent}"><strong>${r.percent}%</strong><span>${r.score} / ${r.max} 分</span></div>
         <div class="result-copy">
-          <div class="eyebrow">${r.passed ? 'PASSED' : 'NOT YET'}</div>
+          <div class="eyebrow">${r.passed ? '已及格' : '未及格'}</div>
           <h1>${esc(attempt.paperTitle)}</h1>
           <p class="lead">${r.passed ? '达到及格线。下一步：把错题重练一遍，再做一次复测。' : '未达及格线。先看错题解析，回到对应知识点，再安排复测。'}</p>
           <div class="meta-row">
@@ -913,7 +915,7 @@
 
     return `<div class="page-head">
       <h1>错题本</h1>
-      <p class="lead">答错的题会自动进入这里。重练答对后标记为已解决，但记录保留，便于回看错因。</p>
+      <p class="lead">重练答对的题目收在“已解决”里。</p>
       <div class="hero-actions">
         ${unresolved.length ? `<button class="btn" data-action="retry-mistakes">重练全部待复习（${unresolved.length}）</button>` : '<span class="pill good">当前没有待复习错题</span>'}
         <a class="btn ghost" href="#/bank">去题库筛题</a>
@@ -959,7 +961,7 @@
       <div class="panel-head"><div><h2>整卷成绩</h2><p>只统计已交卷的整卷作答；专项训练不进入这里。</p></div></div>
       ${exams.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>试卷</th><th>分数</th><th>正确率</th><th>用时</th><th>交卷时间</th><th></th></tr></thead><tbody>
         ${exams.map(a => `<tr><td>${esc(a.paperTitle)}</td><td>${a.result.score} / ${a.result.max}</td><td>${a.result.percent}%</td><td>${Math.max(1, Math.round((a.submittedAt - a.startedAt) / 60000))} 分钟</td><td>${fmtDate(a.submittedAt)}${a.autoSubmitted ? ' · 自动' : ''}</td><td><a class="text-link" href="#/result/${a.id}">查看解析</a></td></tr>`).join('')}
-      </tbody></table></div>` : '<div class="empty-panel"><p>还没有整卷成绩。<a class="text-link" href="#/exam/diagnostic">先做入门诊断卷</a>。</p></div>'}
+      </tbody></table></div>` : '<div class="empty-panel"><p>还没有整卷成绩。<a class="text-link" href="#/exam/diagnostic">入门测验卷</a>。</p></div>'}
     </section>
 
     <section class="panel">
