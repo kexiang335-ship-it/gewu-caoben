@@ -10,21 +10,21 @@
   <link rel="stylesheet" href="assets/atlas.css?v=map-1">
   <link rel="stylesheet" href="assets/field.css?v=map-1">
   <link rel="stylesheet" href="assets/journal.css?v=map-1">
-  <link rel="stylesheet" href="assets/contents.css?v=map-1">
+  <link rel="stylesheet" href="assets/contents.css?v=folio-1">
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
-      <a class="brand" href="#/home" aria-label="返回首页">
+      <a class="brand" href="#/home" aria-label="格物草本网首页">
         <span class="brand-seal">格</span>
         <span class="brand-text">
           <strong>格物草本网</strong>
-
         </span>
       </a>
       <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a class="nav-home" data-nav="home" href="#/home"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10 12 2l9 8v11h-7v-7h-4v7H3Z"/></svg><span><span class="return-prefix">返回</span>首页</span></a>
         <a href="#/symptoms" data-nav="symptoms">亚健康自查</a>
         <a href="#/series" data-nav="series">保健系列</a>
         <a href="#/learn" data-nav="learn">食养与养宠</a>
@@ -33,9 +33,6 @@
         <a class="urgent-link" href="#/guides/urgent">急诊指引</a>
         <button class="icon-btn" id="searchOpen" aria-haspopup="dialog" aria-controls="searchPanel" aria-label="搜索全站">
           <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="icon-btn menu-btn" id="menuToggle" aria-controls="siteNav" aria-expanded="false" aria-label="展开菜单">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
@@ -56,16 +53,15 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-brand">
+      <a class="footer-brand" href="#/home" aria-label="格物草本网首页">
         <span class="brand-seal small">格</span>
         <div>
           <strong>格物草本网</strong>
-
         </div>
-      </div>
+      </a>
       <div class="footer-note">
         <p>内容供查阅。诊疗、改食谱或添加补充剂前，请咨询执业兽医。</p>
-        <p><a href="#/sources">资料依据</a>　<a href="#/about">关于本站</a>　<a href="map.svg">栏目导图</a></p>
+        <p><a href="#/home" class="foot-home">返回首页</a><a href="#/sources">资料依据</a>　<a href="#/about">关于本站</a>　<a href="map.svg">栏目导图</a></p>
       </div>
     </div>
   </footer>
@@ -76,6 +72,6 @@
   <script src="data/ingredients.js?v=map-1"></script>
   <script src="assets/calculator.js?v=map-1"></script>
   <script src="data/fieldnotes.js?v=map-1"></script>
-  <script src="assets/app.js?v=map-1"></script>
+  <script src="assets/app.js?v=folio-1"></script>
 </body>
 </html>

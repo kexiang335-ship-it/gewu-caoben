@@ -4,7 +4,6 @@
   const D = window.SITE_DATA;
   const W = window.WELLNESS_DATA;
   const app = document.getElementById('app');
-  const nav = document.getElementById('siteNav');
   if (!D || !W) { app.innerHTML = '<div class="wrap section"><p>数据未加载。</p></div>'; return; }
 
   /* ---------- 工具 ---------- */
@@ -96,11 +95,47 @@
   const storyLink=i=>'#/theory/'+encodeURIComponent(D.articles[i].id);
   const sections=[['一','亚健康自查','symptoms'],['二','保健系列','series'],['三','食养与养宠','learn']];
   const directions={immunity:'强化免疫',digestion:'肠胃调理',liver:'保肝护肝',joints:'健骨补钙',skin:'护肤美发'};
+  const scenes={energy:['run','草地上奔跑的犬'],water:['water','猫从碗里喝水'],behavior:['coat','猫在舔爪'],joints:['walk','草地上的金毛犬']};
+  const shortcuts = [
+    ['journal','饮食记录','M5 3h14v18H5z M9 3v18 M12 8h4 M12 12h4'],
+    ['calculator','食材计算器','M5 2.5h14v19H5z M8.5 6h7v3h-7z M9 13h.5m5 0h.5 M9 17h.5m5 0h.5'],
+    ['nutrition','食材成分对照','M3 20h18 M6 16v-6 M12 16V4 M18 16V8'],
+    ['recipes','鲜食食谱','M2 11h20a10 10 0 0 1-20 0Z M8 21h8 M6 8c1-3 3-4 6-3 2-1 5-1 6 3 M12 5q1-3 4-3']
+  ];
+  const articleTitles=['从一次散步读懂“治未病”','四气五味与犬猫体质','书里的脏腑和化验单上的器官','药食同源的材料，犬猫也能吃吗？','看懂一张食物成分表'];
   function home(){
-    return `<section class="front"><div class="wrap front-inner"><div class="front-copy">
-      <h1>中药<span>×</span>宠物保健</h1><nav class="contents" aria-label="首页目录">
-      ${sections.map(([num,name,route])=>`<a href="#/${route}"><span>${num}</span>${name}<i aria-hidden="true">→</i></a>`).join('')}</nav></div>
-      <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木间的柴犬与狸花猫"></div></section>`;
+    const signalStory = id => [scenes[id][0], allSignals.find(s=>s.id===id).title, 'symptoms/'+id, scenes[id][1]];
+    const stories = [
+      ['meal','犬的一日饮食','meals','狗和一碗主粮'],
+      signalStory('water'), signalStory('energy')
+    ];
+    return `<section class="front"><div class="wrap front-inner">
+      <div class="front-copy"><h1>中药<span>×</span><br>宠物保健</h1>
+        <div class="actions"><a class="btn" href="#/meals">从一餐开始 <span aria-hidden="true">→</span></a>
+          <a class="quiet-link" href="#/symptoms">查症状</a></div>
+      </div>
+      <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木间的柴犬与狸花猫">
+    </div></section>
+    <nav class="wrap quick" aria-label="常用工具">${shortcuts.map(([route,title,path])=>
+      `<a href="#/${route}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>${title}</a>`).join('')}</nav>
+    <section class="wrap features" aria-label="日常观察与饮食">
+      ${stories.map(([img,title,route,alt])=>`<a href="#/${route}">${photo(img,alt)}<h2>${esc(title)}</h2></a>`).join('')}
+    </section>
+    <section class="wash"><div class="wrap">
+      <h2><a href="#/series">保健系列 <span aria-hidden="true">→</span></a></h2>
+      <nav class="series-strip" aria-label="五个保健方向">
+        ${W.series.map(({id})=>`<a href="#/series/${id}">${art(topics[id])}${directions[id]}</a>`).join('')}
+      </nav>
+    </div></section>
+    <section class="wrap bookend">
+      <div><h2><a href="#/theory">食养导读 <span aria-hidden="true">→</span></a></h2>
+        <nav class="line-list" aria-label="食养导读">${[0,1,3].map(i=>`<a href="${storyLink(i)}">${esc(articleTitles[i])}</a>`).join('')}</nav>
+      </div>
+      <div><h2>养宠专栏</h2><nav class="line-list" aria-label="养宠专栏">
+        ${shelves[0][2].map(([title,route])=>`<a href="#/${route}">${title}</a>`).join('')}
+      </nav></div>
+      <a class="class-link" href="course.html">${art('books')}<h2>中兽医学课堂 <span aria-hidden="true">→</span></h2></a>
+    </section>`;
   }
   const shelves=[
     ['养宠专栏','puppy',[['第一次养宠','first'],['犬猫生产与产后','birth'],['日常护理与视频','guides']]],
@@ -197,7 +232,12 @@
       <p id="no-signal" hidden role="status">未找到匹配项。拿不准时请联系兽医。</p>
       <p class="fine">犬猫分类按原文适用范围划分。查不到也不能排除风险。</p>${sourceLinks(['urgent-table'])}</div>`;
   }
-  function filterSignals(){
+  function filterSignals(fromControl=false){
+    // 从长列表中途切换筛选时，展示新的首条结果。历史返回仍还原原位置。
+    if (fromControl) {
+      const gap = app.querySelector('.emergency').getBoundingClientRect().bottom - document.getElementById('siteHeader').getBoundingClientRect().bottom;
+      if (gap < 0) window.scrollBy({top:gap,behavior:'instant'});
+    }
     const norm=t=>t.replace(/拉稀|拉肚子/g,'腹泻').replace(/没胃口/g,'不吃').replace(/喘不上气/g,'呼吸费力').replace(/尿不出来/g,'尿不出');
     let visible=0;
     app.querySelectorAll('[data-signal]').forEach((row,i)=>{
@@ -208,19 +248,18 @@
     });
     document.getElementById('no-signal').hidden=visible>0;
   }
-  app.addEventListener('input',e=>{if(e.target.id==='lookup'){signalState.query=e.target.value;filterSignals()}});
+  app.addEventListener('input',e=>{if(e.target.id==='lookup'){signalState.query=e.target.value;filterSignals(true)}});
   app.addEventListener('click',e=>{
     const b=e.target.closest('[data-pet]');
     if(!b)return;
     signalState.species=b.dataset.pet;
     app.querySelectorAll('[data-pet]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    filterSignals();
+    filterSignals(true);
   });
   function symptomDetail(id) {
     const s=allSignals.find(x=>x.id===id);
     if(!s)return notFound();
     const refs={weight:['weight-cn'],dental:['care-cn'],ear:['care-cn'],eye:['care-cn'],heat:['season-dog']};
-    const scene={energy:['run','草地上奔跑的犬'],water:['water','猫从碗里喝水'],behavior:['coat','猫在舔爪'],joints:['walk','草地上的金毛犬']};
     const prompts=s.log;
     exportText=()=>[s.species+' · '+s.title,...prompts.map((q,i)=>q+'　'+(noteDrafts.get(id+i)||'未记录')),s.alert,s.source.url].join('\n');
     return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 亚健康自查</a>
@@ -228,7 +267,7 @@
       <div class="warning">${esc(s.alert)} <a href="#/guides/urgent">急诊指引 →</a></div>
       <p class="opening">${esc(s.observe)}</p>
       <a href="${esc(s.source.url)}" class="ref-link" target="_blank" rel="noopener">${esc(s.source.org+' · '+s.species+' · '+s.source.topic)} ↗</a>
-      ${scene[id]?photo(...scene[id]):''}
+      ${scenes[id]?photo(...scenes[id]):''}
       <section class="about-box notes"><h2>就诊记录</h2>${fields(prompts,id)}
         ${tools('复制记录')}<p class="fine">刷新后清空。急症请先就医。</p></section>
       <nav class="line-list">${s.series?`<a href="#/series/${s.series}">保健系列 · ${directions[s.series]}</a>`:''}
@@ -310,7 +349,7 @@
     return `<div class="wrap section">
       ${sectionHead('食养导读', '理论')}
       <div class="editorial-split"><div>${photo('water','饮水的猫')}</div>
-        <nav class="line-list">${D.articles.map((a,i)=>`<a href="${storyLink(i)}">${esc(['从一次散步读懂“治未病”','四气五味与犬猫体质','书里的脏腑和化验单上的器官','药食同源的材料，犬猫也能吃吗？','看懂一张食物成分表'][i])}</a>`).join('')}</nav>
+        <nav class="line-list">${D.articles.map((a,i)=>`<a href="${storyLink(i)}">${esc(articleTitles[i])}</a>`).join('')}</nav>
       </div>
 
     </div>`;
@@ -758,17 +797,27 @@
   /* ---------- 路由 ---------- */
   const viewState = {};
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  // Store page position per history entry, leaving form data in memory.
-  let frame;
-  window.addEventListener('scroll', () => {
-    const href = location.href;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      if (href === location.href) history.replaceState({ y: scrollY }, '');
-    });
-  }, {passive:true});
+  // hash 改变后，上一页的滚动事件可能先于新页面的渲染到达。
+  let renderedHref;
+  function savePosition() {
+    if (renderedHref === location.href && history.state?.y !== scrollY) {
+      history.replaceState({ ...history.state, y: scrollY }, '');
+    }
+  }
+  window.addEventListener('scrollend', savePosition);
+  document.addEventListener('click', e => {
+    if (e.target.closest('a[href]')) savePosition();
+  }, true);
+  if (!('onscrollend' in window)) {
+    let timer;
+    window.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(savePosition, 100);
+    }, {passive:true});
+  }
 
   function route() {
+    renderedHref = location.href;
     const restoreY = history.state?.y || 0;
     let hash;
     try { hash = decodeURIComponent(location.hash.replace(/^#\/?/, '')); }
@@ -817,10 +866,9 @@
     setupReader();
     document.title = (app.querySelector('h1')?.textContent || '资料查询') + ' · 格物草本网';
     document.querySelectorAll('[data-nav]').forEach(a => {
-      if (a.classList.toggle('active', a.dataset.nav === parent)) a.setAttribute('aria-current','page');
+      if (a.classList.toggle('active', a.dataset.nav === parent)) a.setAttribute('aria-current',key===parent && !parts[1] ? 'page' : 'location');
       else a.removeAttribute('aria-current');
     });
-    toggleMenu(false);
     closeSearch();
     if (key === 'recipes' && !parts[1]) {
       if (viewState.recipes) ['fSpecies','fAge','fBreed','fText'].forEach((id,i) => {
@@ -891,17 +939,10 @@
     }).join('') + (hits.length > 20 ? `<div class="search-empty">还有 ${hits.length - 20} 条结果，请缩小关键词</div>` : '')
       : '<div class="search-empty">没有找到相关资料</div>';
   }
-  const menuBtn = document.getElementById('menuToggle');
   let priorFocus;
-  function toggleMenu(open) {
-    nav.classList.toggle('open',open);
-    menuBtn.setAttribute('aria-expanded',String(open));
-    menuBtn.setAttribute('aria-label',open ? '关闭菜单' : '展开菜单');
-  }
   function openSearch() {
     if (panel.open) return;
-    priorFocus = nav.contains(document.activeElement) ? document.getElementById('searchOpen') : document.activeElement;
-    toggleMenu(false);
+    priorFocus = document.activeElement;
     panel.showModal();
     input.focus();
     runSearch();
@@ -927,13 +968,8 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       if (panel.open) { e.preventDefault(); closeSearch(); }
-      else if (nav.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
     }
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
-  });
-  menuBtn.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
-  document.addEventListener('click', e => {
-    if (!menuBtn.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) toggleMenu(false);
   });
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#/"]');
