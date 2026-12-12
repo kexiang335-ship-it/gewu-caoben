@@ -110,7 +110,7 @@
       signalStory('water'), signalStory('energy')
     ];
     return `<section class="front"><div class="wrap front-inner">
-      <div class="front-copy"><h1>中药<span>×</span><br>宠物保健</h1>
+      <div class="front-copy"><h1>宠物食养</h1>
         <div class="actions"><a class="btn" href="#/meals">从一餐开始 <span aria-hidden="true">→</span></a>
           <a class="quiet-link" href="#/symptoms">查症状</a></div>
       </div>
