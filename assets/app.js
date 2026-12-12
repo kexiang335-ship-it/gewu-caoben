@@ -96,7 +96,7 @@
   }
 
   function sourceLinks(ids) {
-    return `<div class="source-links"><strong>延伸核对</strong>${ids.map(id => W.sources.find(x => x.id === id)).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>`).join('')}</div>`;
+    return `<div class="source-links"><strong>参考资料</strong>${ids.map(id => W.sources.find(x => x.id === id)).filter(Boolean).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>`).join('')}</div>`;
   }
 
   /* ---------- 页面 ---------- */
@@ -157,7 +157,10 @@
   let exportText;
   app.addEventListener('input',e => {
     const field = e.target.dataset.note;
-    if (field) noteDrafts.set(field,e.target.value);
+    if (field) {
+      noteDrafts.set(field,e.target.value);
+      e.target.nextElementSibling.textContent = e.target.value || '未记录';
+    }
   });
   app.addEventListener('click',async e => {
     if (e.target.closest('[data-print]')) window.print();
@@ -198,7 +201,7 @@
       <div class="warning">${esc(s.alert)} <a href="#/guides/urgent">就医指引 →</a></div>
       <p>${esc(s.observe)}</p>${guide ? `<p>${esc(guide.first)}</p>` : ''}
       <section class="about-box notes"><h2>就诊记录</h2>
-        ${prompts.map((line,i)=>`<label>${esc(line)}<textarea rows="2" data-note="${id+i}" maxlength="1200">${esc(noteDrafts.get(id+i)||'')}</textarea></label>`).join('')}
+        ${prompts.map((line,i)=>`<label>${esc(line)}<textarea rows="2" data-note="${id+i}" maxlength="1200">${esc(noteDrafts.get(id+i)||'')}</textarea><span class="print-note">${esc(noteDrafts.get(id+i)||'未记录')}</span></label>`).join('')}
         ${tools('复制记录')}<p class="fine">仅保留在当前页面，刷新后清空。急症请先就医。</p>
       </section>
       <nav class="line-list">${related ? `<a href="#/series/${related.id}">${esc(related.need)}</a>` : ''}
@@ -256,10 +259,12 @@
     ];
     return `<div class="wrap section">${sectionHead('资料来源','核查')}
       <div class="sources-grid">${groups.map(([name,ids])=>`<section><h2>${name}</h2>
-        ${ids.map(id=>W.sources.find(s=>s.id===id)).map(s=>`<a class="source-row" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
+        ${ids.map(id=>W.sources.find(s=>s.id===id)).map(s=>`<a class="source-row" data-source="${s.id}" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
           <strong>${esc(s.title)} ↗</strong><span>${esc(s.kind)} · ${esc(s.note)}</span></a>`).join('')}</section>`).join('')}
         <section><h2>原始资料</h2><nav class="line-list"><a href="#/nutrition">食材成分与逐项出处</a><a href="#/recipes">犬猫食谱原文</a><a href="#/library">教材与典籍</a></nav></section></div>
-        <p class="fine">原资料整理于 ${esc(W.reviewed)}。官网若有更新，请查阅链接中的最新版本。</p></div>`;
+        <details class="references"><summary>中国疾控 · ${verified.length} 种食材原页</summary>
+          <nav class="food-sources">${verified.map(origin).join('')}</nav></details>
+        <p class="fine">资料整理于 ${esc(W.reviewed)}，食物成分于 2026-12-12 核对。官网更新请以原页为准。</p></div>`;
   }
 
   const summaries = [
@@ -267,7 +272,7 @@
     '古书里的“凉”和刚从冰箱拿出来的“凉”，有什么区别？',
     '书里说的“脾虚”，能从一张检查单上看出来吗？',
     '同一种材料，人可以吃，犬猫也能吃吗？',
-    '包装上印了 AAFCO，谁检验过这份配方？'
+    '鸡翅去骨称过了，还要再乘一次食部比例吗？'
   ];
   function articleCard(a) {
     return mediaCard({href:'#/theory/'+encodeURIComponent(a.id),title:a.title,desc:summaries[D.articles.indexOf(a)]});
@@ -351,18 +356,38 @@
     const match = findVerified(n.id);
     return match ? origin(match) : `<a class="origin" href="${foodLink(n.source)}">仅有整理表 ↗</a>`;
   }
+  const officialFoods=verified.map(n=>({...n,fields:{
+    '能量 kcal':String(Math.round(n.kj/4.184)), '蛋白质 g':String(n.protein??'—'),
+    '脂肪 g':String(n.fat??'—'), '钙 mg':String(n.calcium??'—'), '磷 mg':String(n.phosphorus??'—')
+  }}));
   function comparison() {
-    function picker(id, selected) {
-      return `<select id="${id}" aria-label="${id === 'foodA' ? '第一种' : '第二种'}食材">${groups.map(group =>
-        `<optgroup label="${esc(group)}">${foods.filter(n => n.group === group).map(n =>
+    const local = !!viewState.local;
+    const list = local ? foods.filter(n=>n.source) : officialFoods;
+    function picker(id, index) {
+      const prev=viewState.pair?.[index];
+      const selected=list.some(x=>x.id===prev)?prev:list[index].id;
+      return `<select id="${id}" aria-label="${index ? '第二种' : '第一种'}食材">${groups.map(group =>
+        `<optgroup label="${esc(group)}">${list.filter(n => n.group === group).map(n =>
           `<option value="${esc(n.id)}"${n.id === selected ? ' selected' : ''}>${esc(n.label)}</option>`).join('')}</optgroup>`).join('')}</select>`;
     }
     return `<div class="compare">
-      <div class="compare-controls">${picker('foodA', foods[0].id)}<span>与</span>${picker('foodB', foods[1].id)}</div>
+      <div class="compare-source" role="group" aria-label="对比数据来源">
+        <button type="button" data-edition="cdc" aria-pressed="${!local}">中国疾控</button>
+        <button type="button" data-edition="local" aria-pressed="${local}">知识库原表</button>
+      </div>
+      <div class="compare-controls">${picker('foodA',0)}<span>与</span>${picker('foodB',1)}</div>
       <div id="pair" aria-live="polite" aria-atomic="true"></div>
-      <p class="fine">每 100 g 可食部。斜纹表示范围，— 为缺项。对比用知识库值，鸡翅用官网值。<a href="${foodLink(tables[0])}">数据口径 ↗</a></p>
+      <p class="fine">每 100 g 可食部。— 表示缺项。${local?'斜纹表示范围，数值出自各组原表。':'能量按千焦除以 4.184 换算为千卡，取整显示。'}</p>
     </div>`;
   }
+  app.addEventListener('click', e=>{
+    const button=e.target.closest('[data-edition]');
+    if(!button||button.getAttribute('aria-pressed')==='true') return;
+    viewState.local=button.dataset.edition==='local';
+    button.closest('.compare').outerHTML=comparison();
+    showPair();
+    app.querySelector('.compare-source [aria-pressed=true]').focus({preventScroll:true});
+  });
 
   function range(value) {
     const m = /^(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))?\*?$/.exec(value);
@@ -371,7 +396,8 @@
   function showPair() {
     const target = document.getElementById('pair');
     if (!target) return;
-    const pair = ['foodA','foodB'].map(id => foods.find(n => n.id === document.getElementById(id).value));
+    const list = viewState.local ? foods : officialFoods;
+    const pair = ['foodA','foodB'].map(id => list.find(n => n.id === document.getElementById(id).value));
     viewState.pair = pair.map(n => n.id);
     const rows = metrics.map(metric => {
       const values = pair.map(n => n.fields[metric] || '—');
@@ -387,14 +413,14 @@
     const link = n => `<th scope="col"><a href="${foodLink(n)}">${esc(n.label)} ↗</a></th>`;
     target.innerHTML = `<table class="pair-table"><caption class="sr-only">每 100 克可食部营养比较</caption>
       <thead><tr>${link(pair[0])}<th scope="col">每 100 g</th>${link(pair[1])}</tr></thead><tbody>${rows}</tbody></table>` +
-      `<div class="pair-refs">${pair.map(n=>ref(n)).join('')}</div>` +
+      `<div class="pair-refs">${pair.map(n=>viewState.local ? `<a class="origin" href="${foodLink(n.source)}">${esc(n.source.title)} ↗</a>` : origin(n)).join('')}</div>` +
       (rows.includes('*') ? '<p class="fine">* 不同版本的数值有差异，详见食材页所附原表。</p>' : '');
   }
   function nutrition() {
     return `<div class="wrap section">
       ${sectionHead('食材营养', '营养')}
       <div class="nutrition-feature"><div><h2>食材对照</h2>
-        <p>这里保留知识库的原始数值和范围。官网版本可能不同，计算器统一使用官网条目。</p>
+        <p>可切换数据来源。下方各表保留知识库数值，鸡翅取自中国疾控。</p>
         <a class="quiet-link" href="${foodLink(tables[0])}">来源与换算</a>　<a class="btn sm" href="#/calculator">按克计算 →</a></div>${comparison()}</div>
       <div class="food-index">${groups.map(g => {
         const group = foods.filter(n => n.group === g);
@@ -442,7 +468,7 @@
   function bookCard(b) {
     const i=D.books.indexOf(b);
     const title=b.title.replace(/（全国中医药.*|（插图本.*|Veterinary Clinical Diagnostic/,'');
-    return `<article class="book-item"><h3>${esc(title)}</h3><p>${esc(readingNotes[i])}</p>
+    return `<article class="book-item" data-book="${i+1}"><h3>${esc(title)}</h3><p>${esc(readingNotes[i])}</p>
       <small>${esc(b.group)} · ${esc(b.category.split('：')[0])}</small></article>`;
   }
 
@@ -478,10 +504,14 @@
       <div class="lock-note">按当地天气和生活习惯调整。</div>${sourceLinks(["season-dog","season-cat"])}</div>`;
   }
 
+  const faqRefs = [
+    ['triage','wsava'],['vca-herb'],['vca-herb','allium'],['vca-supplement','wsava'],
+    ['home-diet','wsava'],['home-diet','fediaf'],['senior-care'],['season-dog','season-cat'],['wsava'],['triage']
+  ];
   function guideFaq() {
     return `<div class="wrap section">${sectionHead('常见问题', '指南')}
-      <div class="faq-list">${W.faqs.map((f, i) => `<details class="faq-item"><summary><span class="faq-no">Q${i + 1}</span>${esc(f.q)}</summary><div class="faq-a">${esc(f.a)}</div></details>`).join('')}</div>
-      <div class="lock-note">就诊时带上主粮包装和用药清单。</div>${sourceLinks(["triage","wsava","vca-herb","senior-care","home-diet"])}</div>`;
+      <div class="faq-list">${W.faqs.map((f, i) => `<details class="faq-item"><summary>${esc(f.q)}</summary><div class="faq-a"><p>${esc(f.a)}</p>${sourceLinks(faqRefs[i])}</div></details>`).join('')}</div>
+</div>`;
   }
 
   function guideGlossary() {
@@ -575,14 +605,14 @@
   }
 
   const articleSources = [
-    ['wsava','avma-firstaid'], ['flavours','allium','vca-herb'], ['wsava','senior-care'],
-    ['allium','vca-herb','vca-supplement'], ['wsava','moa-label','aafco','fediaf']
+    ['wsava','avma-firstaid'], ['flavours','allium','vca-herb'], ['wsava','senior-care','triage'],
+    ['allium','vca-herb','vca-supplement','triage'], ['cdc','bones','wsava','moa-label','aafco','fediaf']
   ];
   function articleDoc(id) {
     const a = D.articles.find(x => x.id === id);
     if (!a) return notFound();
     return docLayout(D.articles.map(x => ({ id: x.id, href: '#/theory/' + encodeURIComponent(x.id), label: x.title })),
-      a.id, a.title, '辨证食养', '<p class="interpretation">传统理论导读 · 不能凭单一表现辨证或用药。</p>' + mdToHtml(docMd(a.content)) + '<p class="fine">本站编写。术语参照<a href="#/library">《中医药膳学》与《黄帝内经》</a>。下列链接供核对相关主题。</p>' + sourceLinks(articleSources[D.articles.indexOf(a)] || []), '#/theory');
+      a.id, a.title, '辨证食养', '<p class="interpretation">传统理论导读 · 不能凭单一表现辨证或用药。</p>' + mdToHtml(docMd(a.content)) + (D.articles.indexOf(a)===4?`<p>${origin(wing)}　<a href="${calcLink(wing)}">试算鸡翅 →</a></p>`:'') + '<p class="fine">本站编写。术语参照<a href="#/library">《中医药膳学》与《黄帝内经》</a>。下列链接供核对相关主题。</p>' + sourceLinks(articleSources[D.articles.indexOf(a)] || []), '#/theory');
   }
   function recipeDoc(id) {
     if (id === 'guide') {
@@ -627,13 +657,13 @@
     const old = food.source ? mdToHtml(n.content.split('## 使用提示')[0].replace('营养数据（每 100 g 可食部，生鲜为主）','知识库记录 · 每 100 g 可食部')) : '';
     if (!entry) return `<p>尚未找到品名、状态一致的官方条目，仅展示知识库记录，不参与计算。</p>${original}${old}`;
     const off = [Math.round(entry.kj/4.184),entry.protein,entry.fat,entry.calcium,entry.phosphorus];
-    return `<p>${origin(entry)}　<a class="btn sm" href="${calcLink(entry)}">按克计算 →</a></p>
+    return `<p>${origin(entry)}　<a class="btn sm" href="${calcLink(entry)}">按官网数据计算 →</a></p>
       <p class="fine">官网食部比例 ${esc(entry.edible)}，每 100 g 可食部能量 ${entry.kj} kJ。下表用 4.184 换算千卡后取整。</p>
       ${entry===wing?`<p class="interpretation">先去骨，再称重。不要把整只鸡翅的重量当作可食重量。<a href="${W.sources.find(x=>x.id==='bones').url}" target="_blank" rel="noopener">上海市农业农村委员会 · 犬的骨头误食风险 ↗</a></p>`:''}
-      <table><thead><tr><th>每 100 g</th><th>官网条目</th>${original?'<th>知识库</th>':''}</tr></thead>
+      <table><thead><tr><th>每 100 g</th><th>官网 · ${esc(entry.label)}</th>${original?'<th>知识库</th>':''}</tr></thead>
       <tbody>${metrics.map((m,i)=>`<tr><td>${esc(m)}</td><td>${off[i]??'—'}</td>${original?`<td>${esc(food.fields[m] || '—')}</td>`:''}</tr>`).join('')}</tbody></table>
       <p class="fine">— 表示无数值。官网品名、加工状态或版本与整理表可能不同，计算器只取官网一列。</p>
-      ${original?`<p>${original}</p><details><summary>完整记录及脚注</summary>${old}<p>Tr 表示未检出，* 对应整理表中的版本说明。</p></details>`:''}`;
+      ${original?`<p>${original}</p><details><summary>完整记录及脚注</summary>${old}<p>Tr 和 * 的含义请查原表脚注。</p></details>`:''}`;
   }
 
   function nutritionDoc(id) {
@@ -692,9 +722,6 @@
     app.dataset.page = key;
     app.innerHTML = html;
     if (key==='calculator') calc.mount(app.querySelector('.calc'));
-    if (document.getElementById('pair') && viewState.pair) {
-      ['foodA','foodB'].forEach((id,i) => { document.getElementById(id).value = viewState.pair[i]; });
-    }
     showPair();
     setupReader();
     document.title = (app.querySelector('h1')?.textContent || '资料查询') + ' · 格物草本网';
@@ -712,7 +739,17 @@
       });
       applyRecipeFilters();
     }
-    window.scrollTo({ top: restoreY, behavior: 'instant' });
+    const locator = {faq:'.faq-item',glossary:'.gloss-item',season:'.seasons tbody tr',urgent:'.flag-list li'};
+    const match = key==='guides' && parts[2] && Object.hasOwn(locator,parts[1])
+      ? app.querySelectorAll(locator[parts[1]])[Number(parts[2])-1]
+      : key==='library' && parts[2] ? app.querySelector('[data-book="'+Number(parts[2])+'"]')
+      : key==='sources' && parts[1] ? [...app.querySelectorAll('[data-source]')].find(a=>a.dataset.source===parts[1]) : null;
+    if(match) {
+      if(match.matches('details')) match.open=true;
+      match.classList.add('found-item');
+    }
+    if (match && !restoreY) match.scrollIntoView({block:'center', behavior:'instant'});
+    else window.scrollTo({ top: restoreY, behavior: 'instant' });
     if (location.hash) app.focus({preventScroll:true});
     document.getElementById('navMoreBtn').setAttribute('aria-expanded','false');
   }
@@ -735,27 +772,28 @@
   W.symptoms.forEach(s => index.push({ kind: '日常观察', title: s.title, text: s.observe + s.alert, href: '#/symptoms/' + s.id }));
   W.series.forEach(s => index.push({ kind: '保健系列', title: s.title, text: s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
   (W.extraSignals || []).forEach(s => index.push({ kind: '观察信号', title: s.title, text: s.tag + s.observe + s.alert, href: '#/symptoms/' + s.id }));
-  (W.faqs || []).forEach(f => index.push({ kind: '常见问题', title: f.q, text: f.a, href: '#/guides/faq' }));
-  (W.glossary || []).forEach(g => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary' }));
-  (W.seasons || []).forEach(s => index.push({ kind: '四季养护', title: s.name + '季养护', text: s.dog + s.cat + s.tip, href: '#/guides/season' }));
-  (W.redFlags || []).forEach(x => index.push({ kind: '就医指引', title: '红旗信号', text: x, href: '#/guides/urgent' }));
-  W.sources.forEach(s => index.push({ kind: '资料依据', title: s.title, text: s.kind + s.note, href: '#/sources' }));
+  (W.faqs || []).forEach((f,i) => index.push({ kind: '常见问题', title: f.q, text: f.a, href: '#/guides/faq/' + (i+1) }));
+  (W.glossary || []).forEach((g,i) => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary/' + (i+1) }));
+  (W.seasons || []).forEach((s,i) => index.push({ kind: '四季养护', title: s.name + '季养护', text: s.dog + s.cat + s.tip, href: '#/guides/season/' + (i+1) }));
+  (W.redFlags || []).forEach((x,i) => index.push({ kind: '就医指引', title: x, text: '急诊 就医指引', href: '#/guides/urgent/' + (i+1) }));
+  W.sources.forEach(s => index.push({ kind: '资料依据', title: s.title, text: s.kind + s.note, href: '#/sources/' + s.id }));
   D.articles.forEach(a => index.push({ kind: '辨证食养', title: a.title, text: a.content, href: '#/theory/' + encodeURIComponent(a.id) }));
   D.recipes.forEach(r => index.push({ kind: '鲜食食谱', title: r.title, text: `${r.species} ${r.age} ${r.breed} ${r.content}`, href: '#/recipes/' + encodeURIComponent(r.id) }));
   if (D.recipeGuide) index.push({ kind: '食谱说明', title: '猫犬食养食谱库 · 总说明', text: D.recipeGuide, href: '#/recipes/guide' });
+  verified.forEach(n => index.push({kind:'按克计算',title:n.label+' · 食材计算器',text:n.official+' 中国疾控',href:calcLink(n)}));
   D.nutrition.forEach(n => index.push({ kind: '食材营养', title: n.title, text: n.content, href: '#/nutrition/' + encodeURIComponent(n.id) }));
-  D.books.forEach(b => index.push({ kind: '典籍', title: b.title, text: `${b.group} ${readingNotes[D.books.indexOf(b)]}`, href: '#/library' }));
+  D.books.forEach((b,i) => index.push({ kind: '典籍', title: b.title, text: `${b.group} ${readingNotes[D.books.indexOf(b)]}`, href: '#/library/'+encodeURIComponent(b.group)+'/' + (i+1) }));
 
 
   function runSearch() {
-    const q = input.value.trim().toLowerCase();
+    const q = input.value.trim().toLowerCase().replace(/^机翅$/, '鸡翅');
     if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">何时就医</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
     const hits = index.filter(x => (x.title + x.text).toLowerCase().includes(q))
       .sort((a,b) => Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
     results.innerHTML = hits.length ? hits.slice(0, 20).map(h => {
       const pos = h.text.toLowerCase().indexOf(q);
       const snip = pos >= 0 ? h.text.slice(Math.max(0, pos - 20), pos + 40).replace(/[#|*\s]+/g, ' ') : '';
-      return `<a class="search-result" href="${h.href}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${snip ? esc(snip) + "…" : ""}</span></a>`;
+      return `<a class="search-result" href="${esc(h.href)}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${snip ? esc(snip) + "…" : ""}</span></a>`;
     }).join('') + (hits.length > 20 ? `<div class="search-empty">还有 ${hits.length - 20} 条结果，请缩小关键词</div>` : '')
       : '<div class="search-empty">没有找到相关资料</div>';
   }
@@ -783,7 +821,13 @@
   }
   panel.addEventListener('cancel', e => { e.preventDefault(); closeSearch(); });
   panel.addEventListener('click', e => {
-    if (e.target === panel || e.target.closest('a')) closeSearch();
+    const link=e.target.closest('a');
+    if (e.target === panel || link) closeSearch();
+    if (link && link.href===location.href) {
+      e.preventDefault();
+      history.replaceState(null,'');
+      route();
+    }
   });
   document.getElementById('searchOpen').addEventListener('click', openSearch);
   document.getElementById('searchClose').addEventListener('click', closeSearch);

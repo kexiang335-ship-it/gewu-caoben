@@ -99,3 +99,17 @@ summary {cursor:pointer}
 [data-page=recipes] .card-head {margin-bottom:4px}
 [data-page=theory] .card-body {grid-template-columns:1fr}
 @media(max-width:600px){.chapter-links{flex-direction:column}.chapter-links a{max-width:100%}}
+
+.found-item {outline:2px solid #678961;outline-offset:4px;scroll-margin-top:100px}
+.faq-a .source-links {margin:16px 0 0}
+.print-note {display:none}
+@media print {
+  .notes textarea,.notes .fine {display:none}
+  .print-note {display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}
+  .origin {overflow-wrap:anywhere}
+}
+
+.compare-source {display:flex;gap:16px;margin-bottom:14px}
+.compare-source button {background:transparent;border:0;border-bottom:2px solid transparent;font-size:15px;color:var(--ink-soft);padding:4px 0;cursor:pointer}
+.compare-source button[aria-pressed=true] {border-color:var(--green);color:var(--green);font-weight:600}
+.food-sources {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;padding:12px 0}

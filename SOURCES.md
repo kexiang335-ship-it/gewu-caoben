@@ -1,5 +1,36 @@
 # 资料来源说明
 
+## 食物成分和换算（2026-12-12）
+
+[中国疾控中心营养与健康所 · 食物营养成分查询平台](https://nlc.chinanutri.cn/fq/) 的各条目以每 100 g 可食部为基准。以下原页对应 `data/ingredients.js`，仅供非商业查阅。官网食品名称与整理表的带皮、去皮等限定可能不同，计算器只用官网条目。去皮鸡腿、糙米、亚麻籽油仅保留本地整理记录。两个鲜海带入口对应同一条目。
+
+每项含量乘以实称可食克数再除以 100，分项求和后才舍入。kJ 除以 4.184 换算为 kcal。缺项不按零计算。数据不用于推算添加量、营养达标率或治疗效果。
+
+| 网站名称 | 官网原页 | 条目号 |
+| --- | --- | --- |
+| 鸡胸脯肉 | [鸡胸脯肉](https://nlc.chinanutri.cn/fq/foodinfo/880.html) | 880 |
+| 鸡腿 | [鸡腿](https://nlc.chinanutri.cn/fq/foodinfo/882.html) | 882 |
+| 鸡肝 | [鸡肝](https://nlc.chinanutri.cn/fq/foodinfo/884.html) | 884 |
+| 鸡心 | [鸡心](https://nlc.chinanutri.cn/fq/foodinfo/885.html) | 885 |
+| 猪肉（瘦） | [猪肉(瘦)](https://nlc.chinanutri.cn/fq/foodinfo/788.html) | 788 |
+| 牛肉（瘦） | [牛肉(瘦)](https://nlc.chinanutri.cn/fq/foodinfo/830.html) | 830 |
+| 鸡翅 | [鸡翅](https://nlc.chinanutri.cn/fq/foodinfo/881.html) | 881 |
+| 草鱼 | [草鱼［白鲩，草包鱼］](https://nlc.chinanutri.cn/fq/foodinfo/1003.html) | 1003 |
+| 鲈鱼 | [鲈鱼［鲈花］](https://nlc.chinanutri.cn/fq/foodinfo/1050.html) | 1050 |
+| 带鱼 | [带鱼［白带鱼，刀鱼］](https://nlc.chinanutri.cn/fq/foodinfo/1030.html) | 1030 |
+| 鸡蛋（均值） | [蛋（鸡蛋，均值)](https://nlc.chinanutri.cn/fq/foodinfo/978.html) | 978 |
+| 海带（鲜） | [海带［江白菜］(鲜)](https://nlc.chinanutri.cn/fq/foodinfo/605.html) | 605 |
+| 燕麦片 | [燕麦片](https://nlc.chinanutri.cn/fq/foodinfo/1286.html) | 1286 |
+| 小米 | [小米](https://nlc.chinanutri.cn/fq/foodinfo/301.html) | 301 |
+| 红心甘薯 | [甘薯(红心)［山芋，红薯］](https://nlc.chinanutri.cn/fq/foodinfo/316.html) | 316 |
+| 南瓜（鲜） | [南瓜［倭瓜，番瓜］(鲜)](https://nlc.chinanutri.cn/fq/foodinfo/426.html) | 426 |
+| 胡萝卜（红） | [胡萝卜(红)［金笋，丁香萝卜］](https://nlc.chinanutri.cn/fq/foodinfo/380.html) | 380 |
+| 西兰花 | [西兰花［绿菜花］](https://nlc.chinanutri.cn/fq/foodinfo/465.html) | 465 |
+| 油菜 | [油菜](https://nlc.chinanutri.cn/fq/foodinfo/457.html) | 457 |
+| 菠菜（鲜） | [菠菜［赤根菜］(鲜)](https://nlc.chinanutri.cn/fq/foodinfo/473.html) | 473 |
+| 紫菜（干） | [紫菜(干)](https://nlc.chinanutri.cn/fq/foodinfo/611.html) | 611 |
+| 菜籽油 | [油（菜籽油)［青油］](https://nlc.chinanutri.cn/fq/foodinfo/1495.html) | 1495 |
+
 ## 宠物主人栏目资料核查（2026-12-11）
 
 「亚健康自查」「保健系列」的公开来源逐条展示在网站 `#/sources`，具体内容记录在 `data/wellness.js`。
