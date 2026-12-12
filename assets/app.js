@@ -114,21 +114,21 @@
       <div class="wrap front-inner">
         <div class="front-copy">
           <h1>中药<span>×</span>宠物保健</h1>
-          <p>从一餐饭、一次散步，读懂犬猫的日常变化。<br>学会记录、查阅食材，带着问题去见兽医。</p>
-          <div class="actions"><a class="btn" href="#/symptoms">从日常观察开始 <span>→</span></a>
+          <p>狗狗最近走得慢了，猫咪总在舔毛。<br>哪些变化值得记录，哪些需要马上就医？</p>
+          <div class="actions"><a class="btn" href="#/symptoms">查日常表现 <span>→</span></a>
           <a class="quiet-link" href="#/guides/urgent">什么时候要就医？</a></div>
         </div>
         <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木与小黄花间的柴犬和狸花猫">
       </div>
     </section>
     <section class="wrap shelf">
-      <div class="row-title"><h2>最近，它有什么变化？</h2><a href="#/symptoms">全部观察项目 →</a></div>
+      <div class="row-title"><h2>最近有什么变化？</h2><a href="#/symptoms">全部观察项目 →</a></div>
       ${topicStrip()}
     </section>
     <section class="wash"><div class="wrap nutrition-feature">
-      <div><h2>同样重，营养一样吗？</h2>
-        <p>换食材前，先看同等重量下的能量、蛋白质和矿物质。留意去皮、带皮和干鲜状态。</p>
-        <a class="quiet-link" href="#/nutrition">查阅食材营养表 →</a>${art('bowl')}</div>
+      <div><h2>鸡胸和鸡腿差在哪儿？</h2>
+        <p>分别看每 100 克里的脂肪和蛋白质。手边有秤，也可以按实际重量算。</p>
+        <a class="quiet-link" href="#/nutrition">食材表</a>　<a class="quiet-link" href="#/calculator">按克计算 →</a>${art('bowl')}</div>
       ${comparison()}
     </div></section>
     <section class="wrap shelf reading">
@@ -263,6 +263,7 @@
       (!sp || r.species === sp) && (!ag || r.age.includes(ag)) && (!br || r.breed === br) &&
       (!tx || (r.title + r.content).toLowerCase().includes(tx))
     );
+    viewState.recipes = [sp,ag,br,document.getElementById('fText').value];
     document.getElementById('fCount').textContent = `共 ${list.length} 份`;
     grid.innerHTML = list.length ? list.map(r => recipeCard(r)).join('') : '<p class="search-empty">没有符合条件的配方，试试放宽筛选。</p>';
   }
@@ -299,6 +300,7 @@
     const target = document.getElementById('pair');
     if (!target) return;
     const pair = ['foodA','foodB'].map(id => foods.find(n => n.id === document.getElementById(id).value));
+    viewState.pair = pair.map(n => n.id);
     const rows = metrics.map(metric => {
       const values = pair.map(n => n.fields[metric] || '—');
       const ranges = values.map(range);
@@ -532,7 +534,20 @@
   }
 
   /* ---------- 路由 ---------- */
+  const viewState = {};
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // Store page position per history entry, leaving form data in memory.
+  let frame;
+  window.addEventListener('scroll', () => {
+    const href = location.href;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (href === location.href) history.replaceState({ y: scrollY }, '');
+    });
+  }, {passive:true});
+
   function route() {
+    const restoreY = history.state?.y || 0;
     let hash;
     try { hash = decodeURIComponent(location.hash.replace(/^#\/?/, '')); }
     catch { hash = 'invalid'; }
@@ -560,6 +575,9 @@
     }
     app.dataset.page = key;
     app.innerHTML = html;
+    if (document.getElementById('pair') && viewState.pair) {
+      ['foodA','foodB'].forEach((id,i) => { document.getElementById(id).value = viewState.pair[i]; });
+    }
     showPair();
     setupReader();
     document.title = (app.querySelector('h1')?.textContent || '资料查询') + ' · 格物草本网';
@@ -571,8 +589,13 @@
     const nm = document.getElementById('navMore');
     if (nm) { nm.classList.remove('open'); nm.classList.toggle('active', !!nm.querySelector('.nav-dropdown a.active')); }
     closeSearch();
-    if (parts[0] === 'recipes' && !parts[1]) applyRecipeFilters();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (key === 'recipes' && !parts[1]) {
+      if (viewState.recipes) ['fSpecies','fAge','fBreed','fText'].forEach((id,i) => {
+        document.getElementById(id).value = viewState.recipes[i];
+      });
+      applyRecipeFilters();
+    }
+    window.scrollTo({ top: restoreY, behavior: 'instant' });
     if (location.hash) app.focus({preventScroll:true});
     document.getElementById('navMoreBtn').setAttribute('aria-expanded','false');
   }
@@ -588,7 +611,10 @@
   const panel = document.getElementById('searchPanel');
   const input = document.getElementById('searchInput');
   const results = document.getElementById('searchResults');
-  const index = [];
+  const index = [
+    {kind:'工具',title:'食材计算器',text:'食物 克重 热量 能量 蛋白质 脂肪 钙 磷',href:'#/calculator'},
+    {kind:'课堂',title:'中兽医学课堂',text:'题库 练习 考试 错题本 学习',href:'course.html'}
+  ];
   W.symptoms.forEach(s => index.push({ kind: '日常观察', title: s.title, text: s.observe + s.alert, href: '#/symptoms/' + s.id }));
   W.series.forEach(s => index.push({ kind: '保健系列', title: s.title, text: s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
   (W.extraSignals || []).forEach(s => index.push({ kind: '观察信号', title: s.title, text: s.tag + s.observe + s.alert, href: '#/symptoms' }));
@@ -606,12 +632,12 @@
 
   function runSearch() {
     const q = input.value.trim().toLowerCase();
-    if (!q) { results.innerHTML = '<div class="search-empty">输入关键词以搜索全站资料</div>'; return; }
+    if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">何时就医</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
     const hits = index.filter(x => (x.title + x.text).toLowerCase().includes(q))
       .sort((a,b) => Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
     results.innerHTML = hits.length ? hits.slice(0, 20).map(h => {
       const pos = h.text.toLowerCase().indexOf(q);
-      const snip = pos >= 0 ? h.text.slice(Math.max(0, pos - 20), pos + 40).replace(/\s+/g, ' ') : '';
+      const snip = pos >= 0 ? h.text.slice(Math.max(0, pos - 20), pos + 40).replace(/[#|*\s]+/g, ' ') : '';
       return `<a class="search-result" href="${h.href}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${snip ? esc(snip) + "…" : ""}</span></a>`;
     }).join('') + (hits.length > 20 ? `<div class="search-empty">还有 ${hits.length - 20} 条结果，请缩小关键词</div>` : '')
       : '<div class="search-empty">没有找到相关资料</div>';
@@ -673,6 +699,12 @@
     });
   }
 
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#/"]');
+    if (link && link.hash === location.hash && !e.ctrlKey && !e.metaKey) {
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  });
   window.addEventListener('hashchange', route);
   route();
 })();

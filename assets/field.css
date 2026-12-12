@@ -1,0 +1,32 @@
+/* 阅读、表单和栏目切换 */
+@media(min-width:1121px) {
+  .site-nav>a,.nav-more-btn {padding-inline:10px}
+  .site-nav>a[data-nav="calculator"] {color:var(--brown);font-weight:600}
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes leafIn {from {opacity:.48;translate:0 5px}}
+  #app>.section:not(:has(.doc)),.course-main>.page-head,.lesson-page,.site-nav.open {animation:leafIn .26s var(--ease)}
+  .site-nav>a,.nav-more-btn {transition:background .18s,color .18s}
+}
+.site-nav.open .nav-dropdown {display:flex;flex-direction:column}
+.site-nav.open,.search-panel {overscroll-behavior:contain}
+.source-links {padding-top:20px;margin-top:24px}
+.source-links a {overflow-wrap:anywhere}
+.sheet {max-width:880px;margin:auto}
+.line-list {border-block:1px solid var(--line)}
+.line-list>a {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 4px;font-size:17px}
+.line-list>a+a {border-top:1px solid var(--line)}
+.line-list>a:hover {color:var(--brown)}
+.line-list>a::after {content:"→";color:var(--brown)}
+.tools {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tools output {font-size:14px}
+@media print {
+  .site-header,.site-footer,.tools,.doc-back,.doc-sidebar,.mast .spot,.course-sidebar {display:none!important}
+  .doc-layout {display:block}
+  .wrap {width:100%}
+  .table-window {overflow:visible}
+  .section {padding:0}
+  body,#app,.mast {background:white;color:black}
+  .source-links a::after {content:" " attr(href);font-size:10px}
+  tr {break-inside:avoid}
+}
