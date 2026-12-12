@@ -413,10 +413,9 @@
     }).join('');
 
     return `<div class="page-hero">
-        <div class="eyebrow">CLASSROOM · 中兽医学</div>
+        <span aria-hidden="true" class="spot spot-books"></span>
         <h1>${esc(C.title)}</h1>
-        <p class="hero-sub">${esc(C.subtitle)}</p>
-        <p class="lead">${esc(C.intro)}</p>
+        <p class="lead">从整体观到辨证推理，分七课学习。每课配有例题和练习，答错的题会自动收进错题本。</p>
         <div class="hero-actions">
           <a class="btn" href="#/learn/${next.id}">继续学习：${esc(next.title)}</a>
           <a class="btn ghost" href="#/exam/diagnostic">先做入门诊断</a>
@@ -432,17 +431,17 @@
       </div>
 
       <section class="panel">
-        <div class="panel-head"><div><div class="eyebrow">LEARNING PATH</div><h2>七个知识点</h2><p>先读教学卡，再做独立练习；正确率与提示次数会进入掌握度。</p></div><a class="text-link" href="#/record">查看学习档案 →</a></div>
+        <div class="panel-head"><div><h2>七个知识点</h2><p>正确率和使用提示的次数会影响掌握度。</p></div><a class="text-link" href="#/record">查看学习档案 →</a></div>
         ${lessonCards}
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><div class="eyebrow">EXAMS</div><h2>整卷考试</h2><p>限时作答，本地自动保存草稿；交卷后才显示答案与解析。</p></div><a class="text-link" href="#/exam">全部试卷 →</a></div>
+        <div class="panel-head"><div><h2>整卷考试</h2><p>限时作答，本地自动保存草稿；交卷后才显示答案与解析。</p></div><a class="text-link" href="#/exam">全部试卷 →</a></div>
         <div class="paper-grid">${C.papers.map(paperCard).join('')}</div>
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><div class="eyebrow">LOOP</div><h2>一条完整闭环</h2><p>不做“刷完就忘”的题量，而是让每次作答改变下一步。</p></div></div>
+        <div class="panel-head"><div><h2>学习顺序</h2></div></div>
         <ol class="loop-strip">
           <li><strong>先修诊断</strong><span>先确认前置概念</span></li>
           <li><strong>教学卡</strong><span>概念、例题、变式</span></li>
@@ -598,7 +597,6 @@
   function viewBank() {
     const list = bankList();
     return `<div class="page-head">
-      <div class="eyebrow">QUESTION BANK</div>
       <h1>题库与专项训练</h1>
       <p class="lead">按知识点、题型、难度和作答状态筛题。专项训练独立统计，不污染整卷成绩；提示会单独计数。</p>
     </div>
@@ -650,13 +648,13 @@
     const accuracy = checkedIds.length ? Math.round(correct / checkedIds.length * 100) : 0;
     const cards = session.questionIds.map((qid, i) => practiceCard(session, questionById[qid], i)).join('');
     const summary = done ? `<div class="result-banner ${accuracy >= 80 ? 'good' : 'warn'}">
-        <div><span class="eyebrow">PRACTICE SUMMARY</span><strong>${correct} / ${checkedIds.length} 题答对</strong><p>正确率 ${accuracy}%（按已检查题目计算）· 已检查 ${checkedIds.length}/${session.questionIds.length} 题${checkedIds.length < session.questionIds.length ? `，未作答 ${session.questionIds.length - checkedIds.length} 题` : ''}。错题已加入错题本，掌握度已更新。</p></div>
+        <div><strong>${correct} / ${checkedIds.length} 题答对</strong><p>正确率 ${accuracy}%（按已检查题目计算）· 已检查 ${checkedIds.length}/${session.questionIds.length} 题${checkedIds.length < session.questionIds.length ? `，未作答 ${session.questionIds.length - checkedIds.length} 题` : ''}。错题已加入错题本，掌握度已更新。</p></div>
         <div class="banner-actions"><a class="btn sm" href="#/bank">再练一组</a><a class="btn sm ghost" href="#/mistakes">查看错题本</a><a class="btn sm ghost" href="#/exam/final">进入结课卷</a></div>
       </div>` : '';
 
     return `<div class="breadcrumb"><a href="#/bank">题库专项</a><span>/</span><span>${esc(session.title)}</span></div>
       <div class="page-head compact">
-        <div class="eyebrow">PRACTICE · ${session.questionIds.length} 题</div>
+        <div class="eyebrow">练习 · ${session.questionIds.length} 题</div>
         <div class="block-head"><h1>${esc(session.title)}</h1>
           ${done ? '<span class="pill good">已完成</span>' : `<button class="btn sm ghost" data-action="finish-practice" data-session="${session.id}">结束训练</button>`}
         </div>
@@ -712,7 +710,6 @@
   /* ---------- 整卷考试 ---------- */
   function viewExamList() {
     return `<div class="page-head">
-      <div class="eyebrow">EXAMS</div>
       <h1>整卷考试</h1>
       <p class="lead">限时作答，草稿自动保存在本机。答案与解析在交卷前不会出现在作答页；多选题全对得分。</p>
     </div>
@@ -770,7 +767,7 @@
     const sheet = attempt.snapshot.items.map((it, i) => `<button type="button" class="sheet-btn ${(attempt.answers[it.qid] || []).length ? 'answered' : ''}" data-action="jump-question" data-qid="${it.qid}" data-qnav="${it.qid}">${i + 1}</button>`).join('');
     return `<div class="exam-shell" data-attempt="${attempt.id}">
       <div class="exam-bar">
-        <div><div class="eyebrow">EXAM IN PROGRESS</div><strong>${esc(attempt.paperTitle)}</strong></div>
+        <div><strong>${esc(attempt.paperTitle)}</strong></div>
         <div class="exam-bar-mid"><span>已答 <strong id="answeredCount">${answered}</strong> / ${attempt.snapshot.items.length}</span><span class="save-state" id="saveState">草稿已保存</span></div>
         <div class="timer" id="examTimer"><span>剩余</span><strong id="examTimeLeft">${fmtClock(attempt.deadline - Date.now())}</strong></div>
         <button class="btn sm" data-action="submit-exam" data-attempt="${attempt.id}">交卷</button>
@@ -915,7 +912,6 @@
     </details>`;
 
     return `<div class="page-head">
-      <div class="eyebrow">MISTAKE BOOK</div>
       <h1>错题本</h1>
       <p class="lead">答错的题会自动进入这里。重练答对后标记为已解决，但记录保留，便于回看错因。</p>
       <div class="hero-actions">
@@ -944,7 +940,6 @@
     }).join('');
 
     return `<div class="page-head">
-      <div class="eyebrow">LEARNING RECORD</div>
       <h1>学习档案</h1>
       <p class="lead">作答历史、知识点掌握度与错题状态都保存在本机浏览器，不上传服务器。</p>
     </div>
@@ -991,7 +986,7 @@
   /* ---------- 教师工作台 ---------- */
   function viewTeacher() {
     if (!state.settings.teacher) {
-      return `<div class="page-head"><div class="eyebrow">TEACHER</div><h1>教师工作台</h1><p class="lead">用于查看题目审校信息、试卷蓝图与班级（本机）错因分布。</p></div>
+      return `<div class="page-head"><h1>教师工作台</h1><p class="lead">用于查看题目审校信息、试卷蓝图与班级（本机）错因分布。</p></div>
         <div class="panel empty-panel"><p>教师工作台需要先开启教师备课模式。</p><button class="btn" data-action="enable-teacher">开启教师备课模式</button></div>`;
     }
     const usage = {};
@@ -1009,7 +1004,6 @@
     </tr>`).join('');
 
     return `<div class="page-head">
-      <div class="eyebrow">TEACHER WORKBENCH</div>
       <h1>教师工作台</h1>
       <p class="lead">本页只读取本机作答数据；题目为原创，来源与审校状态可核对。</p>
     </div>
