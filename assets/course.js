@@ -388,7 +388,7 @@
       </div>
       <div class="side-progress">
         <strong>${stat.mastered} / ${lessons.length}</strong>
-        <span>知识点已掌握</span>
+        <span>已掌握</span>
         <div class="mastery-bar"><span style="width:${Math.round(stat.mastered / lessons.length * 100)}%"></span></div>
         <small>已作答 ${stat.answered} 题 · 正确率 ${stat.accuracy}%</small>
       </div>
@@ -404,10 +404,10 @@
         const lesson = lessonById[id];
         const m = masteryOf(id);
         return `<a class="lesson-card" href="#/learn/${id}">
-          <div class="lesson-card-top"><span>第 ${lessonIndex(id) + 1} 课 · ${lesson.minutes} 分钟</span><em class="pill ${m.cls}">${m.label}</em></div>
+          <div class="lesson-card-top"><span>第 ${lessonIndex(id) + 1} 课 · ${lesson.minutes} 分钟</span>${m.n ? `<em class="pill ${m.cls}">${m.label}</em>` : ''}</div>
           <h3>${esc(lesson.title)}</h3>
           <p>${esc(lesson.short)}</p>
-          <div class="mastery-bar small"><span style="width:${Math.round(m.acc * 100)}%"></span></div>
+          ${m.n ? `<div class="mastery-bar small"><span style="width:${Math.round(m.acc * 100)}%"></span></div>` : ''}
 
         </a>`;
       }).join('');
@@ -417,28 +417,28 @@
     return `<div class="page-hero">
         <span aria-hidden="true" class="spot spot-books"></span>
         <h1>${esc(C.title)}</h1>
-        <p class="lead">“它今天没怎么吃。”从这句话开始，学着分清亲眼看到的变化和自己的推测。</p>
+
         <div class="hero-actions">
           <a class="btn" href="#/learn/${next.id}">${stat.answered?"继续":"开始"} · ${esc(next.title)}</a>
           <a class="btn ghost" href="#/exam/diagnostic">入门测验</a>
-          <a class="btn ghost" href="#/bank">打开题库</a>
+          <a class="btn ghost" href="#/bank">题库</a>
         </div>
       </div>
 
-      <div class="stat-grid">
-        <div class="stat-card"><strong>${stat.mastered}/${lessons.length}</strong><span>知识点已掌握</span></div>
-        <div class="stat-card"><strong>${stat.answered}</strong><span>累计作答（题次）</span></div>
+      ${stat.answered ? `<div class="stat-grid">
+        <div class="stat-card"><strong>${stat.mastered}/${lessons.length}</strong><span>已掌握</span></div>
+        <div class="stat-card"><strong>${stat.answered}</strong><span>作答次数</span></div>
         <div class="stat-card"><strong>${stat.accuracy}%</strong><span>累计正确率</span></div>
         <div class="stat-card"><strong>${stat.mistakes}</strong><span>待复习错题</span></div>
-      </div>
+      </div>` : ''}
 
       <section class="panel">
-        <div class="panel-head"><div><h2>课程目录</h2></div><a class="text-link" href="#/record">查看学习档案 →</a></div>
+        <div class="panel-head"><div><h2>课程目录</h2></div><a class="text-link" href="#/record">学习档案 →</a></div>
         ${lessonCards}
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>整卷考试</h2><p>草稿保存在本机，交卷后看解析。</p></div><a class="text-link" href="#/exam">全部试卷 →</a></div>
+        <div class="panel-head"><div><h2>整卷考试</h2></div><a class="text-link" href="#/exam">全部试卷 →</a></div>
         <div class="paper-grid">${C.papers.map(paperCard).join('')}</div>
       </section>
 
@@ -938,7 +938,7 @@
     const practices = state.sessions.filter(s => s.status === 'completed').sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
     const masteryRows = lessons.map((l, i) => {
       const m = masteryOf(l.id);
-      return `<tr><td>${i + 1}</td><td><a class="text-link" href="#/learn/${l.id}">${esc(l.title)}</a></td><td><span class="pill ${m.cls}">${m.label}</span></td><td>${m.n}</td><td>${Math.round(m.acc * 100)}%</td><td>${m.hints}</td><td><div class="mastery-bar small"><span style="width:${Math.round(m.acc * 100)}%"></span></div></td></tr>`;
+      return `<tr><td>${i + 1}</td><td><a class="text-link" href="#/learn/${l.id}">${esc(l.title)}</a></td><td><span class="pill ${m.cls}">${m.label}</span></td><td>${m.n}</td><td>${Math.round(m.acc * 100)}%</td><td>${m.hints}</td><td>${m.n ? `<div class="mastery-bar small"><span style="width:${Math.round(m.acc * 100)}%"></span></div>` : ''}</td></tr>`;
     }).join('');
 
     return `<div class="page-head">

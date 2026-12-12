@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>格物草本网 · 中药 × 宠物保健</title>
+  <title>格物草本网 · 犬猫的中药食养</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-  <meta name="description" content="格物草本网：中药 × 宠物保健。观察犬猫日常变化，了解五大保健方向，核对官方文件、兽医指南和产品资料。">
-  <link rel="stylesheet" href="assets/style.css?v=field-3">
-  <link rel="stylesheet" href="assets/atlas.css?v=field-3">
-  <link rel="stylesheet" href="assets/field.css?v=field-3">
+  <meta name="description" content="格物草本网：犬猫的中药食养。观察犬猫日常变化，了解五大保健方向，核对官方文件、兽医指南和产品资料。">
+  <link rel="stylesheet" href="assets/style.css?v=journal-1">
+  <link rel="stylesheet" href="assets/atlas.css?v=journal-1">
+  <link rel="stylesheet" href="assets/field.css?v=journal-1">
+  <link rel="stylesheet" href="assets/journal.css?v=journal-1">
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -24,17 +25,20 @@
       </a>
       <nav class="site-nav" id="siteNav" aria-label="主导航">
         <a href="#/home" data-nav="home">首页</a>
-        <a href="#/symptoms" data-nav="symptoms">日常观察</a>
-        <a href="#/series" data-nav="series">保健系列</a>
+        <a href="#/meals" data-nav="meals">一日饮食</a>
+        <a href="#/symptoms" data-nav="symptoms">症状表</a>
+        <a href="#/series" data-nav="series">日常照护</a>
         <a href="#/guides" data-nav="guides">养护指南</a>
-        <a href="#/theory" data-nav="theory">辨证食养</a>
-        <a href="#/nutrition" data-nav="nutrition">食材营养</a>
+        <a href="#/theory" data-nav="theory">食养导读</a>
+
         <a href="#/calculator" data-nav="calculator">食材计算器</a>
         <div class="nav-more" id="navMore">
           <button type="button" class="nav-more-btn" id="navMoreBtn" aria-expanded="false" aria-controls="moreLinks">更多
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="nav-dropdown" id="moreLinks">
+            <a href="#/nutrition" data-nav="nutrition">食材营养</a>
+            <a href="#/journal" data-nav="journal">饮食记录</a>
             <a href="#/recipes" data-nav="recipes">鲜食食谱</a>
             <a href="course.html">中兽医学课堂</a>
             <a href="#/library" data-nav="library">典籍库</a>
@@ -58,7 +62,7 @@
     <div class="wrap search-inner">
       <div class="search-box">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="search" id="searchInput" aria-label="输入搜索词" placeholder="搜索食谱、食材、文章、典籍……" autocomplete="off">
+        <input type="search" id="searchInput" aria-label="输入搜索词" placeholder="搜索症状、食材、食谱…" autocomplete="off">
         <button class="icon-btn" id="searchClose" aria-label="关闭搜索">×</button>
       </div>
       <div class="search-results" id="searchResults"></div>
@@ -73,7 +77,7 @@
         <span class="brand-seal small">格</span>
         <div>
           <strong>格物草本网</strong>
-        <p>犬猫食养与日常照护</p>
+
         </div>
       </div>
       <div class="footer-note">
@@ -83,10 +87,11 @@
     </div>
   </footer>
 
-  <script src="data/content.js?v=field-3"></script>
-  <script src="data/wellness.js?v=field-3"></script>
-  <script src="data/ingredients.js?v=field-3"></script>
-  <script src="assets/calculator.js?v=field-3"></script>
-  <script src="assets/app.js?v=field-3"></script>
+  <script src="data/content.js?v=journal-1"></script>
+  <script src="data/wellness.js?v=journal-1"></script>
+  <script src="data/ingredients.js?v=journal-1"></script>
+  <script src="assets/calculator.js?v=journal-1"></script>
+  <script src="data/fieldnotes.js?v=journal-1"></script>
+  <script src="assets/app.js?v=journal-1"></script>
 </body>
 </html>

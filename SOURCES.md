@@ -89,3 +89,19 @@
 - 生理病理与药膳典籍的文本来自扫描件 OCR，可能存在识别误差；涉及具体诊疗与数值时请回归原始文献。
 - 营养数据主要出自《中国食物成分表（第 6 版）》，原平台声明不得用于商业目的。
 - 不同来源的营养素数值不可混用；制定配方时须以同一来源的同一条目为准。
+
+## 2026-12-12 症状、日常饮食与媒体
+
+症状与参考物种逐条见 [data/fieldnotes.js](data/fieldnotes.js)。每个对象保存原页、机构、题目和编辑整理的记录问题。急诊另对照[默沙东兽医手册](https://www.merckvetmanual.com/multimedia/table/when-to-see-a-veterinarian)。按原文物种展示，不从个别症状推断疾病。饮食记录按本地《互联网狗饭食谱》总说明和 WSAVA 饮食史资料设计，示例由本站编写。
+
+图表依据 [Stockman 等 2013 年研究](https://pubmed.ncbi.nlm.nih.gov/23683013/) 与[加州大学戴维斯分校摘要](https://ccah.vetmed.ucdavis.edu/sites/g/files/dgvnsk4586/files/local_resources/pdfs/Homemade_dog_food_recipes_July-15-2013_UCD-News.pdf)。统计对象为 200 份成犬维持期食谱。日常卫生参照[美国 FDA](https://www.fda.gov/animal-veterinary/animal-health-literacy/tips-safe-handling-pet-food-and-treats)。
+
+[康奈尔大学猫健康中心护理视频](https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/medication-care)使用学院公布的[刷牙](https://www.youtube.com/playlist?list=PLgyMKAquGJOZHeMX7VmuAuCrujjBPPY1O)和[剪指甲](https://www.youtube.com/playlist?list=PLgyMKAquGJOamRhk1qN-qfVlfv5Qif48s)播放列表，仅外链，不转载视频或缩略图。
+
+实拍图片取自 [Unsplash 免费许可](https://unsplash.com/license) 下的单张作品，按下载页记录作者。保存宽 1050 像素的 JPEG，页面按版心裁切。仅作日常情景配图，不代表病例或推荐关系。
+
+- `assets/art/meal.jpg`　[饭碗旁 · Ayla Verschueren](https://unsplash.com/photos/a-brown-and-white-dog-eating-food-out-of-a-bowl-Qvbr5Uxgz_Q)
+- `assets/art/water.jpg`　[水碗边 · Carolien van Oijen](https://unsplash.com/photos/cat-drinking-water-from-bowl-E5HmmWbknoQ)
+- `assets/art/run.jpg`　[草地奔跑 · Marian Florinel Condruz](https://unsplash.com/photos/a-golden-retriever-dog-running-in-a-grassy-field-ZWP0VKqgupw)
+- `assets/art/walk.jpg`　[户外活动 · Michelle Huber](https://unsplash.com/photos/golden-retriever-running-on-green-grass-field-during-daytime-b7MWU185w3s)
+- `assets/art/coat.jpg`　[理毛 · C](https://unsplash.com/photos/an-orange-tabby-cat-grooming-its-paw-ubg-07k3VOc)

@@ -25,13 +25,13 @@ window.createFoodCalculator = function ({items, official, sourceLinks, tools, es
       <div class="calc-grid">
         <section class="weigh-in">
           <div class="row-title"><h2>食材与可食重量</h2><button class="plain" type="button" data-clear>清空</button></div>
-          <p>去掉骨头等不可食部分再称重。生、熟和干、鲜的重量别混用。</p>
+          <p>去骨后称重，分清生熟、干鲜。</p>
           <div id="ingredients"></div>
           <button class="add-line" type="button" data-add>＋ 加一项食材</button>
         </section>
         <section class="sum-sheet">
           <h2>合计</h2><div id="sums" aria-live="polite"></div>
-          <p class="advice">这些数值只表示食材成分。实际添加或替换前，请把清单交给执业兽医或兽医营养专业人员评估。资料问题可向格物草本网官方咨询。</p>
+          <p class="advice">这里只计算成分。实际添加或替换前，请让执业兽医或兽医营养专业人员评估整份配方。</p>
           ${tools('复制清单')}
         </section>
       </div>
@@ -39,7 +39,7 @@ window.createFoodCalculator = function ({items, official, sourceLinks, tools, es
         <details><summary>计算公式与数据来源</summary>
           <p>单项含量 = 每 100 g 可食部的含量 × 实称克数 ÷ 100。各项相加后再保留两位小数。能量以原表的 kJ 相加，再除以 4.184 换算为 kcal。</p>
           <p>只要一种食材缺少某项数值，这一项就不计算合计。食部比例不再重复乘入。数据仅供非商业查阅。</p>
-          <p>本页只收录能核对到官网原条目的食材。<a href="#/nutrition">对照知识库版本</a></p>
+          <p><a href="#/nutrition">对照知识库版本</a></p>
           ${sourceLinks(['cdc','bones','home-diet'])}</details>
       </div></div>`;
   }

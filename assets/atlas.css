@@ -206,7 +206,7 @@ dialog.search-panel[open]::backdrop {opacity:1}
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .front-copy,.mast,.doc,.page-hero,.faq-item[open] .faq-a,.nav-more.open .nav-dropdown,dialog[open] .search-inner,#pair {animation:ink .14s ease}
+  .front-copy,.mast,.doc,.page-hero,.faq-item[open] .faq-a,.nav-more.open .nav-dropdown,dialog[open] .search-inner,#pair {animation:none}
   .btn:active,.icon-btn:active,.card:hover,.lesson-card:hover {transform:none;scale:none}
   .btn:active,.icon-btn:active {opacity:.78}
   .mastery-bar span {transition:none}
