@@ -3,6 +3,7 @@
 
   const C = window.COURSE_DATA;
   const main = document.getElementById('courseMain');
+  const reader=window.createReader(main,window.COURSE_READER);
   const sidebar = document.getElementById('courseSidebar');
   const teacherBtn = document.getElementById('teacherToggle');
   if (!C) { main.textContent = '课程数据未加载。'; return; }
@@ -331,6 +332,9 @@
 
   function viewFor(page, parts) {
     switch (page) {
+      case 'year': return `<article class="chapter"><a href="#/overview">← 目录</a>
+        <h1>四季图卷</h1>${reader.year()}
+        <footer><a href="#/learn/yinyang">阴阳五行学说 →</a><a href="#/lab/pulse">指下浮沉 →</a></footer></article>`;
       case 'lab': return labs.view(parts[1], state.settings.teacher);
       case 'learn': {
         const lesson = lessonById[parts[1]];
@@ -418,7 +422,7 @@
       <h1>中兽医学课堂</h1>
       <div class="hero-actions">
         <a class="btn" href="#/learn/${next.id}">${state.lastLesson?'继续':'开始'} · ${next.title}</a>
-        <a class="btn ghost" href="#/lab/yinyang">五行生克</a>
+        <a class="btn ghost" href="#/year">四季图卷</a>
         ${state.settings.teacher?'<a href="#/teacher" class="btn ghost">教师工作台</a>':''}
       </div>
       <span class="spot spot-books" aria-hidden="true"></span>
@@ -428,7 +432,7 @@
       <nav aria-label="${l.title}练习">${labLinks(l)}</nav></article>`).join('')}
     </div>
     <div class="paper-grid">${C.papers.map(paperCard).join('')}</div>
-    <p class="source-note">《中兽医学》课堂讲义 · 传统理论学习，不作诊疗依据。</p>`;
+    <p class="source-note">《中兽医学》第四版与课堂讲义 · 传统理论学习，不作诊疗依据。</p>`;
   }
 
   function paperCard(paper) {
@@ -466,6 +470,10 @@
      <a href="#/overview">← 目录</a><small>${l.source}</small>
      <h1>${l.title}</h1><p class="chapter-lead">${l.lead}</p>
      <nav aria-label="互动练习">${labLinks(l)}</nav>
+     ${l.id==='yinyang'?reader.year():''}
+     ${reader.example(l.id)}
+     ${l.id==='yinyang'?reader.scale():''}
+     ${['liuyin','sizhen','prevention'].includes(l.id)?'<a class="text-link" href="#/year">四季图卷 →</a>':''}
      <dl>${l.notes.map(([term,meaning])=>`<div><dt>${term}</dt><dd>${meaning}</dd></div>`).join('')}</dl>
      ${oralCard(l)}
      <footer><button class="btn" data-action="start-lesson-practice" data-lesson="${l.id}">随堂练习 · 6 题</button>
@@ -889,6 +897,7 @@
     return `<div class="page-head">
       <h1>教师工作台</h1>
       </div>
+    <div class="hero-actions"><a class="btn" href="#/year">四季图卷</a><a class="btn ghost" href="#/overview">分章图解</a></div>
     ${labs.index()}
 
     <section class="panel">

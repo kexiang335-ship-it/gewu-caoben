@@ -1,0 +1,60 @@
+.year-panel,.book-example{margin:32px 0;color:var(--ink);font-size:17px;line-height:1.9}
+.chapter :is(.year-panel,.book-example) h2{font-size:clamp(21px,2.2vw,28px);line-height:1.5;margin:0 0 10px;color:var(--green-dark)}
+.chapter :is(.year-panel,.book-example) p{margin:8px 0 14px;color:#374a42}
+.folio-scene{position:relative;overflow:hidden;aspect-ratio:2.65;border-radius:7px;background:#e7dfcf}
+.folio-scene img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.17)}
+.folio-scene span{position:absolute;right:5%;top:12%;font:500 clamp(22px,3.3vw,46px)/1.3 var(--serif);color:#fff5dd;background:#853b2bd9;border:1px solid #faf0d8;padding:.14em .22em;box-shadow:0 0 0 3px #853b2bd9;border-radius:3px}
+.season-switch,.reading-choices,.book-check>div{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:14px 0}
+.chapter [data-read-op]{color:var(--green-dark);background:#f6f4eb;border:1px solid #dadfd4;border-radius:6px;font-weight:500;line-height:1.5;font-family:inherit;font-size:16px;padding:9px 12px;min-height:44px;cursor:pointer}
+.chapter [data-read-op]:focus-visible{outline:3px solid #ab6b34;outline-offset:2px}
+.chapter [data-read-op]:hover{border-color:var(--green)}
+.chapter [data-read-op][aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.chapter .miss button[aria-pressed=true]{background:#924f2d;border-color:#924f2d}
+.season-switch button,.reading-choices button{flex:1 0 20%}
+.year-text h3{font-size:1.3em;margin:18px 0 4px}
+.season-more{border-block:1px solid var(--line);padding:12px 0}
+.season-more summary{cursor:pointer;font-weight:600;color:var(--green-dark)}
+.season-more table{border-collapse:collapse;width:100%;text-align:center;margin:16px 0}
+.season-more :is(th,td){padding:7px 3px;border-bottom:1px solid var(--line);font-weight:normal}
+.season-more :is(th,td):nth-child(4){background:#f5ead5;font-weight:600}
+.season-more a,.bookline a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.bookline{font-size:13px;line-height:1.75;color:#676558;margin:14px 0;overflow-wrap:anywhere}
+.reading-figure{background:#eef2e8;border-radius:8px;padding:14px 22px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:22px}
+.reading-figure svg{width:100%;display:block;fill:var(--green-dark);text-anchor:middle;font-family:var(--serif)}
+.reading-figure .start rect{fill:#305c50}
+.reading-figure .end rect{fill:#a35532}
+.reading-figure .start text,.reading-figure .end text{fill:white}
+.reading-figure text.cap{fill:var(--green-dark);font-size:16px}
+.chapter .reading-figure p{margin:0;font-size:16px}
+.book-check{margin:22px 0 4px}
+.chapter .book-check [role=status]:empty{display:none}
+.chapter .book-check [role=status]{color:var(--green-dark);border-left:3px solid currentColor;padding-left:14px}
+.chapter .book-check.miss [role=status]{color:#924f2d}
+.chapter .book-example,.chapter .year-panel{border-top:1px solid var(--line);padding-top:24px}
+.chapter .year-panel:first-of-type{margin-top:22px}
+.chapter .season-link{margin-top:12px}
+@media(max-width:1120px){
+ .reading-figure{grid-template-columns:1fr;gap:4px}
+ .reading-figure svg{max-width:420px;margin:auto}
+}
+@media(max-width:640px){
+ .chapter [data-read-op]{font-size:15px;padding:8px 5px}
+ .reading-choices button{flex-basis:40%}
+ .book-check button{flex:1}
+ .reading-figure{padding:12px}
+ .folio-scene{aspect-ratio:2.05}
+ .year-panel,.book-example{font-size:16px}
+ .chapter .bookline{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.flow-dot{display:none}}
+@media print{.flow-dot,.book-check button{display:none}}
+.scale-options{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}
+.scale-options button{flex:auto}
+.scale-bars{padding:20px 18px;background:#f4f2e9;border-radius:8px;margin:15px 0}
+.scale-row{display:grid;grid-template-columns:2em 1fr 3em;align-items:center;gap:10px;min-height:42px}
+.scale-row span{position:relative;display:block}
+.scale-row span:after{content:"";position:absolute;height:40px;border-left:1px dashed #564a41;top:50%;left:60%;transform:translateY(-50%)}
+.scale-row i{display:block;background:#305c50;height:16px;border-radius:0 5px 5px 0}
+.scale-row+.scale-row i{background:#b65b35}
+.scale-row small{font-size:15px;color:var(--ink);text-align:right}
+.bar-常{width:60%}.bar-衰{width:31%}.bar-盛{width:89%}

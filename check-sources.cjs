@@ -41,6 +41,18 @@ for(const x of INGREDIENTS) {
 for(const x of SITE_DATA.recipes) assert.ok(read(decodeURIComponent(x.download)).length,x.id);
 require('./data/studies.js');
 require('./data/course.js');
+require('./data/reader.js');
+assert.equal(COURSE_READER.seasons.length,4);
+for(const season of COURSE_READER.seasons) {
+  const file='DP2053'+season.at(-1)+'.jpg';
+  assert.ok(credits.includes('/'+file) && fs.statSync(path.join(__dirname,'assets/art',file)).size>0,file);
+}
+for(const l of COURSE_DATA.lessons){
+  const section=COURSE_READER.chapters[l.id];
+  assert.ok(section.source && section.loc && section.steps.length>=2 && section.check[4],l.id);
+  assert.ok([0,1].includes(section.check[3]));
+  for(const step of section.steps)assert.equal(step.length,l.id==='yinyang'?4:5);
+}
 require('./data/labs.js');
 const {lessons,questions,papers}=COURSE_DATA;
 unique(CLASS_LABS.items,'id');
