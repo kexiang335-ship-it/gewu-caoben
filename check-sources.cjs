@@ -42,16 +42,35 @@ for(const x of SITE_DATA.recipes) assert.ok(read(decodeURIComponent(x.download))
 require('./data/studies.js');
 require('./data/course.js');
 require('./data/labs.js');
+const {lessons,questions,papers}=COURSE_DATA;
 unique(CLASS_LABS.items,'id');
-for (const lesson of COURSE_DATA.lessons) assert.ok(CLASS_LABS.items.some(x=>x.id===lesson.id),lesson.id);
-for (const item of CLASS_LABS.items) {
-  assert.ok(item.prompt && item.guide && COURSE_DATA.lessons.some(l=>l.id===(item.lesson||item.id)),item.id);
-  for (const ref of item.refs||[]) {
-    const [title,url]=CLASS_LABS.sources[ref];
-    link(url);
-    assert.ok(credits.includes(url) && credits.includes(title),ref);
-  }
-  for (const [,answer] of item.rows||[]) assert.ok(item.groups[answer],item.id);
+unique(lessons,'id');
+unique(questions,'id');
+assert.equal(lessons.length,8);
+function hasPage(l,page) {
+  const [a,b]=l.pages.split('–').map(Number);
+  return Number.isInteger(page)&&page>=a&&page<=b&&page<=25;
+}
+for(const l of lessons) {
+  assert.ok(CLASS_LABS.items.some(x=>x.id===l.id),l.id);
+  assert.ok(hasPage(l,l.oral[0])&&l.oral.length>1,l.id);
+  for(const id of l.practice) assert.ok(questions.some(q=>q.id===id&&q.lessonId===l.id));
+}
+for(const lab of CLASS_LABS.items){
+  const l=lessons.find(l=>l.id===(lab.lesson||lab.id));
+  assert.ok(l&&hasPage(l,lab.page)&&hasPage(l,lab.end||lab.page),lab.id);
+  assert.ok(lab.id==='yinyang'||lab.rows.length);
+  for(const [,answer,detail] of lab.rows)assert.ok(detail&&lab.groups.includes(answer),lab.id);
+}
+for(const q of questions){
+  assert.ok(hasPage(lessons.find(l=>l.id===q.lessonId),q.source.page),q.id);
+  const keys=q.answerKey.correctOptionIds;
+  assert.ok(keys.length&&keys.length<q.options.length&&keys.every(k=>q.options.some(o=>o.id===k)),q.id);
+  assert.equal(q.kind==='multiple',keys.length>1,q.id);
+}
+for(const p of papers){
+  unique(p.items,'questionId');
+  for(const it of p.items)assert.ok(questions.some(q=>q.id===it.questionId),p.id);
 }
 console.log('已核对互动实验',CLASS_LABS.items.length,'项。');
 assert.ok(FIELD_NOTES.films.length && STUDIES.length);

@@ -80,7 +80,7 @@
 ## 4. 辨证食养原创导论
 
 - 路径：`content/articles/`
-- 中兽医学课堂参考：刘钟杰、许剑琴主编《中兽医学》第四版的本地 OCR 及用户本地讲义。公开课程仅提供重新编写的 7 张教学卡、42 道原创客观题与 3 套原创试卷，不含教材全文、扫描图或原题库；题目来源统一标记为原创，并保留审校状态字段。OCR 整理稿位于 `D:\projects\zhongshouyi-course-source\data\markdown`，供本地备课核对。
+- 课堂采用用户提供的《中兽医学》25 页讲义。章节和题目页码均为 PDF 页序。
 - 用途：基于上述资料撰写的 5 篇导论，构成本站的「中兽医宠物食养」主线。
 - 站点使用方式：全文嵌入 `data/content.js`。
 
@@ -150,18 +150,8 @@
 - [伴侣犬衰老的长期随访 · Creevy 等，Nature，2022](https://www.nature.com/articles/s41586-021-04282-9)
 - [肥胖程度与犬猫减重结局 · Broome 等，Scientific Reports，2023](https://www.nature.com/articles/s41598-023-50197-y)
 
-## 互动课堂 · 2026-12-12
+## 中兽医学课堂 · 讲义版
 
-七节随课推演沿用各课标注的教材与本地讲义。病例、样签和读数为本站虚构练习。教师提问与判读反馈为教学设计，不属于临床结论。
+唯一课程来源为用户提供的《中兽医学.pdf》，共 25 页。前八章依次见第 1–5、5–9、9–12、12–15、15–19、19–21、21–23、23–24 页。第 24–25 页附考试范围。讲义的章节编号与所引教材不完全相同，第二章正文未单列第二节，目录中的六腑考点按正文第 9 页处理。
 
-标本图、过程示意图与关系图由本站用 SVG 绘制。性状特征参考西湖大学神农知识库收录的 2020 年版《中国药典》资料，未复制原图。干燥仅借用湿基质量守恒关系，色谱只模拟读板，不提供实验工艺参数。两所中医院校的教学案例仅供交互设计参考。
-
-- [上海中医药大学 · 生药学实验室](https://jxsyzx.shutcm.edu.cn/ggjzyyxsy/2024/0423/c3943a159697/page.htm)
-- [南京中医药大学 · 临床思维训练](https://xnfzsyjx.njucm.edu.cn/ResourceDetail.aspx?rid=CDD4C37101AC8525)
-- [西湖大学神农知识库 · 陈皮](https://shennongalpha.westlake.edu.cn/knowledge/nmm-00jg)
-- [西湖大学神农知识库 · 甘草](https://shennongalpha.westlake.edu.cn/knowledge/nmm-00ma)
-- [西湖大学神农知识库 · 山药](https://shennongalpha.westlake.edu.cn/knowledge/nmm-009e)
-- [得州农工大学 · 干燥质量守恒（第 5 章）](https://pheed.tamu.edu/wp-content/uploads/sites/102/2026/01/Chapter-5-Drying-and-Storage-of-Cereal-Crops.pdf#page=7)
-- [威斯康星大学麦迪逊分校 · 薄层色谱判读](https://www2.chem.wisc.edu/deptfiles/genchem/lab/labdocs/modules/tlc/tlcinterp.htm)
-- [华东师范大学 · 五行生克关系（第 40 页）](https://faculty.ecnu.edu.cn/picture/article/581/4c/13/70698a88404ba500daaabf610ca7/05207aa1-ebf0-45e8-892e-d362823c4ab7.pdf.x#page=40)
-- [农业农村部 · 宠物饲料标签规定](https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/t20250630_6475269.htm)
+课堂短文、习题和示意图为本站改编。水液路径为传统理论示意，脉象只表示相对强弱，无实测数据。方剂只用于辨析角色。练习题尚未经过教师独立审校。主站的延伸论文不纳入课堂。全文 Markdown 仅保存在本地。
