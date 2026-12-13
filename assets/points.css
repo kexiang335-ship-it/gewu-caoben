@@ -1,0 +1,31 @@
+.point-list{border-block:1px solid #bacbbb;margin:32px 0}
+.point-list details{scroll-margin-top:105px}
+.point-list details+details{border-top:1px solid #d6dfd4}
+.point-list summary{list-style:none;display:grid;grid-template-columns:minmax(7em,19%) 1fr 22px;padding:20px 0;gap:10px;cursor:pointer;line-height:1.8}
+.point-list summary::-webkit-details-marker{display:none}
+.point-list summary:after{content:'＋';font:20px/1.5 var(--serif);color:var(--green)}
+.point-list [open] summary:after{content:'−'}
+.point-list b{font:600 18px/1.65 var(--serif);color:var(--green-dark)}
+.point-list summary:hover b,.point-list [open] b{color:#95431e}
+.point-body{background:#edf2e9;border-radius:8px;margin-bottom:18px;padding:clamp(16px,3vw,28px)}
+.chapter .point-body p{margin:0 0 12px;color:var(--ink);font-size:16px;line-height:1.85}
+.chapter .point-body h3{font:600 19px/1.65 var(--serif);margin:0 0 16px}
+.point-choices{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.point-choices button{cursor:pointer;text-align:left;min-height:46px;font:inherit;line-height:1.55;color:#244838;border:1px solid #95ac98;background:#fffef9;border-radius:6px;padding:10px 16px}
+.point-choices button:hover{border-color:#214937}
+.point-choices [aria-pressed=true]{background:var(--green-dark);color:white}
+.miss .point-choices [aria-pressed=true]{background:#903f25;color:white}
+.chapter .point-body [role=status]{color:#21503c}
+.chapter .miss .point-body [role=status]{color:#843e23}
+.point-body [role=status]:empty{margin:0}
+.chapter .point-body small{display:block;float:none;margin:0;font-size:13px}
+.case-nav summary{cursor:pointer;font-family:var(--serif);font-weight:600;font-size:19px}
+.case-nav nav{display:flex;gap:8px 18px;flex-wrap:wrap;border-top:1px solid #d6dfd4;padding:14px 0}
+.case-nav a{padding-block:6px;color:var(--green-dark);text-decoration:underline;text-underline-offset:5px}
+.case-nav summary{margin:0 0 10px}
+@media(max-width:640px){
+.point-list summary{grid-template-columns:1fr 22px;gap:5px;padding:15px 0}
+.point-list summary span{grid-column:1/-1;grid-row:2}
+.point-choices button{flex-grow:1;text-align:center}
+}
+@media print{.point-list details:not([open])>.point-body{display:block}}

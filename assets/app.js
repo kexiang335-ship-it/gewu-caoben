@@ -187,8 +187,27 @@
 
   const noteDrafts = new Map();
   const allSignals = F.signals;
-  const signalLink=s=>`<a class="ref-link" target="_blank" rel="noopener noreferrer" href="${esc(s.source.url)}" aria-label="${esc(s.source.org+' · '+s.source.topic)}">${esc(s.source.org)} ↗</a>`;
-  const signalState={species:'全部',query:''};
+  const {er,table,aliases,groups:signalGroups,urgent}=F.clinical;
+  const signalState={selected:'全部',species:'全部',query:'',group:''};
+  const signalById=new Map(allSignals.map(s=>[s.id,s]));
+  const normalizeQuery=q=>q.toLowerCase().replace(/[\s，。？！、,.!?]/g,'').replace(/^(我家|我的|家里|小狗狗|小猫咪|狗狗|猫猫|猫咪|小猫|小狗|犬|狗|猫)+/,'').replace(/(怎么办|怎么回事|什么情况|怎么了|了呀|了)$/,'').replace(/一直|突然|老是|总是|经常|反复|频繁/g,'');
+  function matches(s,query){
+    const compact=query.replace(/\s/g,'');
+    if(!compact)return true;
+    if(/^(犬|狗|猫|狗狗|猫咪|猫猫)$/.test(compact))return true;
+    const key=normalizeQuery(query)||compact;
+    if(aliases[s.id].split(' ').includes(compact))return true;
+    const terms=(s.title+' '+aliases[s.id]).split(/[ 、]+/);
+    if(terms.some(t=>t.includes(key)||key.length>1&&t.length>=2&&key.includes(t)))return true;
+    return key.length>=2&&(s.title.includes(key)||s.observe.includes(key));
+  }
+  const pickSpecies=q=>/犬|狗/.test(q)&&!q.includes('猫')?'犬':q.includes('猫')&&!/犬|狗/.test(q)?'猫':'全部';
+  const cite=ref=>`<a class="ref-link" target="_blank" rel="noopener noreferrer" href="${esc(ref.url)}">${esc(ref.org+' · '+ref.topic)} ↗</a>`;
+  function visitPath(s,pet){
+    const suffix=s.species==='犬猫'?({'犬':'/dog','猫':'/cat'}[pet]||''):'';
+    return '#/symptoms/'+s.id+suffix;
+  }
+  const safetyStrip=()=>`<a class="rush" href="#/guides/urgent"><strong>立即急诊 <span>→</span></strong><span>呼吸困难、昏倒、抽搐、尿不出、反复干呕吐不出或疑似中毒</span></a>`;
   function tools(label) {
     return `<div class="tools"><button class="btn sm" type="button" data-copy>${label}</button>
       <button class="btn sm ghost" type="button" data-print>打印</button><output role="status"></output></div>`;
@@ -221,61 +240,97 @@
     }
   });
   function symptoms(){
-    return `<div class="wrap section">${sectionHead('亚健康自查','观察')}
-      <a class="emergency" href="#/guides/urgent"><strong>立即急诊 →</strong><span>呼吸困难、昏倒、抽搐、尿不出或疑似中毒</span></a>
-      <div class="signal-tools"><div class="compare-source" role="group" aria-label="原文适用物种">
-      ${['全部','犬','猫'].map(x=>`<button data-pet="${x}" aria-pressed="${x===signalState.species}">${x}</button>`).join('')}</div>
-      <input id="lookup" type="search" value="${esc(signalState.query)}" placeholder="搜表现，如干呕、抓痒" aria-label="查找症状"></div>
-      <table class="signals" aria-label="犬猫症状表"><thead><tr><th>表现</th><th>原文物种</th><th>观察重点</th><th>出处</th></tr></thead>
-      <tbody>${allSignals.map(s=>`<tr data-signal="${s.id}"><th scope="row"><a href="#/symptoms/${s.id}">${esc(s.title)} →</a></th>
-      <td>${s.species}</td><td>${esc(s.observe)}</td><td>${signalLink(s)}</td></tr>`).join('')}</tbody></table>
-      <p id="no-signal" hidden role="status">未找到匹配项。拿不准时请联系兽医。</p>
-      <p class="fine">犬猫分类按原文适用范围划分。查不到也不能排除风险。</p>${sourceLinks(['urgent-table'])}</div>`;
+    return `<section class="wrap section finder">
+      ${sectionHead('亚健康自查','观察')}${safetyStrip()}
+      <div class="find-tools">
+        <div class="species-choice" role="group" aria-label="物种">${['全部','犬','猫'].map(x=>`<button data-pet="${x}" aria-pressed="${x===signalState.species}">${x}</button>`).join('')}</div>
+        <input id="lookup" type="search" autocomplete="off" value="${esc(signalState.query)}" placeholder="拉稀、尿不出、没精神…" aria-label="查找表现">
+        <select id="signalGroup" aria-label="按表现筛选"><option value="">全部表现</option>${Object.keys(signalGroups).map(g=>`<option ${g===signalState.group?'selected':''}>${g}</option>`).join('')}<option ${signalState.group==='立即急诊'?'selected':''}>立即急诊</option></select>
+      </div>
+      <div id="signalList"></div>
+      <p id="no-signal" hidden>未查到匹配项，无法排除风险。请联系兽医。</p>
+      <button class="reset-find" hidden>清除筛选</button>
+      <div class="clinic-refs">${cite(er)}${cite(table)}</div>
+    </section>`;
   }
-  function filterSignals(fromControl=false){
-    // 从长列表中途切换筛选时，展示新的首条结果。历史返回仍还原原位置。
-    if (fromControl) {
-      const gap = app.querySelector('.emergency').getBoundingClientRect().bottom - document.getElementById('siteHeader').getBoundingClientRect().bottom;
-      if (gap < 0) window.scrollBy({top:gap,behavior:'instant'});
+  function filterSignals(move=false){
+    const {species,query,group}=signalState;
+    const q=query.trim();
+    const box=app.querySelector('#signalList');
+    const focused=q||group;
+    const sets=[['立即急诊',Array.from(urgent)],...Object.entries(signalGroups).map(([name,ids])=>[name,ids.split(' ')])];
+    if(!focused)sets.push(sets.shift());
+    const rows=sets.map(([name,ids])=>{
+      const emergency=name==='立即急诊';
+      if(group&&group!==name)return '';
+      const hits=ids.map(id=>signalById.get(id)).filter(s=>(group||urgent.has(s.id)===emergency)&&(species==='全部'||s.species.includes(species))&&matches(s,q));
+      if(!hits.length)return '';
+      return `<section class="signal-set ${emergency?'is-rush':''}">${group?'':`<h2>${name}</h2>`}<div>${hits.map(s=>{
+        const sos=urgent.has(s.id);
+        const showPet=species==='全部'&&s.species!=='犬猫'&&!s.title.startsWith(s.species);
+        return `<a data-signal="${s.id}" class="${sos?'urgent-case':''}" href="${visitPath(s,species)}"><span>${showPet?s.species+' · ':''}${esc(species==='犬'&&s.id==='resp'?'呼吸费力':s.title)}</span>${sos&&!emergency?'<b>立即急诊</b>':''}<i aria-hidden="true">→</i></a>`;
+      }).join('')}</div></section>`;
+    }).join('');
+    box.innerHTML=rows;
+    app.querySelector('#no-signal').hidden=!!rows;
+    app.querySelector('.reset-find').hidden=!focused&&species==='全部';
+    app.querySelectorAll('[data-pet]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pet===species));
+    app.querySelector('#signalGroup').value=group;
+    if(move){
+      const top=app.querySelector('.rush').getBoundingClientRect().top-document.getElementById('siteHeader').getBoundingClientRect().bottom-10;
+      if(top<0)window.scrollBy({top,behavior:'instant'});
     }
-    const norm=t=>t.replace(/拉稀|拉肚子/g,'腹泻').replace(/没胃口/g,'不吃').replace(/喘不上气/g,'呼吸费力').replace(/尿不出来/g,'尿不出');
-    let visible=0;
-    app.querySelectorAll('[data-signal]').forEach((row,i)=>{
-      const s=allSignals[i];
-      row.hidden=!(signalState.species==='全部'||s.species.includes(signalState.species))||
-        !norm([s.title,s.observe,s.alert,...s.log].join(' ')).includes(norm(signalState.query.trim()));
-      if(!row.hidden) visible++;
-    });
-    document.getElementById('no-signal').hidden=visible>0;
   }
-  app.addEventListener('input',e=>{if(e.target.id==='lookup'){signalState.query=e.target.value;filterSignals(true)}});
-  app.addEventListener('click',e=>{
-    const b=e.target.closest('[data-pet]');
-    if(!b)return;
-    signalState.species=b.dataset.pet;
-    app.querySelectorAll('[data-pet]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  app.addEventListener('input',e=>{
+    if(e.target.id!=='lookup')return;
+    signalState.query=e.target.value;
+    const pet=pickSpecies(signalState.query);
+    signalState.species=pet==='全部'?signalState.selected:pet;
+    signalState.group='';filterSignals(true);
+  });
+  app.addEventListener('change',e=>{
+    if(e.target.id!=='signalGroup')return;
+    signalState.group=e.target.value;signalState.selected=signalState.species;
+    signalState.query=app.querySelector('#lookup').value='';
     filterSignals(true);
   });
-  function symptomDetail(id) {
-    const s=allSignals.find(x=>x.id===id);
+  app.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pet],.reset-find');
+    if(!b)return;
+    signalState.selected=signalState.species=b.dataset.pet||'全部';
+    if(!b.dataset.pet){signalState.group='';signalState.query=app.querySelector('#lookup').value='';}
+    else if(pickSpecies(signalState.query)!=='全部')signalState.query=app.querySelector('#lookup').value=normalizeQuery(signalState.query);
+    filterSignals(true);
+  });
+  function symptomDetail(id,kind) {
+    const s=signalById.get(id);
     if(!s)return notFound();
-    const refs={weight:['weight-cn'],dental:['care-cn'],ear:['care-cn'],eye:['care-cn'],heat:['season-dog']};
-    const prompts=s.log;
-    exportText=()=>[s.species+' · '+s.title,...prompts.map((q,i)=>q+'　'+(noteDrafts.get(id+i)||'未记录')),s.alert,s.source.url].join('\n');
-    return `<div class="wrap section wellness-detail"><a class="doc-back" href="#/symptoms">← 亚健康自查</a>
-      <div class="mast"><h1>${esc(s.title)}</h1></div>
-      <div class="warning">${esc(s.alert)} <a href="#/guides/urgent">急诊指引 →</a></div>
-      <p class="opening">${esc(s.observe)}</p>
-      <a href="${esc(s.source.url)}" class="ref-link" target="_blank" rel="noopener">${esc(s.source.org+' · '+s.species+' · '+s.source.topic)} ↗</a>
-      ${scenes[id]?photo(...scenes[id]):''}
-      <section class="about-box notes"><h2>就诊记录</h2>${fields(prompts,id)}
-        ${tools('复制记录')}<p class="fine">刷新后清空。急症请先就医。</p></section>
-      <nav class="line-list">${s.series?`<a href="#/series/${s.series}">保健系列 · ${directions[s.series]}</a>`:''}
-        ${id==='dental'?videos(2):''}<a href="#/journal">饮食记录</a><a href="#/symptoms">返回亚健康自查</a></nav>
-      ${sourceLinks(['urgent-table',...(refs[id]||[])])}
-      ${id==='weight'||id==='senior'?`<details class="references"><summary>研究文献</summary>${research(id==='weight'?'intro':'sizhen')}</details>`:''}</div>`;
+    const sos=urgent.has(id);
+    const refs=[s.source,s.extra,er,table].filter((r,i,a)=>r&&a.findIndex(x=>x?.url===r.url)===i);
+    const prompts=s.log.some(x=>/时间|何时|从哪天/.test(x))?s.log:['何时开始',...s.log];
+    const pet=s.species==='犬猫'?(kind==='dog'?'犬':kind==='cat'?'猫':s.species):s.species;
+    const title=pet==='犬'&&id==='resp'?'呼吸费力':s.title;
+    const heading=pet!=='犬猫'&&!title.startsWith(pet)?pet+' · '+title:title;
+    const base=id+'-visit-'+pet+'-';
+    const notes=()=>prompts.map((q,i)=>q+'　'+(noteDrafts.get(base+i)||'未记录'));
+    exportText=()=>[heading,...notes(),s.alert,...refs.map(r=>r.url)].join('\n');
+    const form=`${fields(prompts,base)}${tools('复制记录')}<p class="fine">刷新后清空</p>`;
+    return `<div class="wrap section wellness-detail visit">
+     <a class="doc-back" href="#/symptoms">← 亚健康自查</a>
+     <div class="mast"><h1>${esc(heading)}</h1></div>
+     <div class="visit-action ${sos?'critical':''}">${esc(s.alert)} <a href="#/guides/urgent">急诊指引 →</a></div>
+     <p class="opening">${esc(s.observe)}</p>
+     ${id==='toxin'?'<a class="ref-link" href="#/symptoms/lily">猫接触百合、花粉或花瓶水 →</a>':''}
+     ${id==='vomit'?'<nav class="visit-related"><a href="#/symptoms/bloat">犬干呕、腹胀 →</a><a href="#/symptoms/retch">猫干呕、腹胀 →</a></nav>':''}
+     ${id==='water'?'<a class="ref-link" href="#/symptoms/urine">排尿困难或血尿 →</a>':''}
+     <div class="clinic-refs">${refs.filter(r=>r===s.source||r===s.extra).map(cite).join('')}</div>
+     ${sos?`<details class="notes emergency-notes"><summary>就诊记录</summary>${form}</details>`:`<section class="notes"><h2>就诊记录</h2>${form}</section>`}
+     ${id==='dental'?videos(2):''}
+     ${id==='weight'||id==='senior'?`<details class="references"><summary>研究文献</summary>${research(id==='weight'?'intro':'sizhen')}</details>`:''}
+     ${refs.some(r=>r!==s.source&&r!==s.extra)?`<details class="references"><summary>就医依据</summary><div class="clinic-refs">${refs.filter(r=>r!==s.source&&r!==s.extra).map(cite).join('')}</div></details>`:''}
+     ${!sos&&s.series?`<nav class="line-list"><a href="#/series/${s.series}">${directions[s.series]} →</a></nav>`:''}
+     </div>`;
   }
-
   const labelChecks = [
     '产品类别与适用物种','生命阶段、禁忌和使用限制','配料与现用药物、补充剂的重复及相互作用','生产商、批次和保质期','功效声称与犬猫研究依据'
   ];
@@ -332,8 +387,8 @@
         <section><h2>原始资料</h2><nav class="line-list"><a href="#/nutrition">食材成分与逐项出处</a><a href="#/recipes">犬猫食谱原文</a><a href="#/library">教材与典籍</a></nav></section></div>
         <details class="references"><summary>中国疾控 · ${verified.length} 种食材原页</summary>
           <nav class="food-sources">${verified.map(origin).join('')}</nav></details>
-        <details class="references"><summary>症状与专业原文 · ${F.checked}</summary>
-          <nav class="food-sources">${allSignals.map(s=>`<a class="ref-link" target="_blank" rel="noopener" href="${esc(s.source.url)}">${esc(s.title+' · '+s.source.org)} ↗</a>`).join('')}</nav></details>
+        <details class="references"><summary>症状与专业原文 · ${F.clinical.checked}</summary>
+          <nav class="food-sources">${Array.from(new Map(allSignals.flatMap(s=>[s.source,s.extra]).filter(Boolean).map(r=>[r.url,r])).values()).map(cite).join('')}</nav></details>
         <details class="references"><summary>研究文献</summary>${research()}</details>
         <details class="references"><summary>哔哩哔哩 · 创作者视频</summary><nav class="line-list">${videos(0,1,2,3,4,5)}</nav></details>
         <details class="references"><summary>摄影与授权</summary>
@@ -602,15 +657,18 @@
   }
 
   function guideUrgent() {
-    return `<div class="wrap section">${sectionHead('就医指引', '指南')}
+    return `<div class="wrap section">${sectionHead('急诊指引', '指南')}
       <div class="warning"><strong>立即急诊</strong><ul class="flag-list">${W.redFlags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="about-box"><h2>短期观察</h2><p>以下情况须先经兽医确认适合居家观察。</p><ul>${W.observeFirst.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="clinic-refs">${cite(er)}${cite(table)}</div>
       <div class="about-box"><h2>就诊清单</h2><ul>
-        <li>开始时间、频率与变化过程；</li>
-        <li>近期换粮、零食、误食与用药；</li>
-        <li>体重、饮水量与排便记录，可附照片或视频；</li>
-        <li>既往病史、疫苗与驱虫记录。</li></ul></div>
-      <nav class="line-list"><a href="#/symptoms/blocked">猫尿不出</a><a href="#/symptoms/bloat">犬腹胀、干呕</a><a href="#/symptoms/heat">犬中暑</a><a href="#/symptoms/toxin">疑似误食</a></nav><div class="lock-note">拿不准时，请直接联系兽医。<a href="https://www.merckvetmanual.com/multimedia/table/when-to-see-a-veterinarian" target="_blank" rel="noopener">默沙东兽医手册 ↗</a> · <a href="#/sources">查看资料依据 →</a></div></div>`;
+        <li>开始时间、频率与变化过程</li>
+        <li>近期换粮、零食、误食与用药</li>
+        <li>体重、饮水量、排便记录及照片</li>
+        <li>既往病史、疫苗与驱虫记录</li></ul></div>
+      <nav class="line-list urgent-links" aria-label="急诊表现">${Array.from(urgent,id=>{
+        const s=signalById.get(id);
+        return `<a href="#/symptoms/${id}">${s.species==='犬猫'||s.title.startsWith(s.species)?'':s.species+' · '}${esc(s.title)} →</a>`;
+      }).join('')}</nav></div>`;
   }
 
   function guideSeason() {
@@ -832,7 +890,7 @@
       case 'meals': html=meals(); key='meals'; break;
       case 'journal': html=journal(); key='journal'; break;
       case 'home': html = home(); break;
-      case 'symptoms': html = parts[1] ? symptomDetail(parts[1]) : symptoms(); key = 'symptoms'; break;
+      case 'symptoms': html = parts[1] ? symptomDetail(parts[1],parts[2]) : symptoms(); key = 'symptoms'; break;
       case 'series': html = parts[1] ? seriesDetail(parts[1]) : series(); key = 'series'; break;
       case 'guides':
         if (!parts[1]) html = guides();
@@ -912,7 +970,7 @@
     {kind:'工具',title:'食材计算器',text:'食物 克重 热量 能量 蛋白质 脂肪 钙 磷',href:'#/calculator'},
     {kind:'课堂',title:'中兽医学课堂',text:'题库 练习 考试 错题本 学习',href:'course.html'}
   ];
-  allSignals.forEach(s => index.push({ kind: '日常观察', title: s.title, text: s.species + s.observe + s.alert, href: '#/symptoms/' + s.id }));
+  allSignals.forEach(s => index.push({ signal:s, kind: urgent.has(s.id)?'立即急诊':'亚健康自查', title: (s.species!=='犬猫'&&!s.title.startsWith(s.species)?s.species+' · ':'')+s.title, text: s.observe, href: '#/symptoms/' + s.id }));
   W.series.forEach(s => index.push({ kind: '保健系列', title: directions[s.id], text: s.title + s.need + s.intro + s.herb + s.product.name + s.product.ingredients, href: '#/series/' + s.id }));
   (W.faqs || []).forEach((f,i) => index.push({ kind: '常见问题', title: f.q, text: f.a, href: '#/guides/faq/' + (i+1) }));
   (W.glossary || []).forEach((g,i) => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary/' + (i+1) }));
@@ -930,12 +988,12 @@
   function runSearch() {
     const q = input.value.trim().toLowerCase().replace(/^机翅$/, '鸡翅');
     if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">何时就医</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
-    const hits = index.filter(x => (x.title + x.text).toLowerCase().includes(q))
-      .sort((a,b) => Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
+    const hits = index.filter(x => x.signal ? !/^(猫|狗|犬|猫咪|狗狗)$/.test(q)&& (pickSpecies(q)==='全部'||x.signal.species.includes(pickSpecies(q)))&&matches(x.signal,q) : (x.title + x.text).toLowerCase().includes(q))
+      .sort((a,b) => Number(b.kind==='立即急诊')-Number(a.kind==='立即急诊') || Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
     results.innerHTML = hits.length ? hits.slice(0, 20).map(h => {
       const pos = h.text.toLowerCase().indexOf(q);
       const snip = pos >= 0 ? h.text.slice(Math.max(0, pos - 20), pos + 40).replace(/[#|*\s]+/g, ' ') : '';
-      return `<a class="search-result" href="${esc(h.href)}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${snip ? esc(snip) + "…" : ""}</span></a>`;
+      return `<a class="search-result" href="${esc(h.signal?visitPath(h.signal,pickSpecies(q)):h.href)}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${!h.signal && snip ? esc(snip) + "…" : ""}</span></a>`;
     }).join('') + (hits.length > 20 ? `<div class="search-empty">还有 ${hits.length - 20} 条结果，请缩小关键词</div>` : '')
       : '<div class="search-empty">没有找到相关资料</div>';
   }

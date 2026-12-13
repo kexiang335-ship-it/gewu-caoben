@@ -44,8 +44,9 @@ window.createReader = function (main, {seasons,chapters,balance}) {
    </section>`;
  }
  function drawing(id,i,row){
-   const [,from,action,to]=id==='yinyang'?[row[0],row[1],'',row[2]]:row;
-   if(id==='yinyang'&&i<2){
+   if(id!=='yinyang')return window.chapterDrawing(id,i,row);
+   const [,from,to]=row;
+   if(i<2){
      return `<svg viewBox="0 0 360 190" role="img" aria-label="动物侧面分区，${from}属阳，${to}属阴">
      <defs><clipPath id="trunk"><path d="M93 62 Q118 39 162 48 Q200 54 246 46 Q280 41 290 68 Q300 110 260 122 Q176 147 113 121 Q86 112 93 62Z"/></clipPath></defs>
      <g fill="#bcbaa6" stroke="#847c67" stroke-width="1.3" stroke-linejoin="round">
@@ -58,21 +59,12 @@ window.createReader = function (main, {seasons,chapters,balance}) {
      <g style="fill:white;font-size:15px">${i?'<text x="133" y="109">胸 · 阳</text><text x="222" y="109">腹 · 阴</text>':'<text x="190" y="72">背 · 阳</text><text x="190" y="111">胸腹 · 阴</text>'}</g>
      </svg>`;
    }
-   const dual=['bagang','yinyang'].includes(id);
-   const up=id==='zangfu'&&i===1,down=id==='zangfu'&&(i===0||i===3);
-   const y1=up?111:down?53:82,y2=164-y1;
-   const left=dual&&(id==='yinyang'||i===3)?'阳':'';
-   const right=left?'阴':'';
    const label=(x,y,t,cls='')=>`<text x="${x}" y="${y}" class="${cls}" font-size="${t.length>5?14:t.length>3?17:22}">${t}</text>`;
    const pair=(x,y,t,caption,cls)=>`<g class="${cls}"><rect x="${x-58}" y="${y-31}" width="116" height="62" rx="11"/>${label(x,y+7,t)}${caption?label(x,y-42,caption,'cap'):''}</g>`;
-   const line=`M127 ${y1} C177 ${y1} 183 ${y2} 232 ${y2}`;
-   return `<svg viewBox="0 0 360 164" role="img" aria-label="${[left,from,action,to,right].filter(Boolean).join('，')}">
-     <defs><marker id="reader-tip" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#886333"/></marker></defs>
-     ${pair(68,y1,from,left,'start')}${pair(292,y2,to,right,'end')}
-     ${dual?`<path d="M180 55v54" stroke="#ab906b" stroke-dasharray="3 4"/>${id==='bagang'?label(180,38,action):''}`:
-      `<path d="${line}" fill="none" stroke="#886333" stroke-width="2" marker-end="url(#reader-tip)"/>
-       <circle class="flow-dot" r="4.3" fill="#a44726"><animateMotion dur="2s" repeatCount="2" path="${line}"/></circle>
-       ${label(180,up||down?33:61,action)}`}
+
+   return `<svg viewBox="0 0 360 164" role="img" aria-label="阳，${from}。阴，${to}">
+     ${pair(68,82,from,'阳','start')}${pair(292,82,to,'阴','end')}
+     <path d="M180 55v54" stroke="#ab906b" stroke-dasharray="3 4"/>
    </svg>`;
  }
  function panel(id,i){

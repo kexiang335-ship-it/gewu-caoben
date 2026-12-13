@@ -166,3 +166,20 @@
 - [夏](https://images.metmuseum.org/CRDImages/as/web-large/DP205317.jpg)
 - [秋](https://images.metmuseum.org/CRDImages/as/web-large/DP205320.jpg)
 - [冬](https://images.metmuseum.org/CRDImages/as/web-large/DP205322.jpg)
+
+## 犬猫表现与急诊
+
+犬猫分别核对，主条目见 data/fieldnotes.js，互补来源、紧急表现和检索词见 data/clinical.js。就医时机按以下两份急诊资料核对。记录问题、分类和搜索词为编辑整理。新增资料核对日期 2026-12-13。
+
+- [默沙东兽医手册 · 立即就医和 24 小时内就医](https://www.merckvetmanual.com/multimedia/table/when-to-see-a-veterinarian)
+- [康奈尔大学 · 伴侣动物急诊](https://www.vet.cornell.edu/hospitals/services/emergency-and-critical-care-0)
+- [康奈尔大学 · 猫的中毒风险](https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/common-cat-hazards)
+- [康奈尔大学 · 犬呼吸困难](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/recognizing-and-responding-canine-respiratory-distress)
+- [康奈尔大学 · 猫腹泻](https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/diarrhea)
+- [康奈尔大学 · 犬呕吐](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/vomiting)
+- [美国 FDA · 猫与百合](https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination)
+- [英国 PDSA · 猫中暑](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-cats)
+
+## 课堂情境辨析与图解
+
+八章情境题依据本地《中兽医学》讲义第 1–24 页和《中兽医学》第四版对应章节改写。题目中的页码指讲义，图解下方列教材章节。图形为本站原创概念示意，案例为教学设例，不提供处方或用量。教材全文仅供本地核对。

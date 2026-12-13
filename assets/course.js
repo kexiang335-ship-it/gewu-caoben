@@ -367,6 +367,14 @@
   function afterRender(page, parts) {
     if (page === 'lab') labs.enter();
     if (page === 'learn' && lessonById[parts[1]]) {
+      if(parts[2]==='point' && /^[1-8]$/.test(parts[3])){
+        const d=main.querySelector('[data-case="'+parts[3]+'"]');
+        if(d){
+          d.open=true;
+          d.querySelector('summary').focus({preventScroll:true});
+          d.scrollIntoView({block:'start'});
+        }
+      }
       state.lastLesson = parts[1];
       save();
     }
@@ -452,10 +460,39 @@
     </article>`;
   }
 
+
+  const draft=new Map();
+  function pointLink(q) {
+    const l=lessonById[q.lessonId], n=window.REVIEW_POINTS[l.id][l.practice.indexOf(q.id)];
+    return `<a class="text-link" href="#/learn/${l.id}/point/${n}">${esc(l.notes[n-1][0])} →</a>`;
+  }
+  function pointCases(l){
+    return `<section class="point-list" aria-label="情境辨析">${l.notes.map(([term,meaning],j)=>{
+      const [page,scene,ask,a,b]=window.COURSE_CASES[l.id][j];
+      return `<details data-case="${j+1}" data-lesson="${l.id}">
+       <summary><b>${esc(term)}</b><span>${esc(meaning)}</span></summary>
+       <div class="point-body"><p>${esc(scene)}</p><h3>${esc(ask)}</h3>
+       <div class="point-choices">${[a,b].map((v,k)=>`<button type="button" data-pick="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div>
+       <p role="status"></p><small>讲义第 ${page} 页</small></div></details>`;
+    }).join('')}</section>`;
+  }
+  main.addEventListener('click',e=>{
+    const b=e.target.closest('[data-pick]');
+    if(!b)return;
+    const d=b.closest('[data-case]'), row=window.COURSE_CASES[d.dataset.lesson][d.dataset.case-1];
+    const right=Number(b.dataset.pick)===row[5];
+    d.querySelectorAll('[data-pick]').forEach(a=>a.setAttribute('aria-pressed',a===b));
+    d.classList.toggle('miss',!right);
+    d.querySelector('[role=status]').textContent=(right?'答对了。':'应选“'+row[3+row[5]]+'”。')+row[6];
+  });
+  main.addEventListener('input',e=>{
+    if(e.target.matches('.oral textarea'))draft.set(e.target.dataset.draft,e.target.value);
+  });
+
   function oralCard(l) {
     const [page,...points]=l.oral;
-    return `<details class="oral"><summary>口答 · ${l.ask}</summary>
-      <div><textarea aria-label="${l.title}口答草稿" placeholder="要点草稿" rows="3"></textarea>
+    return `<details class="oral"><summary>${l.ask}</summary>
+      <div><textarea aria-label="${l.title}口答草稿" data-draft="${l.id}" placeholder="口答草稿" rows="3">${esc(draft.get(l.id))}</textarea>
       <details><summary>对照要点 · 第 ${page} 页</summary>
       ${points.map(point=>`<label><input type="checkbox"><span>${point}</span></label>`).join('')}
       <output aria-live="polite">0 / ${points.length}</output></details></div></details>`;
@@ -474,7 +511,7 @@
      ${reader.example(l.id)}
      ${l.id==='yinyang'?reader.scale():''}
      ${['liuyin','sizhen','prevention'].includes(l.id)?'<a class="text-link" href="#/year">四季图卷 →</a>':''}
-     <dl>${l.notes.map(([term,meaning])=>`<div><dt>${term}</dt><dd>${meaning}</dd></div>`).join('')}</dl>
+     ${pointCases(l)}
      ${oralCard(l)}
      <footer><button class="btn" data-action="start-lesson-practice" data-lesson="${l.id}">随堂练习 · 6 题</button>
       <a href="#/${next?'learn/'+next.id:'exam'}">${next?next.title:'整卷考试'} →</a></footer>
@@ -533,7 +570,7 @@
       const teacherAns = state.settings.teacher ? `<span class="pill gold">答案 ${q.answerKey.correctOptionIds.join('')}</span>` : '';
       return `<div class="q-row">
         <div class="q-row-main">
-          <div class="q-meta"><span>${KIND[q.kind]}</span><span>${esc(lessonTitle(q.lessonId))}</span><span>${DIFF[q.difficulty]}</span><span>${esc(q.errorTag)}</span></div>
+          <div class="q-meta"><span>${KIND[q.kind]}</span><span>${esc(lessonTitle(q.lessonId))}</span><span>${DIFF[q.difficulty]}</span></div>
           <p class="q-stem">${esc(q.stem)}</p>
         </div>
         <div class="q-row-side">${teacherAns}<span class="pill ${st.cls}">${st.text}</span></div>
@@ -593,8 +630,7 @@
         <p>正确答案：${esc(answerText(q.id, q.answerKey.correctOptionIds))}${chosen.length ? ` ｜ 你的选择：${esc(answerText(q.id, chosen))}` : ''}</p>
         <p>${esc(q.explanation.summary)}</p>
         ${q.explanation.steps && q.explanation.steps.length ? `<ol>${q.explanation.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-        ${correct ? '' : `<p class="error-tag">章节：${esc(q.errorTag)}</p>`}
-        <a class="text-link" href="#/learn/${q.lessonId}">回到「${esc(lessonTitle(q.lessonId))}」→</a>
+        ${pointLink(q)}
       </div>`;
     } else if (session.status === 'in_progress') {
       body = `<div class="q-actions">
@@ -602,7 +638,7 @@
         <button class="btn sm" data-action="practice-check" data-session="${session.id}" data-qid="${q.id}">检查答案</button>
       </div>`;
     } else {
-      body = `<div class="q-feedback"><strong>本题未作答</strong><a class="text-link" href="#/learn/${q.lessonId}">回到「${esc(lessonTitle(q.lessonId))}」→</a></div>`;
+      body = `<div class="q-feedback"><strong>本题未作答</strong>${pointLink(q)}</div>`;
     }
 
     const hintBox = hints ? `<div class="hint-box"><strong>出处</strong><ul>${q.hints.slice(0, hints).map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>` : '';
@@ -750,7 +786,7 @@
       </div>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>知识点得分</h2><p>按知识点统计本次作答，定位需要回看的地方。</p></div></div>
+        <div class="panel-head"><div><h2>知识点得分</h2></div></div>
         <div class="score-bars">${Object.keys(byLesson).map(id => {
           const item = byLesson[id];
           const pct = Math.round(item.correct / item.total * 100);
@@ -768,8 +804,7 @@
             <p><strong>正确答案：</strong>${esc(answerText(it.qid, it.answerKey, it.options))}</p>
             <p><strong>解析：</strong>${esc(it.explanation.summary)}</p>
             ${it.explanation.steps && it.explanation.steps.length ? `<ol>${it.explanation.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-            ${it.correct ? '' : `<p class="error-tag">章节：${esc(it.errorTag)}</p>`}
-            <a class="text-link" href="#/learn/${it.lessonId}">回到「${esc(lessonTitle(it.lessonId))}」→</a>
+            ${pointLink(questionById[it.qid])}
           </div>
         </article>`).join('')}</div>
       </section>
@@ -786,7 +821,7 @@
 
     const row = item => `<details class="mistake-card">
       <summary>
-        <div><div class="q-meta"><span>${KIND[item.q.kind]}</span><span>${esc(lessonTitle(item.q.lessonId))}</span><span>${esc(item.q.errorTag)}</span></div>
+        <div><div class="q-meta"><span>${KIND[item.q.kind]}</span><span>${esc(lessonTitle(item.q.lessonId))}</span></div>
         <p class="q-stem">${esc(item.q.stem)}</p></div>
         <span class="pill ${item.m.resolved ? 'good' : 'warn'}">${item.m.resolved ? '已解决' : `错 ${item.m.count} 次`}</span>
       </summary>
@@ -796,25 +831,25 @@
         <p class="muted-text">最近出错：${fmtDate(item.m.lastAt)}${item.m.blank ? ' · 当时未作答' : ''}</p>
         <div class="hero-actions">
           <button class="btn sm ghost" data-action="retry-one" data-qid="${item.q.id}">重练这题</button>
-          <a class="text-link" href="#/learn/${item.q.lessonId}">回到知识点 →</a>
+          ${pointLink(item.q)}
         </div>
       </div>
     </details>`;
 
     return `<div class="page-head">
       <h1>错题本</h1>
-      <p class="lead">重练答对的题目收在“已解决”里。</p>
+
       <div class="hero-actions">
         ${unresolved.length ? `<button class="btn" data-action="retry-mistakes">重练全部待复习（${unresolved.length}）</button>` : '<span class="pill good">当前没有待复习错题</span>'}
         <a class="btn ghost" href="#/bank">去题库筛题</a>
       </div>
     </div>
     <section class="panel">
-      <div class="panel-head"><div><h2>待复习</h2><p>按最近出错时间排序。</p></div><span class="pill warn">${unresolved.length} 题</span></div>
+      <div class="panel-head"><div><h2>待复习</h2></div><span class="pill warn">${unresolved.length} 题</span></div>
       <div class="mistake-list">${unresolved.length ? unresolved.map(row).join('') : '<div class="empty-panel"><p>暂无待复习错题</p></div>'}</div>
     </section>
     <section class="panel">
-      <div class="panel-head"><div><h2>已解决</h2><p>重新答对后自动归档，用于回看。</p></div><span class="pill muted">${resolved.length} 题</span></div>
+      <div class="panel-head"><div><h2>已解决</h2></div><span class="pill muted">${resolved.length} 题</span></div>
       <div class="mistake-list">${resolved.length ? resolved.map(row).join('') : '<div class="empty-panel"><p>还没有已解决的错题。</p></div>'}</div>
     </section>`;
   }
@@ -847,14 +882,14 @@
 
     ${labs.index(state.labs)}
     <section class="panel">
-      <div class="panel-head"><div><h2>整卷成绩</h2><p>只统计已交卷的整卷作答；专项训练不进入这里。</p></div></div>
+      <div class="panel-head"><div><h2>整卷成绩</h2></div></div>
       ${exams.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>试卷</th><th>分数</th><th>正确率</th><th>用时</th><th>交卷时间</th><th></th></tr></thead><tbody>
         ${exams.map(a => `<tr><td>${esc(a.paperTitle)}</td><td>${a.result.score} / ${a.result.max}</td><td>${a.result.percent}%</td><td>${Math.max(1, Math.round((a.submittedAt - a.startedAt) / 60000))} 分钟</td><td>${fmtDate(a.submittedAt)}${a.autoSubmitted ? ' · 自动' : ''}</td><td><a class="text-link" href="#/result/${a.id}">查看解析</a></td></tr>`).join('')}
       </tbody></table></div>` : '<div class="empty-panel"><p>还没有整卷成绩。<a class="text-link" href="#/exam/diagnostic">入门测验卷</a>。</p></div>'}
     </section>
 
     <section class="panel">
-      <div class="panel-head"><div><h2>专项训练记录</h2><p>每一组训练单独统计，不和整卷混算。</p></div></div>
+      <div class="panel-head"><div><h2>专项训练记录</h2></div></div>
       ${practices.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>训练</th><th>答对</th><th>正确率</th><th>完成时间</th></tr></thead><tbody>
         ${practices.map(s => {
           const ids = Object.keys(s.checked);
@@ -899,7 +934,9 @@
       </div>
     <div class="hero-actions"><a class="btn" href="#/year">四季图卷</a><a class="btn ghost" href="#/overview">分章图解</a></div>
     ${labs.index()}
-
+    <details class="panel case-nav"><summary>情境辨析</summary>
+      ${lessons.map(l=>`<nav aria-label="${l.title}">${l.notes.map(([term],i)=>`<a href="#/learn/${l.id}/point/${i+1}">${term}</a>`).join('')}</nav>`).join('')}
+    </details>
     <section class="panel">
       <div class="panel-head"><div><h2>课堂提问</h2></div></div>
       ${lessons.map(oralCard).join('')}

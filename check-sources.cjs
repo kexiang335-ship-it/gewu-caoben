@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = f => fs.readFileSync(path.join(__dirname,f),'utf8');
 global.window=global;
-for(const f of ['fieldnotes','wellness','ingredients','content']) require('./data/'+f+'.js');
+for(const f of ['fieldnotes','clinical','wellness','ingredients','content']) require('./data/'+f+'.js');
 const {signals,photos,references,checked}=FIELD_NOTES;
 const app = read('assets/app.js');
 const credits=read('SOURCES.md');
@@ -16,6 +16,20 @@ function link(url) {
   assert.equal(new URL(url).protocol,'https:',url);
 }
 unique(signals,'id');
+const clinic=FIELD_NOTES.clinical;
+const listed=Object.values(clinic.groups).join(' ').split(' ');
+assert.deepEqual(listed.sort(),signals.map(s=>s.id).sort());
+for(const id of clinic.urgent)assert.ok(signals.some(s=>s.id===id && s.alert.includes('立即')),id);
+for(const s of signals) {
+  assert.ok(clinic.aliases[s.id],s.id);
+  for(const text of [s.title,s.observe,s.alert,...s.log])assert.doesNotMatch(text,/[一-龥] [一-龥]/,s.id+' 疑似混入搜索词');
+  if(clinic.urgent.has(s.id))assert.ok(s.source.url,s.id);
+  if(s.extra) {
+    link(s.extra.url);
+    assert.ok(s.species==='犬猫'&&s.extra.species!==s.source.species);
+    assert.ok(credits.includes(s.extra.url));
+  }
+}
 unique(photos,'id');
 unique([...WELLNESS_DATA.sources,...references],'id');
 unique(INGREDIENTS,'code');
@@ -41,6 +55,7 @@ for(const x of INGREDIENTS) {
 for(const x of SITE_DATA.recipes) assert.ok(read(decodeURIComponent(x.download)).length,x.id);
 require('./data/studies.js');
 require('./data/course.js');
+require('./data/cases.js');
 require('./data/reader.js');
 assert.equal(COURSE_READER.seasons.length,4);
 for(const season of COURSE_READER.seasons) {
@@ -66,6 +81,13 @@ function hasPage(l,page) {
 for(const l of lessons) {
   assert.ok(CLASS_LABS.items.some(x=>x.id===l.id),l.id);
   assert.ok(hasPage(l,l.oral[0])&&l.oral.length>1,l.id);
+  const cases=COURSE_CASES[l.id],points=REVIEW_POINTS[l.id];
+  assert.equal(cases.length,l.notes.length,l.id);
+  assert.equal(points.length,l.practice.length,l.id);
+  assert.ok(points.every(n=>cases[n-1]),l.id);
+  for(const [page,scene,ask,a,b,key,why] of cases){
+    assert.ok(hasPage(l,page)&&scene&&ask&&a&&b&&a!==b&&[0,1].includes(key)&&why,l.id);
+  }
   for(const id of l.practice) assert.ok(questions.some(q=>q.id===id&&q.lessonId===l.id));
 }
 for(const lab of CLASS_LABS.items){
@@ -84,6 +106,7 @@ for(const p of papers){
   unique(p.items,'questionId');
   for(const it of p.items)assert.ok(questions.some(q=>q.id===it.questionId),p.id);
 }
+console.log('已核对情境辨析',Object.values(COURSE_CASES).flat().length,'项。');
 console.log('已核对互动实验',CLASS_LABS.items.length,'项。');
 assert.ok(FIELD_NOTES.films.length && STUDIES.length);
 for(const [id,title,author] of FIELD_NOTES.films) {

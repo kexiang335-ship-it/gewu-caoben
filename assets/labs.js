@@ -4,11 +4,11 @@ window.createClassLabs = function({items}, lessons, record) {
  let lab,rows,step,reveal,mistake,teacher,projected=false,assisted,rule=0,start=0,pressure,visited,shown;
  const btn=(action,label,active)=>`<button type="button" data-lab="${action}" ${active==null?'':'aria-pressed="'+active+'"'}>${label}</button>`;
  const pages=l=>'讲义第 '+l.page+(l.end?'–'+l.end:'')+' 页';
- const index=(done={})=>`<section class="panel lab-index"><h2>互动练习</h2><nav>${items.map(l=>`<a href="#/lab/${l.id}"><small>第 ${l.page} 页</small>${l.title}<span>${done[l.id]?'✓':'→'}</span></a>`).join('')}</nav></section>`;
+ const index=(done={})=>`<section class="panel lab-index"><h2>互动练习</h2><nav>${items.map(l=>`<a href="#/lab/${l.id}">${l.title}<span>${done[l.id]?'✓':'→'}</span></a>`).join('')}</nav></section>`;
  const marks=(names,active)=>names.map((name,i)=>btn('tab:'+i,name,i===active)).join('');
  const signs=[...'木火土金水'],rules=['生','克','乘','侮'];
  function reset(){
-   step=0;reveal=false;mistake='';assisted=projected||teacher;pressure=0;visited=[0];shown=0;
+   step=0;reveal=false;mistake='';assisted=projected||teacher;pressure=0;visited=[0];shown=1;
    rows=lab.rows;
    if(lab.id==='yinyang'){
      const at=i=>signs[(start+i*[1,2,2,3][rule])%5];
@@ -27,7 +27,7 @@ window.createClassLabs = function({items}, lessons, record) {
     ${btn('project',projected?'退出投屏':'投屏模式',projected)}</div>
     <article class="lab-sheet"><header><div><small>${pages(lab)}</small><h1>${lab.title}</h1></div>${btn('reset','重来')}</header>
     <div id="labBench"></div></article>
-    <div class="lab-foot"><a href="#/learn/${lesson.id}">课文 · ${lesson.title}</a><a href="#/lab/${next.id}">下一项 · ${next.title} →</a></div>
+    <div class="lab-foot"><a href="#/learn/${lesson.id}">${lesson.title}</a><a href="#/lab/${next.id}">${next.title} →</a></div>
     <p class="source-note">《中兽医学》讲义 · 传统理论示意，仅供课堂学习。</p></section>`;
  }
  function diagram(title,body){
@@ -61,7 +61,7 @@ window.createClassLabs = function({items}, lessons, record) {
    }).join(''))+`<div class="lab-tabs">${names.map((v,i)=>btn('press:'+i,v,pressure===i)).join('')}</div><small>强弱示意 · 非实测波形</small>`;
  }
  function compare(row){
-   return `<div class="compare">${['病名','证型或病机','治法'].map((label,i)=>`<div><b>${label}</b>${i<=shown||reveal?row[3].map(a=>`<span class="${a[i]===row[3][0][i]&&a[i]===row[3][1][i]?'same':''}">${a[i]}</span>`).join(''):btn('open:'+i,'揭开'+label)}</div>`).join('')}</div>`;
+   return `<div class="compare">${['病名','证型或病机','治法'].map((label,i)=>`<div><b>${label}</b>${(shown & (1<<i))||reveal?row[3].map(a=>`<span class="${a[i]===row[3][0][i]&&a[i]===row[3][1][i]?'same':''}">${a[i]}</span>`).join(''):btn('open:'+i,'揭开'+label)}</div>`).join('')}</div>`;
  }
  function scene(row,n){
    if(lab.id==='yinyang')return wheel(n);
@@ -108,22 +108,30 @@ window.createClassLabs = function({items}, lessons, record) {
    if(key==='reset')reset();
    if(key==='tab'){rule=i;reset();}
    if(key==='press'){pressure=i;visited.push(i);}
-   if(key==='open'){shown=i;focus='pick:0';}
+   if(key==='open'){shown|=1<<i;focus=shown===7?'pick:0':shown===3?'open:2':'open:1';}
    if(key==='next'){
-     step++;reveal=false;pressure=shown=0;visited=[0];mistake='';focus=lab.id==='pulse'?'press:0':'pick:0';
+     step++;reveal=false;pressure=0;shown=1;visited=[0];mistake='';focus=lab.id==='pulse'?'press:0':'pick:0';
    }
    if(key==='pick'||key==='show'){
      if(reveal)return;
      if(key==='show')assisted=true;
      else if(lab.groups[i]!==rows[step][1]){
-       const other=rows.find(r=>r[1]===lab.groups[i]);
+
        const hint={
          yinyang:['沿圆周顺时针走一步。','顺时针隔一个。','与克同向，隔一个。','与克反向，逆时针隔一个。'][rule],
          zangfu:['胃肠之后，谁主运化？','接下来要宣发和肃降。','这一支散到各处。','下一站负责分清浊。','找回到上方的箭头。','这一支向下排出。'][step],
          pulse:'比较轻按和重按。三种指力都试一遍。',
-         prevention:'先比两例的病名，再比治法。'
+         prevention:'先比两例的病名，再比治法。',
+         intro:['咳嗽是能观察到的单一表现。','这里给出的是疾病的名称。','脾虚概括了这一阶段的病机。','呕吐只记录一种表现。','这项指一个病名。'][step],
+         pairs:['小肠受盛化物。','与肺相表里的腑主传导。','脾升，与它配对的腑主降。','与肝相配的腑贮藏胆汁。','找贮存尿液的腑。','心包配上、中、下三部分合称的腑。'][step],
+         qixue:['重点在向前运动。','位置留在脉内，强调约束。','关键词是温度。','外邪从外面来。','这里强调性质发生改变。','留意养分的供给。'][step],
+         liuyin:['重而黏，容易缠绵。','部位不定，变化快。','像天冷时东西凝住、收紧。','炎热，趋向上方。','缺少濡润。','有明显的季节限制。'][step],
+         sizhen:['听动物发出的声音。','信息来自饲养人。','分辨颜色要用眼睛。','鼻嗅和耳听归为一类。','指下感受与触诊同类。'][step],
+         bagang:['先辨位置的深浅。','这次问性质。','这里比较的是力量。','这一对能概括其余六项。'][step],
+         layers:['最外层，和护卫肌表有关。','在卫分之后、营分之前。','位于气分和血分之间。','在营分之后。'][step],
+         formula:['加强主要作用。','找负责协调的角色。','直接承担主要任务。','在本方中起辅助作用。'][step]
        }[lab.id];
-       mistake=lab.groups[i]+' 不合适。'+(hint||other?.[2]||'再试一次。');
+       mistake=hint;
        $('.retry').textContent=mistake;
        return;
      }
