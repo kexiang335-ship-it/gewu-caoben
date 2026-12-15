@@ -17,6 +17,25 @@ function link(url) {
 }
 unique(signals,'id');
 const clinic=FIELD_NOTES.clinical;
+require('./data/first-aid.js');
+const aid=FIRST_AID;
+unique(aid.cases,'id');
+const mapped=new Set();
+for(const item of aid.cases) {
+  assert.ok(item.menu && item.first && item.title && item.tools && item.steps.length && item.avoid && item.refs.length,item.id);
+  for(const key of item.refs) {
+    const ref=aid.sources[key];
+    assert.ok(ref?.name && credits.includes(ref.url),key);
+    link(ref.url);
+  }
+  if(item.next)assert.ok(aid.cases.some(x=>x.id===item.next),item.next);
+  for(const id of item.signals) {
+    assert.ok(!mapped.has(id) && signals.some(s=>s.id===id),id);
+    mapped.add(id);
+  }
+}
+for(const id of clinic.urgent)assert.ok(mapped.has(id),id);
+console.log('已核对现场急救',aid.cases.length,'项。');
 const listed=Object.values(clinic.groups).join(' ').split(' ');
 assert.deepEqual(listed.sort(),signals.map(s=>s.id).sort());
 for(const id of clinic.urgent)assert.ok(signals.some(s=>s.id===id && s.alert.includes('立即')),id);

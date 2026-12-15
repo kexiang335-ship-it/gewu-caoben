@@ -318,7 +318,7 @@
     return `<div class="wrap section wellness-detail visit">
      <a class="doc-back" href="#/symptoms">← 亚健康自查</a>
      <div class="mast"><h1>${esc(heading)}</h1></div>
-     <div class="visit-action ${sos?'critical':''}">${esc(s.alert)} <a href="#/guides/urgent">急诊指引 →</a></div>
+     <div class="visit-action ${sos?'critical':''}">${esc(s.alert)} <a href="${aidPath(aidForSignal.get(id))}">现场急救 →</a></div>
      <p class="opening">${esc(s.observe)}</p>
      ${id==='toxin'?'<a class="ref-link" href="#/symptoms/lily">猫接触百合、花粉或花瓶水 →</a>':''}
      ${id==='vomit'?'<nav class="visit-related"><a href="#/symptoms/bloat">犬干呕、腹胀 →</a><a href="#/symptoms/retch">猫干呕、腹胀 →</a></nav>':''}
@@ -656,20 +656,39 @@
       </article>`;
   }
 
-  function guideUrgent() {
-    return `<div class="wrap section">${sectionHead('急诊指引', '指南')}
-      <div class="warning"><strong>立即急诊</strong><ul class="flag-list">${W.redFlags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="clinic-refs">${cite(er)}${cite(table)}</div>
-      <div class="about-box"><h2>就诊清单</h2><ul>
-        <li>开始时间、频率与变化过程</li>
-        <li>近期换粮、零食、误食与用药</li>
-        <li>体重、饮水量、排便记录及照片</li>
-        <li>既往病史、疫苗与驱虫记录</li></ul></div>
-      <nav class="line-list urgent-links" aria-label="急诊表现">${Array.from(urgent,id=>{
-        const s=signalById.get(id);
-        return `<a href="#/symptoms/${id}">${s.species==='犬猫'||s.title.startsWith(s.species)?'':s.species+' · '}${esc(s.title)} →</a>`;
-      }).join('')}</nav></div>`;
+  const aid = window.FIRST_AID;
+  const aidPath = id => '#/guides/urgent' + (id ? '/' + id : '');
+  const aidForSignal = new Map(aid.cases.flatMap(item => item.signals.map(id => [id, item.id])));
+  // 旧版搜索使用红旗列表的序号。保留外部书签的落点。
+  const oldAidLinks = ['resp','seizure','injury','vomit','urine','eye','toxin','injury','heat','toxin'];
+
+  const resolveAid = target => oldAidLinks[Number(target)-1] || target;
+  function guideUrgent(target) {
+    const current = resolveAid(target);
+    const sourceLink = key => {
+      const ref = aid.sources[key];
+      return `<a target="_blank" rel="noopener noreferrer" href="${esc(ref.url)}">${esc(ref.name)} ↗</a>`;
+    };
+    const menu = aid.cases.map(item => `<a href="${aidPath(item.id)}"${item.id===current?' aria-current="location"':''}>
+      <strong>${esc(item.menu)}</strong><span>${esc(item.first)}</span></a>`).join('');
+    const content = aid.cases.map(item => `<article class="aid-case" data-aid="${item.id}" tabindex="-1">
+      <h2>${esc(item.title)}</h2>
+      <p class="aid-kit"><b>手边可用</b>${esc(item.tools)}</p>
+      <ol>${item.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
+      <p class="aid-avoid">${esc(item.avoid)}</p>
+      ${item.next?`<a class="aid-next" href="${aidPath(item.next)}">查看心肺复苏步骤 →</a>`:''}
+      <div class="aid-foot"><div>${item.refs.map(sourceLink).join('')}</div><a href="#/guides/urgent">返回目录 ↑</a></div>
+    </article>`).join('');
+    return `<div class="wrap section first-aid">
+      <header class="aid-head"><h1>犬猫现场急救</h1><a href="#/symptoms">← 亚健康自查</a></header>
+      <p class="aid-alert"><strong>立即联系附近的宠物急诊。</strong>请同伴打电话、安排车。独自一人时开免提，别为找齐物品耽误急救。</p>
+      <div class="aid-body"><nav class="aid-menu" aria-label="按突发情况找急救步骤">${menu}</nav>
+        <div class="aid-list">${content}</div>
+      </div>
+    </div>`;
   }
+
+
 
   function guideSeason() {
     return `<div class="wrap section">${sectionHead('四季养护', '指南')}
@@ -894,7 +913,7 @@
       case 'series': html = parts[1] ? seriesDetail(parts[1]) : series(); key = 'series'; break;
       case 'guides':
         if (!parts[1]) html = guides();
-        else if (parts[1] === 'urgent') html = guideUrgent();
+        else if (parts[1] === 'urgent') html = guideUrgent(parts[2]);
         else if (parts[1] === 'season') html = guideSeason();
         else if (parts[1] === 'faq') html = guideFaq();
         else if (parts[1] === 'glossary') html = guideGlossary();
@@ -913,7 +932,7 @@
     const parent = key==='home'?'home':(key==='symptoms'||hash==='guides/urgent'||hash.startsWith('guides/urgent/'))?'symptoms':key==='series'?'series':'learn';
     document.body.classList.toggle('at-home',key==='home');
     const backTo = key==='guides' && parts[1]
-      ? (parts[1]==='urgent' ? ['symptoms','亚健康自查'] : ['guides','日常护理'])
+      ? (parts[1]==='urgent' ? null : ['guides','日常护理'])
       : parent==='learn' && key!=='learn' && !html.includes('class="doc-back"') ? ['learn','食养与养宠'] : null;
     if (backTo) html=html.replace(/<([a-z]+) class="wrap section[^"]*">/,m=>m+`<a class="doc-back" href="#/${backTo[0]}">← ${backTo[1]}</a>`);
     app.dataset.page = key;
@@ -934,11 +953,20 @@
       });
       applyRecipeFilters();
     }
-    const locator = {faq:'.faq-item',glossary:'.gloss-item',season:'.seasons tbody tr',urgent:'.flag-list li'};
-    const match = key==='guides' && parts[2] && Object.hasOwn(locator,parts[1])
+    const locator = {faq:'.faq-item',glossary:'.gloss-item',season:'.seasons tbody tr'};
+    const aidId = resolveAid(parts[2]);
+    const match = key==='guides' && parts[1]==='urgent' && aidId
+      ? [...app.querySelectorAll('[data-aid]')].find(el=>el.dataset.aid===aidId)
+      : key==='guides' && parts[2] && Object.hasOwn(locator,parts[1])
       ? app.querySelectorAll(locator[parts[1]])[Number(parts[2])-1]
       : key==='library' && parts[2] ? app.querySelector('[data-book="'+Number(parts[2])+'"]')
       : key==='sources' && parts[1] ? [...app.querySelectorAll('[data-source]')].find(a=>a.dataset.source===parts[1]) : null;
+    if (match?.hasAttribute('data-aid')) {
+      if (restoreY) window.scrollTo({top:restoreY,behavior:'instant'});
+      else match.scrollIntoView({block:'start',behavior:'instant'});
+      match.focus({preventScroll:true});
+      return;
+    }
     if(match) {
       if(match.matches('details')) match.open=true;
       match.classList.add('found-item');
@@ -975,7 +1003,12 @@
   (W.faqs || []).forEach((f,i) => index.push({ kind: '常见问题', title: f.q, text: f.a, href: '#/guides/faq/' + (i+1) }));
   (W.glossary || []).forEach((g,i) => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary/' + (i+1) }));
   (W.seasons || []).forEach((s,i) => index.push({ kind: '四季养护', title: s.name + '季养护', text: s.dog + s.cat + s.tip, href: '#/guides/season/' + (i+1) }));
-  (W.redFlags || []).forEach((x,i) => index.push({ kind: '就医指引', title: x, text: '急诊 就医指引', href: '#/guides/urgent/' + (i+1) }));
+  index.push({kind:'指南',title:'犬猫现场急救',text:'急诊指引 突发情况',href:aidPath()});
+  aid.cases.forEach(item => index.push({
+    kind:'现场急救', title:item.title, href:aidPath(item.id), text:item.first+' · '+item.tools,
+    terms:[item.menu,item.title,item.keywords,...item.signals.map(id=>aliases[id])].join(' ').toLowerCase(),
+    species:item.id==='lily'?'猫':'犬猫'
+  }));
   W.sources.forEach(s => index.push({ kind: '资料依据', title: s.title, text: s.kind + s.note, href: '#/sources/' + s.id }));
   D.articles.forEach(a => index.push({ kind: '辨证食养', title: a.title, text: a.content, href: '#/theory/' + encodeURIComponent(a.id) }));
   D.recipes.forEach(r => index.push({ kind: '鲜食食谱', title: r.title, text: `${r.species} ${r.age} ${r.breed} ${r.content}`, href: '#/recipes/' + encodeURIComponent(r.id) }));
@@ -987,13 +1020,17 @@
 
   function runSearch() {
     const q = input.value.trim().toLowerCase().replace(/^机翅$/, '鸡翅');
-    if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">何时就医</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
-    const hits = index.filter(x => x.signal ? !/^(猫|狗|犬|猫咪|狗狗)$/.test(q)&& (pickSpecies(q)==='全部'||x.signal.species.includes(pickSpecies(q)))&&matches(x.signal,q) : (x.title + x.text).toLowerCase().includes(q))
-      .sort((a,b) => Number(b.kind==='立即急诊')-Number(a.kind==='立即急诊') || Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
+    if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">犬猫现场急救</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
+    const aidQuery = normalizeQuery(q) || q;
+    const species = pickSpecies(q);
+    const hits = index.filter(x => x.terms
+      ? !/^(猫|狗|犬|猫咪|狗狗)$/.test(q) && (species==='全部'||x.species.includes(species)) && x.terms.includes(aidQuery)
+      : x.signal ? !/^(猫|狗|犬|猫咪|狗狗)$/.test(q)&& (species==='全部'||x.signal.species.includes(species))&&matches(x.signal,q) : (x.title + x.text).toLowerCase().includes(q))
+      .sort((a,b) => Number(!!b.terms)-Number(!!a.terms) || Number(b.kind==='立即急诊')-Number(a.kind==='立即急诊') || Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
     results.innerHTML = hits.length ? hits.slice(0, 20).map(h => {
       const pos = h.text.toLowerCase().indexOf(q);
       const snip = pos >= 0 ? h.text.slice(Math.max(0, pos - 20), pos + 40).replace(/[#|*\s]+/g, ' ') : '';
-      return `<a class="search-result" href="${esc(h.signal?visitPath(h.signal,pickSpecies(q)):h.href)}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${!h.signal && snip ? esc(snip) + "…" : ""}</span></a>`;
+      return `<a class="search-result" href="${esc(h.signal?visitPath(h.signal,pickSpecies(q)):h.href)}"><span class="kind">${esc(h.kind)}</span><span class="title">${esc(h.title)}</span><span class="snippet">${h.terms ? esc(h.text) : !h.signal && snip ? esc(snip) + "…" : ""}</span></a>`;
     }).join('') + (hits.length > 20 ? `<div class="search-empty">还有 ${hits.length - 20} 条结果，请缩小关键词</div>` : '')
       : '<div class="search-empty">没有找到相关资料</div>';
   }
@@ -1032,7 +1069,11 @@
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#/"]');
     if (link && link.hash === location.hash && !e.ctrlKey && !e.metaKey) {
-      window.scrollTo({top:0,behavior:'instant'});
+      if (link.hash.startsWith('#/guides/urgent/')) {
+        e.preventDefault();
+        history.replaceState(null,'');
+        route();
+      } else window.scrollTo({top:0,behavior:'instant'});
     }
   });
   window.addEventListener('hashchange', route);

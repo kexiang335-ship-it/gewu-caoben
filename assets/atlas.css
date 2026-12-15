@@ -119,8 +119,6 @@ a.card:hover {border-color:#879e85}
 .card-head .spot {width:78px}
 .warning {background:#f9ede1;border:0;border-left:4px solid #ac4b30;color:#763622;margin:20px 0 28px}
 .warning strong {font-size:18px}
-.flag-list {columns:2;column-gap:42px}
-.flag-list li {break-inside:avoid;margin:0 0 8px}
 .wellness-detail .mast {margin-bottom:18px}
 .wellness-detail .about-box,.selection-guide {padding:clamp(20px,3vw,36px);line-height:1.95}
 .wellness-detail li,.selection-guide li {margin-block:6px}
@@ -293,7 +291,6 @@ dialog.search-panel[open]::backdrop {opacity:1}
   .mast h1,.wellness-detail h1 {font-size:27px;line-height:1.4}
   .mast .spot {width:76px}
   .warning,.card-body,.about-box,.gloss-item {padding:18px}
-  .flag-list {columns:1}
   .filters {padding:12px;gap:10px}
   .filters .field {flex:1 1 44%;min-width:0}
   .filters .field :is(input,select) {min-width:0;width:100%;font-size:15px}

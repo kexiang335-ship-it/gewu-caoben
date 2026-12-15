@@ -1,5 +1,33 @@
 # 资料来源说明
 
+## 犬猫现场急救（2026-12-15 核对）
+
+`data/first-aid.js` 按犬猫主人现场可做的动作转述，日用品为现场替代示例。仅链接原页，未转载图片、视频、表格或流程图。FDA、CDC 和香港渔护署为政府来源。RECOVER 为专业协作组织，其指南全文由美国国家医学图书馆 PMC 收录。气道异物、复苏、热损伤采用 RECOVER 2026 犬猫急救指南第 3 节。相关急救措施不能替代兽医诊疗。
+
+- [美国 CDC · 安全接触](https://www.cdc.gov/healthy-pets/emergency-preparedness/)
+- [RECOVER · 犬猫急救](https://pmc.ncbi.nlm.nih.gov/articles/PMC13505871/)
+- [美国红十字会 · 心肺复苏](https://www.redcross.org/take-a-class/cpr/performing-cpr/pet-cpr)
+- [康奈尔大学 · 犬猫急诊](https://www.vet.cornell.edu/hospitals/services/emergency-and-critical-care-0)
+- [康奈尔大学 · 犬呼吸困难](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/recognizing-and-responding-canine-respiratory-distress)
+- [PDSA · 猫呼吸困难](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/breathing-problems-in-cats)
+- [PDSA · 犬腹胀](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/bloat-swollen-belly-in-dogs)
+- [美国兽医协会 · 急救手册](https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-pet-first-aid-2025.pdf)
+- [美国 FDA · 木糖醇](https://www.fda.gov/animal-veterinary/animal-health-literacy/paws-xylitol-toxic-dogs)
+- [美国 FDA · 猫与百合](https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination)
+- [美国 FDA · 危险物品](https://www.fda.gov/animal-veterinary/animal-health-literacy/potentially-dangerous-items-your-pet)
+- [香港渔护署 · 犬中暑](https://www.pets.gov.hk/sc_chi/publications_and_downloads/files/Take_care_of_your_dog_chi_23082024_LR.pdf#page=79)
+- [PDSA · 中暑降温](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-heatstroke)
+- [PDSA · 伤口异物](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-cuts-and-grazes)
+- [PDSA · 搬运](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/how-to-safely-move-an-injured-pet)
+- [PDSA · 抽搐](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-fitsseizures-in-pets)
+- [PDSA · 过敏](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-allergic-reactions-and-insect-stings)
+- [PDSA · 烫伤](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-burns)
+- [康奈尔大学 · 猫尿路阻塞](https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease)
+- [PDSA · 眼部护理](https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/eye-problems-in-pets)
+- [PDSA · 倒地急救](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets)
+- [VCA · 眼部急症](https://vcahospitals.com/urgent-care/health-concerns/eye-issues)
+
+
 ## 食物成分和换算（2026-12-12）
 
 [中国疾控中心营养与健康所 · 食物营养成分查询平台](https://nlc.chinanutri.cn/fq/) 的各条目以每 100 g 可食部为基准。以下原页对应 `data/ingredients.js`，仅供非商业查阅。官网食品名称与整理表的带皮、去皮等限定可能不同，计算器只用官网条目。去皮鸡腿、糙米、亚麻籽油仅保留本地整理记录。两个鲜海带入口对应同一条目。
