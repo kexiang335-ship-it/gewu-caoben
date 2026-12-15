@@ -28,12 +28,28 @@ for(const item of aid.cases) {
     assert.ok(ref?.name && credits.includes(ref.url),key);
     link(ref.url);
   }
-  if(item.next)assert.ok(aid.cases.some(x=>x.id===item.next),item.next);
+  assert.ok(item.lead && item.clues.length>=2,item.id);
+  for(const [sign,action] of item.clues)assert.ok(sign && action,item.id);
+  for(const target of [item.jump,item.next,...item.clues.map(row=>row[2])].filter(Boolean))
+    assert.ok(aid.cases.some(x=>x.id===target),target);
   for(const id of item.signals) {
     assert.ok(!mapped.has(id) && signals.some(s=>s.id===id),id);
     mapped.add(id);
   }
 }
+for(const part of aid.kit.sections) {
+  for(const key of part.refs)assert.ok(aid.sources[key]?.url,key);
+  for(const [,action,target] of part.rows||[])assert.ok(action&&aid.cases.some(x=>x.id===target),target);
+}
+for(const ref of Object.values(aid.sources)){
+  link(ref.url);
+  assert.ok(credits.includes(ref.url),ref.name);
+}
+assert.deepEqual(aid.kit.sections.find(s=>s.examples).examples,[
+  ['4 公斤','3.6 毫克','半片','1.8 毫克'],
+  ['7 公斤','3.6 毫克','1 片','3.6 毫克'],
+  ['15 公斤','16 毫克','半片','8 毫克']
+]);
 for(const id of clinic.urgent)assert.ok(mapped.has(id),id);
 console.log('已核对现场急救',aid.cases.length,'项。');
 const listed=Object.values(clinic.groups).join(' ').split(' ');

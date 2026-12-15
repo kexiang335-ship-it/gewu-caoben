@@ -28,6 +28,47 @@
 - [VCA · 眼部急症](https://vcahospitals.com/urgent-care/health-concerns/eye-issues)
 
 
+### 现场判断与家庭药箱（2026-12-15 核对）
+
+按可见表现和接触经过说明可能性与下一步，不能据此确诊。美国动物医院协会（AAHA）犬糖尿病指南第 8 节的糖浆量指棉签备液量。犬用奥拉替尼示例按农业农村部咀嚼片说明书第 1–2 页核对，仅用于已有犬处方核对。人被咬抓后的冲洗另按国家疾控局规范。文字为自行归纳，仅链接文献，不转载图表。
+
+- [PDSA · 犬流涎](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/drooling-in-dogs)
+- [PDSA · 猫流涎](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/drooling-in-cats)
+- [VCA · 猫口服药](https://vcahospitals.com/southwest-freeway/know-your-pet/giving-liquid-medication-to-cats)
+- [康奈尔大学 · 犬癫痫](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/idiopathic-epilepsy-dogs)
+- [康奈尔大学 · 犬发作急救](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/managing-seizures)
+- [美国 CDC · 狂犬病表现](https://www.cdc.gov/rabies/hcp/veterinarians/)
+- [国家疾控局 · 人暴露处置](https://www.ndcpa.gov.cn/jbkzzx/c100081/common/content/content_1715172596229992448.html)
+- [得州农工大学 · 蟾蜍](https://stories.tamu.edu/news/2025/04/03/a-toad-ally-unexpected-danger-protecting-pets-from-toxic-amphibians/)
+- [默沙东兽医手册 · 蟾蜍中毒](https://www.merckvetmanual.com/toxicology/toad-poisoning/toad-poisoning-in-dogs-and-cats)
+- [英国兽药局 · 氯菊酯](https://www.vmd.defra.gov.uk/ProductinformationDatabase/files/SPC_Documents/SPC_3131731.PDF#page=3)
+- [PDSA · 猫误用驱虫药](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats)
+- [默沙东兽医手册 · 腐蚀剂](https://www.merckvetmanual.com/toxicology/toxicoses-from-household-hazards/toxicoses-from-corrosive-agents-in-animals)
+- [默沙东兽医手册 · 冲洗](https://www.merckvetmanual.com/emergency-medicine-and-critical-care/wound-management-in-small-animals/initial-wound-management-in-small-animals)
+- [PDSA · 咬伤](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bite-wounds)
+- [PDSA · 犬被蜇](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/insect-bites-and-stings-in-dogs)
+- [PDSA · 猫被蜇](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/insect-bites-and-stings-in-cats)
+- [美国动物医院协会 · 犬低血糖](https://www.aaha.org/resources/2026-aaha-diabetes-management-guidelines-for-dogs/section-8-client-education/)
+- [加州大学戴维斯分校 · 猫糖尿病](https://healthtopics.vetmed.ucdavis.edu/health-topics/feline/diabetes-mellitus-cats-owner-instructions)
+- [康奈尔大学 · 犬胃肠异物](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastrointestinal-foreign-body-obstruction-dogs)
+- [PDSA · 猫肠梗阻](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/bowel-obstructionintestinal-blockage-in-cats)
+- [加州大学戴维斯分校 · 急症](https://healthtopics.vetmed.ucdavis.edu/health-topics/guide-pet-emergencies)
+- [康奈尔大学 · 胃扩张扭转](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat)
+- [默沙东兽医手册 · 犬呕吐](https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/vomiting-in-dogs)
+- [美国 FDA · 止痛药](https://www.fda.gov/animal-veterinary/animal-health-literacy/get-facts-about-pain-relievers-pets)
+- [PDSA · 误食急救](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins)
+- [PDSA · 灭鼠药](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/rat-poisoning-in-dogs)
+- [国务院 · 兽药管理条例](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202410/t20241008_3912251.html)
+- [农业农村部 · 犬用咀嚼片](https://www.moa.gov.cn/govpublic/xmsyj/202410/P020241009379159266683.pdf#page=1)
+- [PDSA · 出血](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding)
+- [PDSA · 呼吸急救](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-pets-struggling-to-breathe)
+- [PDSA · 猫呕吐](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/vomiting-in-cats)
+
+- [康奈尔大学 · 犬误食葡萄](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/grape-and-raisin-toxicity)
+- [PDSA · 犬误食巧克力](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/chocolate-poisoning)
+- [康奈尔大学 · 常见毒物](https://www.vet.cornell.edu/hospitals/pharmacy/consumer-clinical-care-guidelines-animals/small-animal-toxins)
+- [VCA · 犬昏厥与抽搐](https://vcahospitals.com/healthy-paws/know-your-pet/seizures-and-syncope)
+
 ## 食物成分和换算（2026-12-12）
 
 [中国疾控中心营养与健康所 · 食物营养成分查询平台](https://nlc.chinanutri.cn/fq/) 的各条目以每 100 g 可食部为基准。以下原页对应 `data/ingredients.js`，仅供非商业查阅。官网食品名称与整理表的带皮、去皮等限定可能不同，计算器只用官网条目。去皮鸡腿、糙米、亚麻籽油仅保留本地整理记录。两个鲜海带入口对应同一条目。

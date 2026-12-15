@@ -109,12 +109,15 @@
       ['meal','犬的一日饮食','meals','狗和一碗主粮'],
       signalStory('water'), signalStory('energy')
     ];
-    return `<section class="front"><div class="wrap front-inner">
-      <div class="front-copy"><h1>宠物食养</h1>
-        <div class="actions"><a class="btn" href="#/meals">从一餐开始 <span aria-hidden="true">→</span></a>
-          <a class="quiet-link" href="#/symptoms">查症状</a></div>
+    return `<section class="front pet-front"><div class="wrap front-inner">
+      <div class="pet-intro"><div class="pet-heading"><h1>宠物助手</h1><span>本地规则版</span></div>
+        <div id="homeAssistant" class="my-page"><p role="status">正在读取本机档案…</p></div>
       </div>
-      <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木间的柴犬与狸花猫">
+      <div class="pet-art">
+        <img src="assets/art/cover.webp" width="1536" height="1024" fetchpriority="high" alt="草木间的柴犬与狸花猫">
+        <div class="actions"><a class="quiet-link" href="#/meals">宠物食养 →</a>
+          <a class="quiet-link" href="#/symptoms">查症状 →</a></div>
+      </div>
     </div></section>
     <nav class="wrap quick" aria-label="常用工具">${shortcuts.map(([route,title,path])=>
       `<a href="#/${route}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>${title}</a>`).join('')}</nav>
@@ -665,29 +668,57 @@
   const resolveAid = target => oldAidLinks[Number(target)-1] || target;
   function guideUrgent(target) {
     const current = resolveAid(target);
-    const sourceLink = key => {
+    const kit = current==='kit' || current==='dose';
+    const item = aid.cases.find(c=>c.id===current) || aid.cases[0];
+    const link = (id,label) => {
+      const name = label || (id==='faint'?'心肺复苏':aid.cases.find(c=>c.id===id).menu);
+      return `<a class="aid-jump" href="${aidPath(id)}">${esc(name)} →</a>`;
+    };
+    const sources = keys => `<div class="aid-sources">${keys.map(key=>{
       const ref = aid.sources[key];
       return `<a target="_blank" rel="noopener noreferrer" href="${esc(ref.url)}">${esc(ref.name)} ↗</a>`;
+    }).join('')}</div>`;
+    const rows = list => `<dl class="aid-rows">${list.map(([sign,action,id])=>
+      `<div><dt>${esc(sign)}</dt><dd>${esc(action)}${id?' '+link(id):''}</dd></div>`).join('')}</dl>`;
+    const menu = aid.cases.map(c=>`<a href="${aidPath(c.id)}"${!kit && c===item?' aria-current="location"':''}>
+      <strong>${esc(c.menu)}</strong><span>${esc(c.first)}</span></a>`).join('');
+    const back = '<a href="#/guides/urgent">全部情况 ↑</a>';
+    const caseView = c => {
+      const steps = `<section><h3>现在怎么做</h3>
+        <p class="aid-kit"><b>手边可用</b>${esc(c.tools)}</p>
+        <ol>${c.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
+        <p class="aid-avoid">${esc(c.avoid)}${c.next?' '+link(c.next):''}</p></section>`;
+      const triage = `<section><h3>快速判断与处置</h3>${rows(c.clues)}</section>`;
+      return `<h2>${esc(c.title)}</h2>
+        <p class="aid-lead">${esc(c.lead)}${c.jump?' '+link(c.jump):''}</p>
+        ${c.priority?steps+triage:triage+steps}
+        ${sources(c.refs)}`;
     };
-    const menu = aid.cases.map(item => `<a href="${aidPath(item.id)}"${item.id===current?' aria-current="location"':''}>
-      <strong>${esc(item.menu)}</strong><span>${esc(item.first)}</span></a>`).join('');
-    const content = aid.cases.map(item => `<article class="aid-case" data-aid="${item.id}" tabindex="-1">
-      <h2>${esc(item.title)}</h2>
-      <p class="aid-kit"><b>手边可用</b>${esc(item.tools)}</p>
-      <ol>${item.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>
-      <p class="aid-avoid">${esc(item.avoid)}</p>
-      ${item.next?`<a class="aid-next" href="${aidPath(item.next)}">查看心肺复苏步骤 →</a>`:''}
-      <div class="aid-foot"><div>${item.refs.map(sourceLink).join('')}</div><a href="#/guides/urgent">返回目录 ↑</a></div>
-    </article>`).join('');
+    const kitView = () => `<h2>${aid.kit.title}</h2>
+      <p class="aid-lead">呼吸困难、抽搐、昏迷或疑似中毒时，立刻联系急诊，不要试喂药片。${link('medicine','已误服药物')}</p>
+      <nav class="aid-skip">${link('dose','直接核对处方片数')}</nav>
+      ${aid.kit.sections.map(part=>`<section${part.examples?' data-aid="dose" tabindex="-1"':''}><h3>${esc(part.title)}</h3>
+        ${part.rows ? rows(part.rows) : `<p>${esc(part.intro)}</p>
+          <p class="aid-avoid">${esc(part.warning)}</p>
+          <table class="aid-dose"><caption>犬用奥拉替尼咀嚼片 · 仅核对已有处方</caption>
+          <thead><tr>${part.columns.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>
+          <tbody>${part.examples.map(row=>`<tr>${row.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+          <p>${esc(part.note)}</p>`}
+        ${sources(part.refs)}</section>`).join('')}`;
     return `<div class="wrap section first-aid">
-      <header class="aid-head"><h1>犬猫现场急救</h1><a href="#/symptoms">← 亚健康自查</a></header>
-      <p class="aid-alert"><strong>立即联系附近的宠物急诊。</strong>请同伴打电话、安排车。独自一人时开免提，别为找齐物品耽误急救。</p>
-      <div class="aid-body"><nav class="aid-menu" aria-label="按突发情况找急救步骤">${menu}</nav>
-        <div class="aid-list">${content}</div>
-      </div>
+      <header class="aid-head"><h1>犬猫现场急救</h1>${link('kit','家庭药箱与剂量')}</header>
+      <p class="aid-alert"><strong>先看反应和呼吸。</strong>叫不醒且没有正常呼吸，立即${link('faint','心肺复苏')}　呼吸费力、大出血、抽搐或疑似中毒，立即联系宠物急诊。</p>
+      <div class="aid-body"><aside class="aid-index">
+        <nav class="aid-menu" aria-label="按突发情况找急救步骤">${menu}</nav>
+        <a class="aid-supply" href="${aidPath('kit')}"${kit?' aria-current="location"':''}>家庭药箱与剂量 <span>用品、兽药与片数核对 →</span></a>
+      </aside>
+      <article class="aid-case" data-aid="${kit?'kit':item.id}" tabindex="-1">
+        <nav class="aid-local">${back}${kit?link('medicine','误服药物'):link('kit','家庭药箱与剂量')}</nav>
+        ${kit?kitView():caseView(item)}
+        <nav class="aid-local">${back}<a href="#/my">选宠物提问 →</a><a href="#/symptoms">亚健康自查 →</a></nav>
+      </article></div>
     </div>`;
   }
-
 
 
   function guideSeason() {
@@ -907,6 +938,7 @@
       case 'first': html=column('first',parts[1]); key='first'; break;
       case 'birth': html=column('birth',parts[1]); key='birth'; break;
       case 'meals': html=meals(); key='meals'; break;
+      case 'my': html=window.MyPets.view(); key='my'; break;
       case 'journal': html=journal(); key='journal'; break;
       case 'home': html = home(); break;
       case 'symptoms': html = parts[1] ? symptomDetail(parts[1],parts[2]) : symptoms(); key = 'symptoms'; break;
@@ -929,7 +961,7 @@
       case 'about': html = about(); key = 'about'; break;
       default: html = notFound();
     }
-    const parent = key==='home'?'home':(key==='symptoms'||hash==='guides/urgent'||hash.startsWith('guides/urgent/'))?'symptoms':key==='series'?'series':'learn';
+    const parent = key==='my'?'my':key==='home'?'home':(key==='symptoms'||hash==='guides/urgent'||hash.startsWith('guides/urgent/'))?'symptoms':key==='series'?'series':'learn';
     document.body.classList.toggle('at-home',key==='home');
     const backTo = key==='guides' && parts[1]
       ? (parts[1]==='urgent' ? null : ['guides','日常护理'])
@@ -937,6 +969,8 @@
     if (backTo) html=html.replace(/<([a-z]+) class="wrap section[^"]*">/,m=>m+`<a class="doc-back" href="#/${backTo[0]}">← ${backTo[1]}</a>`);
     app.dataset.page = key;
     app.innerHTML = html;
+    if(key==='home' && app.querySelector('#homeAssistant')) window.MyPets.mount(app.querySelector('#homeAssistant'),true);
+    if(key==='my') window.MyPets.mount(app.querySelector('#myContent'));
     if(document.getElementById('lookup')) filterSignals();
     if (key==='calculator') calc.mount(app.querySelector('.calc'));
     showPair();
@@ -964,6 +998,11 @@
     if (match?.hasAttribute('data-aid')) {
       if (restoreY) window.scrollTo({top:restoreY,behavior:'instant'});
       else match.scrollIntoView({block:'start',behavior:'instant'});
+      const active = app.querySelector('.aid-index [aria-current]');
+      if(active) {
+        const panel = active.closest('.aid-index');
+        if(panel.scrollHeight>panel.clientHeight) panel.scrollTop=active.offsetTop-(panel.clientHeight-active.offsetHeight)/2;
+      }
       match.focus({preventScroll:true});
       return;
     }
@@ -989,6 +1028,7 @@
   const input = document.getElementById('searchInput');
   const results = document.getElementById('searchResults');
   const index = [
+    {kind:'我的',title:'宠物档案与宠物助手',text:'我的 宠物 建档 Agent 提问 咨询',href:'#/my'},
     {kind:'工具',title:'饮食记录',text:'一日三餐 记账 零食 加餐',href:'#/journal'},
     {kind:'食养',title:'犬的一日饮食',text:'自制 日粮 狗饭 猫饭 草本 食谱',href:'#/meals'},
     ...sections.map(([,title,r])=>({kind:'栏目',title,text:'',href:'#/'+r})),
@@ -1004,10 +1044,12 @@
   (W.glossary || []).forEach((g,i) => index.push({ kind: '术语', title: g.term, text: g.def, href: '#/guides/glossary/' + (i+1) }));
   (W.seasons || []).forEach((s,i) => index.push({ kind: '四季养护', title: s.name + '季养护', text: s.dog + s.cat + s.tip, href: '#/guides/season/' + (i+1) }));
   index.push({kind:'指南',title:'犬猫现场急救',text:'急诊指引 突发情况',href:aidPath()});
+  index.push({kind:'现场急救',title:aid.kit.title,text:'家用物品 · 兽药规格核对 · 人药误服',terms:aid.kit.title+' '+aid.kit.keywords,species:'犬猫',href:aidPath('kit')});
+  index.push({kind:'用药核对',title:'犬用奥拉替尼 · 片数示例',text:'仅核对兽医已开的处方',terms:'犬用奥拉替尼 半片 剂量 片数 毫克 规格',species:'犬',href:aidPath('dose')});
   aid.cases.forEach(item => index.push({
     kind:'现场急救', title:item.title, href:aidPath(item.id), text:item.first+' · '+item.tools,
     terms:[item.menu,item.title,item.keywords,...item.signals.map(id=>aliases[id])].join(' ').toLowerCase(),
-    species:item.id==='lily'?'猫':'犬猫'
+    species:item.species || '犬猫'
   }));
   W.sources.forEach(s => index.push({ kind: '资料依据', title: s.title, text: s.kind + s.note, href: '#/sources/' + s.id }));
   D.articles.forEach(a => index.push({ kind: '辨证食养', title: a.title, text: a.content, href: '#/theory/' + encodeURIComponent(a.id) }));
@@ -1020,13 +1062,13 @@
 
   function runSearch() {
     const q = input.value.trim().toLowerCase().replace(/^机翅$/, '鸡翅');
-    if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">犬猫现场急救</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
-    const aidQuery = normalizeQuery(q) || q;
+    if (!q) { results.innerHTML = '<div class="search-empty"><a class="quiet-link" href="#/my">我的宠物</a>　<a class="quiet-link" href="#/calculator">食材计算器</a>　<a class="quiet-link" href="#/guides/urgent">犬猫现场急救</a>　<a class="quiet-link" href="course.html">课堂</a></div>'; return; }
+    const aidQuery = normalizeQuery(q).replace(/怎么(办|处理|急救)|是什么原因|是怎么回事|怎么回事/g,'') || q;
     const species = pickSpecies(q);
     const hits = index.filter(x => x.terms
       ? !/^(猫|狗|犬|猫咪|狗狗)$/.test(q) && (species==='全部'||x.species.includes(species)) && x.terms.includes(aidQuery)
       : x.signal ? !/^(猫|狗|犬|猫咪|狗狗)$/.test(q)&& (species==='全部'||x.signal.species.includes(species))&&matches(x.signal,q) : (x.title + x.text).toLowerCase().includes(q))
-      .sort((a,b) => Number(!!b.terms)-Number(!!a.terms) || Number(b.kind==='立即急诊')-Number(a.kind==='立即急诊') || Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
+      .sort((a,b) => Number(b.kind==='现场急救' && !b.href.endsWith('/kit'))-Number(a.kind==='现场急救' && !a.href.endsWith('/kit')) || Number(!!b.terms)-Number(!!a.terms) || Number(b.kind==='立即急诊')-Number(a.kind==='立即急诊') || Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)));
     results.innerHTML = hits.length ? hits.slice(0, 20).map(h => {
       const pos = h.text.toLowerCase().indexOf(q);
       const snip = pos >= 0 ? h.text.slice(Math.max(0, pos - 20), pos + 40).replace(/[#|*\s]+/g, ' ') : '';
